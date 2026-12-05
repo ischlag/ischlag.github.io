@@ -1313,3 +1313,39 @@ h1, h2, h3 {
     color: #888;
   }
 }
+
+// Open student roles (unlinked list at /student-roles/, one page per role from _roles/)
+.role-list {
+  li {
+    margin: 0.4rem 0;
+  }
+
+  .role-note {
+    color: #666;
+    font-size: 0.9rem;
+    margin-left: 0.4rem;
+  }
+}
+
+.role-taken {
+  background: #fdecea;
+  color: #b3261e;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.15rem 0.45rem;
+  border-radius: 3px;
+  margin-left: 0.3rem;
+}
+
+.thesis-meta .status-taken {
+  background: #fdecea;
+  color: #b3261e;
+  font-weight: 600;
+}
+
+.thesis-meta .positions {
+  background: #e8f0fe;
+  color: #1a56b0;
+  font-weight: 600;
+}

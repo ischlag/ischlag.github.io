@@ -47,6 +47,9 @@ collections:
   theses:
     output: true
     permalink: /theses/:name/
+  roles:
+    output: true
+    permalink: /student-roles/:name/
 
 defaults:
   - scope:
@@ -58,6 +61,13 @@ defaults:
       type: theses
     values:
       layout: thesis
+      noindex: true
+      sitemap: false
+  - scope:
+      path: ""
+      type: roles
+    values:
+      layout: role
       noindex: true
       sitemap: false
 

@@ -1,0 +1,39 @@
+---
+layout: default
+---
+<article class="thesis-proposal">
+  <header class="thesis-header">
+    <p class="thesis-kicker">{{ page.type }}</p>
+    <h1>{{ page.title }}</h1>
+    <div class="thesis-meta">
+      {% if page.positions %}<span class="positions">{{ page.positions }} position{% if page.positions != 1 %}s{% endif %}</span>{% endif %}
+      {% if page.duration %}<span class="duration">{{ page.duration }}</span>{% endif %}
+      {% if page.start %}<span class="duration">Start: {{ page.start }}</span>{% endif %}
+      {% if page.level %}<span class="keyword">{{ page.level }}</span>{% endif %}
+      {% if page.supervision %}<span class="duration">{{ page.supervision }}</span>{% endif %}
+      {% if page.status %}<span class="status status-{{ page.status | downcase }}">{{ page.status }}</span>{% endif %}
+    </div>
+  </header>
+
+  {{ content }}
+
+  {% if page.project == "Apertus 2 Flash" %}
+  <h2>About Apertus 2 Flash</h2>
+  {% capture a2f %}{% include apertus-2-flash.md %}{% endcapture %}
+  {{ a2f | markdownify }}
+  {% endif %}
+
+  {% if page.status == "Taken" %}
+  <section class="thesis-contact">
+    <h2>Apply</h2>
+    <p><s>Apply through the application form.</s> <strong class="role-taken">This role is taken.</strong></p>
+  </section>
+  {% elsif page.form %}
+  <section class="thesis-contact">
+    <h2>Apply</h2>
+    <p>Apply through the <a href="{{ page.form }}">application form</a>.</p>
+  </section>
+  {% endif %}
+
+  <p><a href="{{ '/student-roles/' | relative_url }}">&larr; All open student roles</a></p>
+</article>
