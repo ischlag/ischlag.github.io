@@ -1,6 +1,6 @@
 ---
 title: "Apertus 2 Flash: Speculative Decoding for Hybrid Models"
-type: MSc Thesis, Semester Project or Research Assistant
+type: MSc Thesis, Semester Project or Research Assistant (paid)
 project: Apertus 2 Flash
 order: 4
 status: Open
