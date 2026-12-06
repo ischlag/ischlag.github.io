@@ -2,7 +2,7 @@
 layout: default
 title: The cost of AI independence
 date: 2026-12-06
-description: A calculation of the hardware, energy, and capital Switzerland needs to serve its own demand for AI, today and in 2030.
+description: An estimate of the hardware, energy, and capital Switzerland needs to serve its own demand for AI, today and in 2030.
 ---
 <link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css" | relative_url }}">
 <div id="ti-article">
@@ -10,7 +10,7 @@ description: A calculation of the hardware, energy, and capital Switzerland need
   <header class="hero">
     <div class="wrap">
       <h1>The cost of AI independence</h1>
-      <p class="lead">A calculation of the hardware, energy, and capital Switzerland needs to serve its own demand for AI, today and in 2030.</p>
+      <p class="lead">An estimate of the hardware, energy, and capital Switzerland needs to serve its own demand for AI, today and in 2030.</p>
       <p class="byline">Imanol Schlag, 6 December 2026</p>
     </div>
   </header>
@@ -24,9 +24,9 @@ description: A calculation of the hardware, energy, and capital Switzerland need
           <p>If that demand is served from abroad, Switzerland becomes a <strong class="term">token importer</strong>. The work of its companies, administrations, and researchers then runs on infrastructure the country does not control. Access can be priced, rationed, or withdrawn by others, and the data goes where the machines are.</p>
           <p>The alternative is to serve AI models inside Switzerland. A country that produces more tokens than it uses is a <strong class="term">token exporter</strong>. The first step towards that is the capability to serve the country's own needs. But what would that entail? Investment in the United States is immense: five of its largest technology companies are on track to spend more than 800 billion dollars in 2026 alone, mainly on AI infrastructure&nbsp;<a class="cite" href="#ref-4">[4]</a>. To put that in Swiss terms, 800 billion dollars is roughly four fifths of Switzerland's entire annual GDP (about 1 trillion dollars) and more than seven times the entire Swiss federal budget (CHF 91.1 billion in 2026)&nbsp;<a class="cite" href="#ref-30">[30]</a>. Those sums are sized for a global market. What is the right size for Switzerland?</p>
           <p>Why Switzerland? First, this is the theatre I operate in. Second, Switzerland has thorough, accessible national statistics that I know. A similar calculus can be applied to any other country, or to Europe as a whole, though likely with larger uncertainty.</p>
-          <p>This calculation builds an estimate from the ground up. It starts from configurable assumptions about how many tokens the working population and its companies use. From there it works out what hardware serves them at a usable speed, how much electricity that hardware draws, and what it all costs. The result is an estimate of the hardware, energy, and capital needed for independence at the infrastructure level.</p>
-          <p>This independence is limited to where the models run. The calculation <u class="key">assumes that the chips can be bought and that capable models are available</u> to run on them. Who makes the chips and who trains the models is outside its scope. Naturally, a country that depends on others for either is not fully independent.</p>
-          <p>The calculation proceeds in seven steps:</p>
+          <p>This calculus builds an estimate from the ground up. It starts from configurable assumptions about how many tokens the working population and its companies use. From there it works out what hardware serves them at a usable speed, how much electricity that hardware draws, and what it all costs. The result is an estimate of the hardware, energy, and capital needed for independence at the infrastructure level.</p>
+          <p>This independence is limited to where the models run. The calculus <u class="key">assumes that the chips can be bought and that capable models are available</u> to run on them. Who makes the chips and who trains the models is outside its scope. Naturally, a country that depends on others for either is not fully independent.</p>
+          <p>The calculus proceeds in seven steps:</p>
           <ol class="toc">
             <li><a href="#people">AI-augmented people at work</a>: how many employed people use AI, and how many tokens each of them uses per day.</li>
             <li><a href="#agents">Agents that never clock off</a>: how many always-on agents companies run, and how many tokens they produce.</li>
@@ -100,7 +100,7 @@ description: A calculation of the hardware, energy, and capital Switzerland need
         <p class="step-n">Step 2</p>
         <h2>Agents that never clock off</h2>
         <div class="prose">
-          <p>We believe that companies will increasingly run <strong>always-on agents</strong>: a form of artificial employee that works without a person attending it. Their scope varies, from a single narrow task to a whole function. Some deal with customers, some with other companies, and some run internal processes such as email triage or the review of code changes (pull requests). We count them on top of the people in step 1. In our calculation, a company that runs such agents has a certain number of them per 100 employees, and at least one. An always-on agent is always available, but it works only part of the day, when something arrives for it. Companies are counted by size class, which is measured&nbsp;<a class="cite" href="#ref-13">[13]</a>; the share that runs agents is an assumption.</p>
+          <p>We believe that companies will increasingly run <strong>always-on agents</strong>: a form of artificial employee that works without a person attending it. Their scope varies, from a single narrow task to a whole function. Some deal with customers, some with other companies, and some run internal processes such as email triage or the review of code changes (pull requests). We count them on top of the people in step 1. In our calculus, a company that runs such agents has a certain number of them per 100 employees, and at least one. An always-on agent is always available, but it works only part of the day, when something arrives for it. Companies are counted by size class, which is measured&nbsp;<a class="cite" href="#ref-13">[13]</a>; the share that runs agents is an assumption.</p>
         </div>
         <div class="pair">
           <div class="col">
@@ -239,7 +239,7 @@ description: A calculation of the hardware, energy, and capital Switzerland need
       <div class="wrap">
         <h2>Conclusion</h2>
         <div class="prose">
-          <p>These numbers are rough reference values based on uncertain usage assumptions. Real traffic peaks, spare capacity, buildings, networking, storage, and replacing hardware every 3 to 5 years would push the real cost higher. On the other hand, newer chips by 2030 and lower power draw at night would push energy use down. The calculation also covers serving only, not training models&nbsp;<a class="cite" href="#ref-3">[3]</a>.</p>
+          <p>These numbers are rough reference values based on uncertain usage assumptions. Real traffic peaks, spare capacity, buildings, networking, storage, and replacing hardware every 3 to 5 years would push the real cost higher. On the other hand, newer chips by 2030 and lower power draw at night would push energy use down. The calculus also covers serving only, not training models&nbsp;<a class="cite" href="#ref-3">[3]</a>.</p>
           <div id="conclusion-chart" class="out"></div>
           <div id="conclusion-out"></div>
           <p><strong>Newer hardware is much more efficient.</strong> On the large model, each of the last two rack generations roughly doubled the output tokens per kWh (see the <a href="#appendix">appendix</a>). This trend has held steady and will likely continue.</p>
@@ -294,7 +294,7 @@ description: A calculation of the hardware, energy, and capital Switzerland need
         <h3 class="sub-h">Output tokens per kWh</h3>
         <div id="efficiency" class="out"></div>
 
-        <h3 class="sub-h">System data used in the calculation</h3>
+        <h3 class="sub-h">System data used here</h3>
         <div id="facts"></div>
         <p class="note">Accelerators per system are from the vendors&nbsp;<a class="cite" href="#ref-17">[17]</a>. Power per system is from OEM and analyst specifications&nbsp;<a class="cite" href="#ref-20">[20]</a>; for the MI355X node it is our own range, from the 1.4 kW per accelerator that the vendor states plus the host; for the Vera Rubin rack we use the OEM facility TDP midpoint of 210 kW (190 kW Max-Q to 230 kW Max-P), whereas NVIDIA's DSX MaxLPS developer blog gives 136 kW as a software-managed inference operational envelope (which would cut Vera Rubin power by 35%). Throughput is output tokens per second per chip on the InferenceX "AgentX" workload&nbsp;<a class="cite" href="#ref-18">[18]</a>, which replays recorded coding-agent sessions (high input-to-output ratio with heavy KV caching), at the speed per user chosen in step 5 (90th percentile). All chips in a deployment are counted, including those used for prefill.</p>
 
@@ -304,7 +304,7 @@ description: A calculation of the hardware, energy, and capital Switzerland need
     <section class="step" id="references">
       <div class="wrap">
         <h2>References</h2>
-        <p class="prose-p">Every figure in this calculation is linked to its primary or secondary source below.</p>
+        <p class="prose-p">Every figure in this calculus is linked to its primary or secondary source below.</p>
         <ol class="sources">
           <li id="ref-1">Use of generative AI in Switzerland: 47% of people aged 16 to 74 in the last 3 months (<a href="https://ec.europa.eu/eurostat/statistics-explained/SEPDF/cache/145512.pdf">Eurostat 2025</a>, <code>isoc_ai_iaiu</code>) and 47% at least monthly, 21% weekly, 17% daily among internet users aged 14+ (<a href="https://mediachange.ch/media/medialibrary/2025/11/WIP_2025_Executive_Summary_EN.pdf">University of Zurich World Internet Project 2025</a>).</li>
           <li id="ref-2">Share of code written by AI: at Google, 75% of all new code is generated by AI and approved by engineers, according to its chief executive in April 2026, as reported by <a href="https://www.semafor.com/article/04/24/2026/google-ceo-says-75-of-companys-new-code-is-ai-generated">Semafor</a> and <a href="https://www.techspot.com/news/112152-google-ai-now-generates-75-new-code-up.html">TechSpot</a>.</li>

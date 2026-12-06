@@ -579,7 +579,7 @@
   }
 
   function factsHtml() {
-    var h = '<div class="scroll"><table class="facts"><thead><tr><th scope="col">System</th><th scope="col">Accelerators</th><th scope="col">Power per system</th><th scope="col">Used in the calculation</th><th scope="col">Price range per system</th>' +
+    var h = '<div class="scroll"><table class="facts"><thead><tr><th scope="col">System</th><th scope="col">Accelerators</th><th scope="col">Power per system</th><th scope="col">Used here</th><th scope="col">Price range per system</th>' +
       '<th scope="col">Kimi K3.1 Pro, output tok/s per chip</th><th scope="col">DeepSeek V4.1 Flash, output tok/s per chip</th></tr></thead><tbody>';
     M.SYSTEMS.forEach(function (s) {
       h += '<tr><th scope="row">' + esc(s.label) + " " + s.unit + "</th><td>" + s.gpus + "</td><td>" + s.powerText + "</td><td>" + s.powerKw + " kW</td><td>" +
