@@ -19,5 +19,30 @@
   <footer class="site-footer">
     <p>&copy; {{ site.time | date: '%Y' }} Imanol Schlag. Built with Jekyll and Claude.</p>
   </footer>
+  <script>
+    (function () {
+      if (location.hostname !== "ischlag.github.io") return;
+      var endpoint = "https://ischlag-site-analytics.imanol-schlag.workers.dev/hit";
+      function send(payload) {
+        var data = JSON.stringify(payload);
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon(endpoint, data);
+        } else {
+          fetch(endpoint, { method: "POST", body: data, keepalive: true }).catch(function () {});
+        }
+      }
+      send({ event: "pageview", path: location.pathname, referrer: document.referrer });
+      document.addEventListener("click", function (e) {
+        var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+        if (!a) return;
+        var href = a.getAttribute("href") || "";
+        var isPdf = /\.pdf($|\?)/i.test(href);
+        var isExternal = a.hostname && a.hostname !== location.hostname;
+        if (isPdf || isExternal) {
+          send({ event: "click", path: location.pathname, target: a.href });
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
