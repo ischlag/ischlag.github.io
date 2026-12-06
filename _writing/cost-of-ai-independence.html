@@ -9,9 +9,9 @@ description: An estimate of the hardware, energy, and capital Switzerland needs 
 
   <header class="hero">
     <div class="wrap">
+      <p class="kicker"><time datetime="{{ page.date | date_to_xmlschema }}">6 December 2026</time></p>
       <h1>The cost of AI independence</h1>
       <p class="lead">An estimate of the hardware, energy, and capital Switzerland needs to serve its own demand for AI, today and in 2030.</p>
-      <p class="byline">Imanol Schlag, 6 December 2026</p>
     </div>
   </header>
 
@@ -51,10 +51,10 @@ description: An estimate of the hardware, energy, and capital Switzerland needs 
         <div class="prose">
           <p>Switzerland has about 9.13 million inhabitants&nbsp;<a class="cite" href="#ref-5">[5]</a> and 5.406 million employed people&nbsp;<a class="cite" href="#ref-6">[6]</a>. We start from employed people (headcount, including about 414,000 cross-border commuters; in full-time equivalents the workforce is 4.435 million, about 18% smaller due to part-time work, so applying full-day usage to headcount is an upper bound on worker-hours). We do not count the token use of everyone else, or of people outside their work. We doubt it would change the peak, which falls in working hours, but it would add to today's daily total. We choose to split them into four tiers by how they use AI. The tiers are our own simplification, not an official classification.</p>
           <ul class="plain">
-            <li><strong>No significant use.</strong> People who do not use AI at work, or so rarely that it does not count.</li>
-            <li><strong>Chat users.</strong> People who ask an assistant questions and work with its answers. Their use is measured by the time they spend interacting with it per day.</li>
+            <li><strong>No significant use.</strong> People who do not use AI at work, or whose use is not significant enough to affect the total.</li>
+            <li><strong>Chat users.</strong> People who ask an assistant questions and work with its answers in a turn-based way. Their use is measured by the time they spend interacting with it per day.</li>
             <li><strong>Agent users.</strong> People who hand tasks to an AI agent that works on them (semi-)autonomously, for part of the day. Their use is measured by how many hours a day their agents run in the background, how many agents run at once on average, and how many tokens an agent produces per hour. One <strong>agent-hour</strong> is one agent running for one hour.</li>
-            <li><strong>Power agent users.</strong> The extreme end: people, mostly in software engineering, who direct several agents at once for the whole working day.</li>
+            <li><strong>Power agent users.</strong> The extreme end: users who direct several agents at once for the whole working day.</li>
           </ul>
           <p>Each tier gets an average number of output tokens per person per day, which follows from the settings below.</p>
         </div>
@@ -164,7 +164,7 @@ description: An estimate of the hardware, energy, and capital Switzerland needs 
         <h2>The machines</h2>
         <div class="prose">
           <p>In this step we compute how much hardware is needed to serve the peak token rate.</p>
-          <p>We consider eight systems: seven from four NVIDIA generations and one from AMD&nbsp;<a class="cite" href="#ref-17">[17]</a>: full racks, and nodes with eight accelerators. We do not run benchmarks ourselves. All throughput numbers come from InferenceX, a public benchmark by SemiAnalysis that measures how many tokens a system produces on agentic workloads&nbsp;<a class="cite" href="#ref-18">[18]</a> (with an independent vLLM measurement on Vera Rubin as a cross-check&nbsp;<a class="cite" href="#ref-19">[19]</a>). We chose the eight systems because they can be bought as standalone hardware and InferenceX has results for them with at least one of the two models; cloud-only accelerators such as Google TPU and AWS Trainium are excluded. How many tokens a system produces depends strongly on the model it serves. We therefore selected two models from InferenceX and show every system with both: a large one (Kimi K3.1 Pro, 2.8T parameters) and a more efficient medium-sized one (DeepSeek V4.1 Flash, 552B parameters).</p>
+          <p>We consider eight systems: seven from four NVIDIA generations and one from AMD&nbsp;<a class="cite" href="#ref-17">[17]</a>: full racks, and nodes with eight accelerators. We do not run benchmarks ourselves. All throughput numbers come from InferenceX, a public benchmark by SemiAnalysis that measures how many tokens a system produces on agentic workloads&nbsp;<a class="cite" href="#ref-18">[18]</a> (with an independent vLLM measurement on Vera Rubin as a cross-check&nbsp;<a class="cite" href="#ref-19">[19]</a>). We chose the eight systems because they can be bought as standalone hardware and InferenceX has results for them with at least one of the two models; cloud-only accelerators such as Google TPU and AWS Trainium are excluded (NVIDIA's latest Vera Rubin system still outperforms them, so excluding them does not meaningfully change our estimate). How many tokens a system produces depends strongly on the model it serves. We therefore selected two very popular models from Chinese technology companies on InferenceX and show every system with both: one of the largest open-weight models (Kimi K3.1 Pro, 2.8T parameters) and a more efficient medium-sized one (DeepSeek V4.1 Flash, 552B parameters).</p>
           <p>InferenceX measures each system at several speeds. The faster a system serves each user, the fewer tokens it produces in total. By default we use its results at 100 output tokens per second for each chat or agent. You can choose another speed below.</p>
           <p>To get the number of systems, we divide the peak token rate by the tokens per second that one system produces at this speed, and round up. For simplicity, each row assumes that the whole demand of Switzerland is served by that one type of system.</p>
         </div>
@@ -224,13 +224,13 @@ description: An estimate of the hardware, energy, and capital Switzerland needs 
           <div class="col"><h3 class="col-h">Today</h3><div id="cost-today" class="controls"></div></div>
           <div class="col"><h3 class="col-h">2030</h3><div id="cost-future" class="controls"></div></div>
         </div>
-        <h3 class="sub-h">Cost for all systems</h3>
+        <h3 class="sub-h" id="cost-table-h">Cost to serve the estimated national demand, by system</h3>
         <div id="cost-table" class="out"></div>
         <p class="note">Each row is one way to serve the whole demand: the number of systems of that type, what they cost to buy, and what their electricity costs per year, today and in 2030. Rows marked (estimate), * and ** carry the caveats given in step 5.</p>
         <div id="token-price-note" class="footnotes"></div>
         <div class="why-data" hidden>
           <p id="why-today-price">The 2025 industrial price for Swiss consumers above 20 GWh a year&nbsp;<a class="cite" href="#ref-26">[26]</a>, without the renewable surcharge of 2.3 centimes (electricity-intensive data centres generally qualify for a full refund under Art. 39 EnG; with the surcharge it is CHF 0.213). This is a conservative upper bound: a 500 MW facility connected to the high-voltage transmission grid on wholesale or PPA contracts would likely pay closer to CHF 0.10 to 0.14 per kWh.</p>
-          <p id="why-future-price">The industrial price doubled in the ten years to 2025&nbsp;<a class="cite" href="#ref-26">[26]</a>, a rise of about one centime per year, which linearly gives CHF 0.24 in 2030. That ten-year slope was heavily shaped by the 2022 to 2023 energy crisis, and regulated ElCom and Swissgrid tariffs have fallen in 2025 to 2027, so CHF 0.24 is a high-side scenario.</p>
+          <p id="why-future-price">The industrial price doubled in the ten years to 2025&nbsp;<a class="cite" href="#ref-26">[26]</a>, a rise of about one centime per year, which linearly gives CHF 0.24 in 2030. That ten-year slope was heavily shaped by the 2022 to 2023 energy crisis, and regulated ElCom and Swissgrid tariffs have fallen in 2025 to 2027, so CHF 0.24 is a high-side scenario, though we think it is plausible if electricity generation does not grow as quickly as data centre buildout.</p>
         </div>
       </div>
     </section>
@@ -346,5 +346,5 @@ description: An estimate of the hardware, energy, and capital Switzerland needs 
     <div class="wrap"><p>All figures are estimates. December 2026. <a href="{{ "/writing/" | relative_url }}">&larr; All writing</a></p></div>
   </footer>
 </div>
-<script src="{{ "/assets/cost-of-ai-independence/model.js" | relative_url }}"></script>
-<script src="{{ "/assets/cost-of-ai-independence/app.js" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/model.js?v=4" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/app.js?v=4" | relative_url }}"></script>
