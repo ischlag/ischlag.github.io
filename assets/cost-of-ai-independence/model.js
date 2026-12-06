@@ -45,7 +45,7 @@
    */
   var SYSTEMS = [
     {
-      key: "vr", label: "Vera Rubin NVL72", unit: "rack", gpus: 72,
+      key: "vr", label: "Vera Rubin NVL72", unit: "rack", gpus: 72, year: 2026,
       powerText: "190 to 230 kW", powerKw: 210, costM: [7, 9],
       tput: {
         kimi: { tps: [531, 531], kind: "measured", at: 100 },
@@ -53,7 +53,7 @@
       }
     },
     {
-      key: "gb300", label: "GB300 NVL72", unit: "rack", gpus: 72,
+      key: "gb300", label: "GB300 NVL72", unit: "rack", gpus: 72, year: 2025,
       powerText: "132 to 142 kW", powerKw: 137, costM: [4, 6.5],
       tput: {
         kimi: { tps: [180, 180], kind: "measured", at: 100 },
@@ -61,15 +61,7 @@
       }
     },
     {
-      key: "gb200", label: "GB200 NVL72", unit: "rack", gpus: 72,
-      powerText: "about 120 kW", powerKw: 120, costM: [2, 3.9],
-      tput: {
-        kimi: { tps: [73, 73], kind: "measured", at: 100 },
-        flash: { tps: [5935, 5935], kind: "measured", at: 126 }
-      }
-    },
-    {
-      key: "b300", label: "B300 8-GPU", unit: "node", gpus: 8,
+      key: "b300", label: "B300 8-GPU", unit: "node", gpus: 8, year: 2025,
       powerText: "14 to 15 kW", powerKw: 14.5, costM: [0.40, 0.65],
       tput: {
         kimi: { tps: [98, 98], kind: "measured", at: 100 },
@@ -77,17 +69,9 @@
       }
     },
     {
-      key: "b200", label: "B200 8-GPU", unit: "node", gpus: 8,
-      powerText: "about 14.3 kW", powerKw: 14.3, costM: [0.36, 0.56],
-      tput: {
-        kimi: { tps: [23, 23], kind: "measured", at: 100 },
-        flash: { tps: [2800, 2800], kind: "measured", at: 107 }
-      }
-    },
-    {
       // AMD. Power: 8 x 1.4 kW accelerators plus host; price: reseller range
       // for an 8-GPU system (SOURCES.md section 23).
-      key: "mi355x", label: "MI355X 8-GPU", unit: "node", gpus: 8,
+      key: "mi355x", label: "MI355X 8-GPU", unit: "node", gpus: 8, year: 2025,
       powerText: "13 to 17 kW", powerKw: 15, costM: [0.30, 0.39],
       tput: {
         kimi: { tps: [84, 84], kind: "measured", at: 100 },
@@ -95,7 +79,23 @@
       }
     },
     {
-      key: "h200", label: "H200 8-GPU", unit: "node", gpus: 8,
+      key: "gb200", label: "GB200 NVL72", unit: "rack", gpus: 72, year: 2024,
+      powerText: "about 120 kW", powerKw: 120, costM: [2, 3.9],
+      tput: {
+        kimi: { tps: [73, 73], kind: "measured", at: 100 },
+        flash: { tps: [5935, 5935], kind: "measured", at: 126 }
+      }
+    },
+    {
+      key: "b200", label: "B200 8-GPU", unit: "node", gpus: 8, year: 2024,
+      powerText: "about 14.3 kW", powerKw: 14.3, costM: [0.36, 0.56],
+      tput: {
+        kimi: { tps: [23, 23], kind: "measured", at: 100 },
+        flash: { tps: [2800, 2800], kind: "measured", at: 107 }
+      }
+    },
+    {
+      key: "h200", label: "H200 8-GPU", unit: "node", gpus: 8, year: 2024,
       powerText: "about 10.2 kW", powerKw: 10.2, costM: [0.30, 0.35],
       tput: {
         kimi: { tps: null, kind: "not-run", at: null },
@@ -103,7 +103,7 @@
       }
     },
     {
-      key: "h100", label: "H100 8-GPU", unit: "node", gpus: 8,
+      key: "h100", label: "H100 8-GPU", unit: "node", gpus: 8, year: 2022,
       powerText: "about 10.2 kW", powerKw: 10.2, costM: [0.19, 0.44],
       tput: {
         kimi: { tps: null, kind: "not-run", at: null },
