@@ -842,6 +842,81 @@
     update();
   }
 
+  // Hover/focus preview popover for footnote references (<a class="cite" href="#ref-N">).
+  function initCitePopover(app) {
+    if (typeof document.createElement !== "function" || !document.body) return;
+    var pop = document.createElement("div");
+    pop.className = "cite-pop";
+    pop.setAttribute("role", "tooltip");
+    pop.hidden = true;
+    var host = document.getElementById("ti-article") || document.body;
+    host.appendChild(pop);
+
+    var hideTimer = null;
+    var activeCite = null;
+
+    function cancelHide() {
+      if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+    }
+    function scheduleHide() {
+      cancelHide();
+      hideTimer = setTimeout(function () {
+        pop.hidden = true;
+        activeCite = null;
+      }, 200);
+    }
+    function showFor(citeEl) {
+      var href = citeEl.getAttribute("href") || "";
+      if (href.indexOf("#ref-") !== 0) return;
+      var ref = document.getElementById(href.slice(1));
+      if (!ref) return;
+      cancelHide();
+      activeCite = citeEl;
+      var num = citeEl.textContent.replace(/[\[\]]/g, "");
+      pop.innerHTML = '<div class="cite-pop-h">Reference ' + esc(num) + '</div><div class="cite-pop-b">' + ref.innerHTML + "</div>";
+      pop.hidden = false;
+
+      var rect = citeEl.getBoundingClientRect();
+      var pw = pop.offsetWidth || 340;
+      var ph = pop.offsetHeight || 100;
+      var vw = window.innerWidth || 1024;
+      var vh = window.innerHeight || 768;
+      var pad = 12;
+      var left = Math.min(Math.max(pad, rect.left + rect.width / 2 - pw / 2), Math.max(pad, vw - pw - pad));
+      var top = rect.top - ph - 8;
+      if (top < pad) top = Math.min(vh - ph - pad, rect.bottom + 8);
+      pop.style.left = Math.round(left) + "px";
+      pop.style.top = Math.round(Math.max(pad, top)) + "px";
+    }
+
+    function findCite(node) {
+      return node && typeof node.closest === "function" ? node.closest("a.cite") : null;
+    }
+
+    app.addEventListener("mouseover", function (e) {
+      var c = findCite(e.target);
+      if (c) showFor(c);
+    });
+    app.addEventListener("mouseout", function (e) {
+      if (activeCite && findCite(e.target)) scheduleHide();
+    });
+    app.addEventListener("focusin", function (e) {
+      var c = findCite(e.target);
+      if (c) showFor(c);
+    });
+    app.addEventListener("focusout", function (e) {
+      if (activeCite && findCite(e.target)) scheduleHide();
+    });
+    pop.addEventListener("mouseenter", cancelHide);
+    pop.addEventListener("mouseleave", scheduleHide);
+    pop.addEventListener("focusin", cancelHide);
+    pop.addEventListener("focusout", scheduleHide);
+    if (typeof window.addEventListener === "function") {
+      window.addEventListener("scroll", function () { if (!pop.hidden) pop.hidden = true; }, { passive: true });
+      window.addEventListener("keydown", function (e) { if (e.key === "Escape") pop.hidden = true; });
+    }
+  }
+
   function init() {
     SCENARIOS.forEach(function (sc) { renderControls(sc.key); });
     setHtml("ref-box", refSelects());
@@ -851,6 +926,7 @@
     app.addEventListener("change", onInput);
     app.addEventListener("click", onClick);
     app.addEventListener("toggle", alignPairs, true);
+    initCitePopover(app);
     if (typeof window.addEventListener === "function") {
       window.addEventListener("resize", alignPairs);
       window.addEventListener("load", alignPairs);
