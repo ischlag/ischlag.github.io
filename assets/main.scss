@@ -209,18 +209,44 @@ h1, h2, h3 {
 
 // Homepage/About styling
 .hero-section {
-  margin-bottom: 0;
+  margin-bottom: 1.5rem;
   
   .hero-content {
     display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 3rem;
-    align-items: center;
+    grid-template-columns: 2fr 0.85fr;
+    gap: 2.5rem;
+    align-items: start;
     margin: 0;
   }
 
   .hero-text {
-    transform: translateY(-2.25rem);
+    .hero-role {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #555;
+      margin: 0 0 1rem 0;
+
+      a {
+        color: #555;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+
+        &:hover {
+          color: #222;
+        }
+      }
+    }
+
+    p {
+      font-size: 1.05rem;
+      margin: 0 0 0.9rem 0;
+      color: #333;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
 
     h1 {
       font-size: 3rem;
@@ -245,17 +271,18 @@ h1, h2, h3 {
     .social-icons {
       display: flex;
       justify-content: center;
-      gap: 0.75rem;
-      margin-top: 1rem;
+      gap: 0.35rem 0.5rem;
+      margin-top: 0.85rem;
       flex-wrap: wrap;
       
       a {
-        font-size: 1rem;
+        font-size: 0.85rem;
         text-decoration: none;
         color: #0066cc;
         transition: color 0.2s ease;
         font-family: 'Courier New', monospace;
         font-weight: bold;
+        white-space: nowrap;
         
         &:hover {
           color: #004499;
@@ -1348,4 +1375,205 @@ h1, h2, h3 {
   background: #e8f0fe;
   color: #1a56b0;
   font-weight: 600;
+}
+
+// Writing section (index + long-form article reading layout)
+.writing-index {
+  .writing-list {
+    margin: 2rem 0;
+  }
+
+  .writing-entry {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 1.5rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid #eee;
+    align-items: baseline;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  .writing-entry-date {
+    font-size: 0.9rem;
+    color: #666;
+    font-family: 'Helvetica Neue', sans-serif;
+  }
+
+  .writing-entry-content {
+    h2 {
+      margin: 0 0 0.35rem 0;
+      font-size: 1.25rem;
+
+      a {
+        color: #222;
+        text-decoration: none;
+
+        &:hover {
+          color: #0066cc;
+        }
+      }
+    }
+
+    p {
+      margin: 0;
+      color: #555;
+      font-size: 0.95rem;
+    }
+  }
+
+  .writing-empty {
+    color: #666;
+    font-style: italic;
+    margin-top: 2rem;
+  }
+}
+
+.writing-article {
+  max-width: 700px;
+  margin: 0 auto;
+
+  .writing-header {
+    margin: 1rem 0 2.25rem 0;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #eee;
+
+    .writing-meta {
+      margin: 0 0 0.75rem 0;
+      font-size: 0.9rem;
+      color: #666;
+      font-family: 'Helvetica Neue', sans-serif;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.2rem;
+      line-height: 1.2;
+      color: #222;
+    }
+
+    .writing-subtitle {
+      margin: 0.75rem 0 0 0;
+      font-size: 1.15rem;
+      color: #555;
+      line-height: 1.5;
+    }
+  }
+
+  .writing-body {
+    font-size: 1.08rem;
+    line-height: 1.75;
+    color: #2c2c2c;
+
+    h2 {
+      margin-top: 2.25rem;
+      font-size: 1.45rem;
+    }
+
+    h3 {
+      margin-top: 1.75rem;
+      font-size: 1.15rem;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      margin: 1.5rem 0;
+    }
+
+    blockquote {
+      margin: 1.5rem 0;
+      padding: 0.25rem 1.25rem;
+      border-left: 3px solid #ccc;
+      color: #555;
+    }
+
+    pre {
+      background: #f6f6f6;
+      padding: 1rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 0.9rem;
+    }
+
+    code {
+      background: #f4f4f4;
+      padding: 0.1rem 0.35rem;
+      border-radius: 3px;
+      font-size: 0.9em;
+    }
+
+    pre code {
+      background: none;
+      padding: 0;
+    }
+  }
+
+  .writing-footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #eee;
+    font-size: 0.95rem;
+    color: #666;
+  }
+}
+
+// Structured CV summary
+.cv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0 0 2.5rem 0;
+}
+
+.cv-section {
+  margin: 2rem 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid #eee;
+
+  h2 {
+    margin: 0 0 1rem 0;
+    font-size: 1.25rem;
+  }
+}
+
+.cv-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  td {
+    padding: 0.45rem 1rem 0.45rem 0;
+    vertical-align: top;
+    line-height: 1.5;
+
+    &:first-child {
+      width: 9rem;
+      color: #666;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+  }
+
+  .cv-detail {
+    color: #555;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .writing-index .writing-entry {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .cv-table td:first-child {
+    width: auto;
+    white-space: normal;
+  }
 }

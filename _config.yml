@@ -1,6 +1,6 @@
 title: Imanol Schlag
-tagline: AI Research Scientist at the ETH AI Center
-description: AI Research Scientist at the ETH AI Center and co-lead of Apertus, the fully open large language model of the Swiss AI Initiative.
+tagline: Apertus Lead at ETH Zurich | AI Research Scientist at the ETH AI Center
+description: Apertus Lead at ETH Zurich and AI Research Scientist at the ETH AI Center, leading the ETH Zurich team behind Apertus, the fully open large language model of the Swiss AI Initiative.
 url: "https://ischlag.github.io"
 baseurl: ""
 lang: en_GB
@@ -12,6 +12,7 @@ author:
 
 twitter:
   username: imanolschlag
+  card: summary_large_image
 
 social:
   name: Imanol Schlag
@@ -50,6 +51,9 @@ collections:
   roles:
     output: true
     permalink: /student-roles/:name/
+  writing:
+    output: true
+    permalink: /writing/:name/
 
 defaults:
   - scope:
@@ -70,6 +74,11 @@ defaults:
       layout: role
       noindex: true
       sitemap: false
+  - scope:
+      path: ""
+      type: writing
+    values:
+      layout: article
 
 sass:
   sass_dir: _sass

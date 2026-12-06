@@ -4,13 +4,13 @@ title: Research
 ---
 
 <div class="research-intro">
-  <p>My research focuses on three interconnected areas. Below are my <a href="https://scholar.google.com/citations?user=nFQJEskAAAAJ&hl=en&oi=ao" target="_blank">publications</a> organised by these research themes, with each paper listed in its primary category despite potential overlap.</p>
+  <p>My research focuses on three interconnected areas. Below are my <a href="https://scholar.google.com/citations?user=nFQJEskAAAAJ&view_op=list_works&sortby=pubdate" target="_blank">publications</a> organised by these research themes, with each paper listed in its primary category despite potential overlap.</p>
 </div>
 
 ## Open-Source LLMs and Responsible AI
 
 <div class="research-section-intro">
-  <p>I focus on developing open-source LLMs that are transparent and compliant with current legal frameworks. This work provides a foundation for society to build trustworthy AI products and services while enabling researchers to better understand the benefits and risks of LLM-based systems. Key technical challenges include quantifying the impact of training data governance decisions, understanding memorisation risks in large-scale models, and developing infrastructure that democratises access to language modelling research across different computational scales.</p>
+  <p>I focus on developing open-source LLMs that are transparent and trustworthy. This work provides a foundation for society to build reliable AI products and services while enabling researchers to better understand the benefits and risks of LLM-based systems. Key technical challenges include quantifying the impact of training data governance decisions, understanding memorisation risks in large-scale models, and developing infrastructure that democratises access to language modelling research across different computational scales.</p>
 </div>
 
 <div class="paper-list-compact">
