@@ -430,10 +430,10 @@
         axis += '<span class="tick-l" style="left:' + p + '%">' + lab + "</span>";
       }
     }
-    var h = '<div class="scroll"><table class="chart"><thead><tr><th scope="col">System</th><th scope="col">Systems needed, today</th><th scope="col">Systems needed, 2030</th>' +
+    var h = '<div class="scroll"><table class="chart"><thead><tr><th scope="col">System</th><th scope="col">Released</th><th scope="col">Systems needed, today</th><th scope="col">Systems needed, 2030</th>' +
       '<th scope="col" class="axis-h"><span class="axis-t">Number of systems needed (each gridline is ten times the one before)</span><span class="axis" aria-hidden="true">' + axis + "</span></th></tr></thead>";
     M.MODELS.forEach(function (m, j) {
-      h += '<tbody><tr class="grp"><th colspan="4" scope="colgroup">' + modelTitle(j) + "</th></tr>";
+      h += '<tbody><tr class="grp"><th colspan="5" scope="colgroup">' + modelTitle(j) + "</th></tr>";
       M.SYSTEMS.forEach(function (sys, i) {
         var ra = a.systems[i].rows[j], rb = b.systems[i].rows[j];
         var cls = ra.kind === "measured" ? "" : "flagged";
@@ -451,8 +451,9 @@
           trk += '<span class="link" style="left:' + pos(lo) + "%;width:" + (pos(hi) - pos(lo)).toFixed(2) + '%"></span>' +
             mark(ra, "d-today") + mark(rb, "d-future");
         }
+        var yr = sys.year || ({ vr: 2026, gb300: 2025, gb200: 2024, b300: 2025, b200: 2024, mi355x: 2025, h200: 2024, h100: 2022 })[sys.key] || "";
         h += "<tr" + (cls.trim() ? ' class="' + cls.trim() + '"' : "") + '><th scope="row">' + esc(sys.label) + " " + sys.unit + "s</th>" +
-          '<td class="n">' + countText(ra) + '</td><td class="n">' + countText(rb) + "</td>" +
+          '<td class="n">' + yr + '</td><td class="n">' + countText(ra) + '</td><td class="n">' + countText(rb) + "</td>" +
           '<td class="trk-c"><div class="trk" aria-hidden="true">' + trk + "</div></td></tr>";
       });
       h += "</tbody>";
@@ -468,7 +469,7 @@
   // says which scenario it belongs to. markRef highlights the selected row.
   function fullTable(a, b, cols, markRef) {
     var n = cols.length;
-    var h = '<div class="scroll"><table class="full"><thead><tr><th scope="col" rowspan="2">System</th>' +
+    var h = '<div class="scroll"><table class="full"><thead><tr><th scope="col" rowspan="2">System</th><th scope="col" rowspan="2">Released</th>' +
       '<th scope="colgroup" colspan="' + n + '" class="g-today">Today</th>' +
       '<th scope="colgroup" colspan="' + n + '" class="g-future">2030</th></tr><tr>';
     [0, 1].forEach(function () {
@@ -476,13 +477,14 @@
     });
     h += "</tr></thead>";
     M.MODELS.forEach(function (m, j) {
-      h += '<tbody><tr class="grp"><th colspan="' + (1 + n * 2) + '" scope="colgroup">' + modelTitle(j) + "</th></tr>";
+      h += '<tbody><tr class="grp"><th colspan="' + (2 + n * 2) + '" scope="colgroup">' + modelTitle(j) + "</th></tr>";
       M.SYSTEMS.forEach(function (sys, i) {
         var ra = a.systems[i].rows[j], rb = b.systems[i].rows[j];
         var sel = markRef && i === ref.sys && j === ref.model;
         var cls = (ra.kind === "measured" ? "" : "flagged") + (sel ? " is-ref" : "");
+        var yr = sys.year || ({ vr: 2026, gb300: 2025, gb200: 2024, b300: 2025, b200: 2024, mi355x: 2025, h200: 2024, h100: 2022 })[sys.key] || "";
         h += "<tr" + (cls.trim() ? ' class="' + cls.trim() + '"' : "") + '><th scope="row">' + esc(sys.label) + " " + sys.unit + "s" + MARK[ra.kind] +
-          (sel ? ' <span class="tag">selected</span>' : "") + "</th>";
+          (sel ? ' <span class="tag">selected</span>' : "") + '</th><td class="n">' + yr + "</td>";
         [ra, rb].forEach(function (r) {
           cols.forEach(function (c, k) { h += "<td" + (k === 0 ? ' class="g-first"' : "") + ">" + c.f(r) + "</td>"; });
         });
@@ -638,7 +640,7 @@
         { label: "2030", value: rb.hardware, text: range(rb.hardware, usd), cls: "b-future" },
         { label: "Gotthard Base Tunnel" + cite("gotthard"), value: S.gotthardUSD, text: "about " + usd(S.gotthardUSD) + " (CHF 12.2B)", cls: "b-fix" }
       ], hMax, "short") +
-      '<p class="note">' + esc(sys.label) + " " + sys.unit + "s serving " + esc(mod.label) + " at " + a.speed + ' tokens per second per user (change in <a href="#power">step 6</a>). Grey bars are Swiss reference values.</p></div>';
+      '<p class="note">' + esc(sys.label) + " " + sys.unit + "s serving a " + esc(mod.label) + "-sized model at " + a.speed + ' tokens per second per user (change in <a href="#power">step 6</a>). Grey bars are Swiss reference values.</p></div>';
   }
 
   // The practical conclusion: follows the selected system and model from step 6.
@@ -647,13 +649,13 @@
     var ra = refRow(a), rb = refRow(b);
     var firstPara;
     if (!ra.totalMW || !rb.totalMW) {
-      firstPara = "<p><strong>What it takes to be a net token exporter.</strong> " + esc(sys.label) + " " + sys.unit + "s serving " + esc(mod.label) +
+      firstPara = "<p><strong>What it takes to be a net token exporter.</strong> " + esc(sys.label) + " " + sys.unit + "s serving a " + esc(mod.label) + "-sized model" +
         ' were not measured on InferenceX. Select another system or model in <a href="#power">step 6</a> to see the hardware and energy figures here.</p>';
     } else {
       var cb = M.context(rb.totalMW[1]);
       function units(r) { return "about " + range(r.systems, sig3) + " " + sys.unit + (r.systems[1] === 1 ? "" : "s"); }
       function span(pair, f) { var x = f(pair[0]), y = f(pair[1]); return x === y ? "about " + x : "between about " + x + " and " + y; }
-      firstPara = "<p><strong>What it takes to be a net token exporter.</strong> To serve " + esc(mod.label) + " in Switzerland in 2030 on " + esc(sys.label) + " " + sys.unit + "s, the country would need " +
+      firstPara = "<p><strong>What it takes to be a net token exporter.</strong> To serve a " + esc(mod.label) + "-sized model in Switzerland in 2030 on " + esc(sys.label) + " " + sys.unit + "s, the country would need " +
         units(rb) + " (" + range(rb.totalMW, gw) + " with cooling, up from " + units(ra) + " and " + range(ra.totalMW, mw) + " MW today). " +
         "Running at full power all year, that uses about " + twh(cb.twhYear) + " TWh of electricity, roughly " + mult(cb.ofZurich) + (cb.ofZurich < 0.9995 ? " of" : "") + " the electricity consumption of the city of Zurich (and " + mult(cb.ofBeznauUnit) +
         (cb.ofBeznauUnit < 0.9995 ? " of" : "") + " one Beznau nuclear unit). The " + sys.unit + "s alone cost " +
@@ -679,11 +681,11 @@
     }
     var h = '<div class="scroll"><table class="facts eff"><thead><tr><th scope="col">Output tokens per kWh, at ' + speed + ' tokens per second per user</th>' +
       '<th scope="col">Large model (Kimi K3.1 Pro)</th><th scope="col">Medium model (DeepSeek V4.1 Flash)</th></tr></thead><tbody>';
-    M.SYSTEMS.slice().reverse().forEach(function (s) {
+    M.SYSTEMS.forEach(function (s) {
       h += '<tr><th scope="row">' + esc(s.label) + " " + s.unit + "</th><td>" + cell(s, "kimi") + "</td><td>" + cell(s, "flash") + "</td></tr>";
     });
     return h + "</tbody></table></div>" +
-      '<p class="note">Oldest system first. Power of the systems only, without the overhead. Marks as in step 5: (estimate) is our own estimate, * does not reach the speed, ** was not measured.</p>';
+      '<p class="note">Newest system first. Power of the systems only, without the overhead. Marks as in step 5: (estimate) is our own estimate, * does not reach the speed, ** was not measured.</p>';
   }
 
   // Ballpark all-in price per 1M output tokens for the selected system and model
@@ -738,6 +740,7 @@
       { title: "Power, with overhead", f: function (r) { return r.totalMW ? range(r.totalMW, mw) + " MW" : "Not measured"; } },
       { title: "Energy per day", f: function (r) { return r.energyMWh ? range(r.energyMWh, mwh) + " MWh" : "Not measured"; } }
     ], false));
+    setText("cost-table-h", "Cost to serve the estimated national demand (" + tokens(a.total) + " tokens/day today, " + tokens(b.total) + " in 2030), by system");
     setHtml("cost-table", fullTable(a, b, [COL_SYSTEMS,
       { title: "Hardware, bought once", f: function (r) { return r.hardware ? range(r.hardware, usd) : "Not measured"; } },
       { title: "Electricity per year", f: function (r) { return r.elecYear ? range(r.elecYear, chf) : "Not measured"; } }
