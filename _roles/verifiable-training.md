@@ -4,7 +4,7 @@ type: Semester Project or MSc Thesis
 project: Apertus 2 Flash
 order: 6
 status: Open
-supervision: "Supervised by James Chiang (Applied Cryptography Group, ETH Zurich) and Imanol Schlag"
+supervision: "Supervised by James Chiang (Systems Security Group, ETH Zurich) and Imanol Schlag"
 form: https://docs.google.com/forms/d/e/1FAIpQLSdSTBmgZywL4pWajNtSIa20tnOctZ7MI9pA2HVRxqr_XeMSPQ/viewform
 ---
 
@@ -21,4 +21,4 @@ This project builds on that work. Its objective is to make verification feasible
 - Srivastava, Arora and Boneh, [Optimistic Verifiable Training by Controlling Hardware Nondeterminism](https://arxiv.org/abs/2403.09603), 2024
 - Jia et al., [Proof-of-Learning: Definitions and Practice](https://arxiv.org/abs/2103.05633), 2021
 
-**Who we are looking for.** A student with strong systems and PyTorch skills, a careful experimental approach, and an interest in both large-scale training and cryptography. Experience with distributed training or GPU programming is an advantage.
+**Who we are looking for.** A student with strong systems and PyTorch skills, a careful experimental approach, and an interest in large-scale training. Experience with distributed training or GPU programming, or an interest in cryptography, is an advantage.
