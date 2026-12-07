@@ -1,0 +1,359 @@
+---
+layout: default
+title: Die Kosten der KI-Unabhängigkeit
+date: 2026-12-06
+description: Eine Schätzung von Hardware, Energie und Kapital, die die Schweiz braucht, um ihren eigenen Bedarf an KI zu decken, heute und 2030.
+---
+<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css" | relative_url }}">
+<div id="ti-article">
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <p class="kicker"><time datetime="{{ page.date | date_to_xmlschema }}">6. Dezember 2026</time></p>
+        <nav class="lang-bar" aria-label="Sprache">
+          <a href="{{ "/writing/cost-of-ai-independence/" | relative_url }}" hreflang="en">🇬🇧 EN</a>
+          <span class="lang-cur" aria-current="page">🇩🇪 DE</span>
+          <a href="{{ "/writing/cost-of-ai-independence/fr/" | relative_url }}" hreflang="fr">🇫🇷 FR</a>
+          <a href="{{ "/writing/cost-of-ai-independence/it/" | relative_url }}" hreflang="it">🇮🇹 IT</a>
+        </nav>
+      </div>
+      <h1>Die Kosten der KI-Unabhängigkeit</h1>
+      <p class="lead">Eine Schätzung von Hardware, Energie und Kapital, die die Schweiz braucht, um ihren eigenen Bedarf an KI zu decken, heute und 2030.</p>
+      <p class="mt-banner"><strong>Hinweis:</strong> Diese deutsche Fassung wurde maschinell aus dem Englischen übersetzt. Das <a href="{{ "/writing/cost-of-ai-independence/" | relative_url }}">englische Original</a> ist die massgebliche Version.</p>
+    </div>
+  </header>
+
+  <div id="app">
+
+    <section class="step" id="setting">
+      <div class="wrap">
+        <div class="prose">
+          <p>KI zeichnet sich als die nächste technologische Revolution ab. In der Schweiz nutzt bereits fast die Hälfte der Bevölkerung generative KI&nbsp;<a class="cite" href="#ref-1">[1]</a>, und in der Softwareentwicklung schreibt KI heute einen Grossteil des neuen Codes&nbsp;<a class="cite" href="#ref-2">[2]</a>. Arbeit dieser Art wird in Tokens bezahlt und gemessen, den Texteinheiten, die ein Modell liest und schreibt. Wenn Agenten sich aus der Softwareentwicklung und Forschung auf weitere Bereiche ausbreiten, dürfte die Nachfrage nach Tokens stark wachsen. Goldman Sachs erwartet für 2030 einen weltweiten Token-Verbrauch, der rund 24-mal so hoch ist wie 2026&nbsp;<a class="cite" href="#ref-3">[3]</a>.</p>
+          <p>Wird diese Nachfrage aus dem Ausland bedient, wird die Schweiz zu einem <strong class="term">Token-Importeur</strong>. Die Arbeit ihrer Unternehmen, Verwaltungen und Forschenden läuft dann auf Infrastruktur, die das Land nicht kontrolliert. Der Zugang kann von anderen bepreist, rationiert oder entzogen werden, und die Daten wandern dorthin, wo die Maschinen stehen.</p>
+          <p>Die Alternative besteht darin, KI-Modelle in der Schweiz selbst zu betreiben. Ein Land, das mehr Tokens produziert, als es verbraucht, ist ein <strong class="term">Token-Exporteur</strong>. Der erste Schritt dorthin ist die Fähigkeit, den eigenen Bedarf des Landes zu decken. Doch was wäre dafür nötig? Die Investitionen in den Vereinigten Staaten sind gewaltig: Fünf der grössten Technologieunternehmen sind auf Kurs, allein 2026 mehr als 800 Milliarden Dollar auszugeben, vorwiegend für KI-Infrastruktur&nbsp;<a class="cite" href="#ref-4">[4]</a>. Um das in Schweizer Massstäbe zu setzen: 800 Milliarden Dollar entsprechen ungefähr vier Fünfteln des gesamten jährlichen Schweizer BIP (rund 1 Billion Dollar) und mehr als dem Siebenfachen des gesamten Schweizer Bundeshaushalts (CHF 91.1 Milliarden im Jahr 2026)&nbsp;<a class="cite" href="#ref-30">[30]</a>. Diese Summen sind auf einen Weltmarkt ausgelegt. Was ist die richtige Grösse für die Schweiz?</p>
+          <p>Warum die Schweiz? Erstens ist dies das Umfeld, in dem ich arbeite. Zweitens verfügt die Schweiz über gründliche, gut zugängliche nationale Statistiken, die ich kenne. Eine ähnliche Rechnung lässt sich auf jedes andere Land oder auf Europa als Ganzes anwenden, wenn auch vermutlich mit grösserer Unsicherheit.</p>
+          <p>Diese Rechnung baut eine Schätzung von Grund auf auf. Sie beginnt mit anpassbaren Annahmen darüber, wie viele Tokens die erwerbstätige Bevölkerung und ihre Unternehmen nutzen. Daraus leitet sie ab, welche Hardware diese Nachfrage in brauchbarer Geschwindigkeit bedient, wie viel Strom diese Hardware zieht und was das alles kostet. Das Ergebnis ist eine Schätzung von Hardware, Energie und Kapital, die für Unabhängigkeit auf Ebene der Infrastruktur nötig sind.</p>
+          <p>Diese Unabhängigkeit beschränkt sich darauf, wo die Modelle laufen. Die Rechnung <u class="key">nimmt an, dass die Chips gekauft werden können und dass leistungsfähige Modelle verfügbar sind</u>, die darauf laufen. Wer die Chips herstellt und wer die Modelle trainiert, liegt ausserhalb ihres Rahmens. Natürlich ist ein Land, das bei einem von beiden von anderen abhängt, nicht vollständig unabhängig.</p>
+          <p>Die Rechnung folgt sieben Schritten:</p>
+          <ol class="toc">
+            <li><a href="#people">KI-unterstützte Menschen bei der Arbeit</a>: wie viele Erwerbstätige KI nutzen und wie viele Tokens jede Person pro Tag verbraucht.</li>
+            <li><a href="#agents">Agenten, die nie Feierabend machen</a>: wie viele durchgehend aktive Agenten Unternehmen betreiben und wie viele Tokens sie erzeugen.</li>
+            <li><a href="#day">Der Token-Bedarf eines Tages</a>: beides zusammengezählt zum nationalen Bedarf pro Arbeitstag.</li>
+            <li><a href="#busy">Die Spitze des Tages</a>: die maximale Token-Rate und wie viele Chats und Agenten gleichzeitig laufen.</li>
+            <li><a href="#machines">Die Maschinen</a>: wie viel Hardware dafür nötig ist, über heutige Produkte und zwei Modelle hinweg.</li>
+            <li><a href="#power">Leistung und Energie</a>: welche Leistung und Energie die Hardware zieht, verglichen mit Schweizer Stromverbrauch und -produktion.</li>
+            <li><a href="#cost">Die Rechnung</a>: was das alles kostet.</li>
+          </ol>
+          <p>Auf die Schritte folgt ein <a href="#conclusion">Fazit</a>.</p>
+          <p>Zwei Szenarien laufen durch alle Schritte nebeneinander: heute links und 2030 rechts. Die Schlussfolgerungen dieses Artikels hängen stark von den getroffenen Annahmen ab, und die Unsicherheit ist gross. Sie können diese Annahmen nach eigener Einschätzung anpassen, wodurch sich das Fazit automatisch aktualisiert. Ich behaupte nicht, dass die Standardwerte die richtigen Annahmen sind; sie sind eine fundierte Schätzung meinerseits.</p>
+          <p>Alle Ergebnisse sind Schätzungen. Mit den Standardannahmen liegt der Bedarf weit unter den US-Zahlen, wächst aber rasch: Die Nachfrage steigt zwischen heute und 2030 um mehr als das 40-Fache, was den Leistungs- und Hardwarebedarf ebenfalls rund 40-fach in die Milliarden Dollar und Hunderte Megawatt treibt. Ein mittelgrosses Modell bräuchte nur einen kleinen Bruchteil davon, während ältere Hardware ein Vielfaches kosten würde. Die folgenden Abschnitte gehen jeden Schritt der Schätzung durch, vom täglichen Token-Verbrauch bis zu Hardware, Energie und Kosten.</p>
+        </div>
+        <noscript><p class="note">Diese Seite benötigt JavaScript für die Regler, Diagramme und Tabellen.</p></noscript>
+      </div>
+    </section>
+
+    <section class="step" id="people">
+      <div class="wrap">
+        <p class="step-n">Schritt 1</p>
+        <h2>KI-unterstützte Menschen bei der Arbeit</h2>
+        <div class="prose">
+          <p>Die Schweiz hat rund 9.13 Millionen Einwohnerinnen und Einwohner&nbsp;<a class="cite" href="#ref-5">[5]</a> und 5.406 Millionen Erwerbstätige&nbsp;<a class="cite" href="#ref-6">[6]</a>. Wir gehen von den Erwerbstätigen aus (Köpfe, einschliesslich rund 414'000 Grenzgängerinnen und Grenzgängern; in Vollzeitäquivalenten umfasst die Erwerbsbevölkerung 4.435 Millionen, rund 18% weniger wegen Teilzeitarbeit, sodass die Anwendung ganztägiger Nutzung auf Köpfe eine Obergrenze für die Arbeitsstunden bildet). Den Token-Verbrauch aller übrigen Personen oder die Nutzung ausserhalb der Arbeit zählen wir nicht mit. Wir bezweifeln, dass dies die Spitze verändern würde, die in die Arbeitszeit fällt, aber es würde den heutigen Tagesgesamtverbrauch erhöhen. Wir teilen die Erwerbstätigen nach ihrer KI-Nutzung in vier Gruppen ein. Diese Gruppen sind unsere eigene Vereinfachung, keine offizielle Klassifikation.</p>
+          <ul class="plain">
+            <li><strong>Keine wesentliche Nutzung.</strong> Personen, die bei der Arbeit keine KI nutzen oder deren Nutzung zu gering ist, um das Gesamtergebnis zu beeinflussen.</li>
+            <li><strong>Chat-Nutzende.</strong> Personen, die einem Assistenten Fragen stellen und im Wechselspiel mit seinen Antworten arbeiten. Ihre Nutzung wird an der Zeit gemessen, die sie pro Tag damit verbringen.</li>
+            <li><strong>Agenten-Nutzende.</strong> Personen, die Aufgaben an einen KI-Agenten übergeben, der diese während eines Teils des Tages (teil-)autonom bearbeitet. Ihre Nutzung wird daran gemessen, wie viele Stunden pro Tag ihre Agenten im Hintergrund laufen, wie viele Agenten im Durchschnitt gleichzeitig laufen und wie viele Tokens ein Agent pro Stunde erzeugt. Eine <strong>Agentenstunde</strong> ist ein Agent, der eine Stunde lang läuft.</li>
+            <li><strong>Power-Agenten-Nutzende.</strong> Das obere Extrem: Nutzende, die den ganzen Arbeitstag über mehrere Agenten gleichzeitig steuern.</li>
+          </ul>
+          <p>Jede Gruppe erhält eine durchschnittliche Zahl an Ausgabe-Tokens pro Person und Tag, die sich aus den folgenden Einstellungen ergibt.</p>
+        </div>
+        <div class="pair">
+          <div class="col">
+            <h3 class="col-h">Heute</h3>
+            <div id="people-today" class="controls"></div>
+            <div id="people-out-today" class="out"></div>
+          </div>
+          <div class="col">
+            <h3 class="col-h">2030</h3>
+            <div id="people-future" class="controls"></div>
+            <div id="people-out-future" class="out"></div>
+          </div>
+        </div>
+        <div class="why-data" hidden>
+          <p id="why-today-shareChat">47% der Bevölkerung nutzen generative KI mindestens monatlich&nbsp;<a class="cite" href="#ref-1">[1]</a>. Das zählt die Nutzung zu jedem Zweck, einschliesslich privater Nutzung. Wir wenden diesen Anteil als Obergrenze für die Nutzung am Arbeitsplatz auf die Erwerbstätigen an und ziehen die beiden Agentengruppen ab.</p>
+          <p id="why-today-shareAgent">5% der Erwerbstätigen arbeiten in der Informations- und Kommunikationstechnologie&nbsp;<a class="cite" href="#ref-7">[7]</a>, und Agenten werden bislang vor allem in der Softwareentwicklung eingesetzt. Wir nehmen an, dass etwa die Hälfte von ihnen Agenten-Nutzende sind.</p>
+          <p id="why-today-sharePower">Unsere Schätzung, und recht unsicher: etwa eine von 25 Personen aus den 5%, die in der Informations- und Kommunikationstechnologie arbeiten&nbsp;<a class="cite" href="#ref-7">[7]</a>. Eine geeignete Quelle liegt nicht vor.</p>
+          <p id="why-future-shareAgent">Führungskräfte, akademische Berufe sowie Technikerinnen, Techniker und gleichrangige nichttechnische Berufe machten 2025 52.6% der Erwerbstätigen aus&nbsp;<a class="cite" href="#ref-8">[8]</a>. Wir zählen sie als Wissensarbeitende und nehmen an, dass etwa die Hälfte von ihnen bis 2030 Agenten nutzt, als Agenten-Nutzende oder Power-Agenten-Nutzende. Goldman Sachs ist vorsichtiger und erwartet bis 2030 eine Agentennutzung bei 12% der Wissensarbeitenden&nbsp;<a class="cite" href="#ref-9">[9]</a>.</p>
+          <p id="why-today-chatMinutes">Unsere Schätzung für durchschnittliche Chat-Nutzende, und recht unsicher. Die meisten Chat-Nutzenden verwenden KI nicht jeden Tag: 17% der Bevölkerung nutzen generative KI täglich und 21% wöchentlich&nbsp;<a class="cite" href="#ref-1">[1]</a>. Es bleiben 9%, die sie seltener als wöchentlich nutzen (unsere Differenz, unter Annahme disjunkter Gruppen). ChatGPT-Nutzende senden im Schnitt 3.7 Nachrichten pro Tag, wobei über 70% davon privat und nicht beruflich sind&nbsp;<a class="cite" href="#ref-10">[10]</a>. Goldman Sachs rechnet mit über 5'000 Gesamt-Tokens (Eingabe und Ausgabe zusammen) pro Tag für einen in Arbeitssoftware integrierten Assistenten&nbsp;<a class="cite" href="#ref-9">[9]</a>.</p>
+          <p id="why-future-chatMinutes">Wir nehmen an, dass sich das Nutzungsmuster durchschnittlicher Chat-Nutzender kaum verändert.</p>
+          <p id="why-future-agentHours">Wir nehmen an, dass die Agentennutzung bis 2030 ausgereift ist: Agenten arbeiten länger und selbstständiger, rund die Hälfte des Arbeitstages.</p>
+          <p id="why-future-powerHours">Wir nehmen an, dass die Agenten von Power-Nutzenden bis 2030 auch nach Feierabend weiterarbeiten, rund zwölf Stunden am Tag.</p>
+          <p id="why-today-chatTokHour">Unsere Schätzung: rund 12 Antworten pro Stunde, eine alle fünf Minuten, zu je etwa 800 Ausgabe-Tokens inklusive Reasoning. Bei 20 Minuten am Tag ergibt das rund 3'300 Ausgabe-Tokens pro Tag. Gegenproben: ChatGPT-Nutzende senden im Schnitt 3.7 Nachrichten pro Tag (überwiegend privat)&nbsp;<a class="cite" href="#ref-10">[10]</a>, rund 2'000 Ausgabe-Tokens bei 500 pro Antwort; Goldman Sachs rechnet mit 1'000 bis 1'700 Gesamt-Tokens (Eingabe plus Ausgabe) pro Chat-Sitzung und über 5'000 Gesamt-Tokens pro Tag für einen in Arbeitssoftware integrierten Assistenten&nbsp;<a class="cite" href="#ref-9">[9]</a>.</p>
+          <p id="why-future-chatTokHour">Gleiche Annahme wie heute.</p>
+          <p id="why-today-agentHours">In einer Studie über 3.2 Millionen Nutzende eines Programmieragenten läuft der Agent beim durchschnittlichen Nutzenden rund 0.65 Stunden pro Arbeitstag (und das oberste Zehntel sendet mindestens 74 Eingaben pro Woche, wobei die Dauer pro Schritt stark schief verteilt ist: Median 63 Sekunden gegenüber Mittelwert 396 Sekunden)&nbsp;<a class="cite" href="#ref-11">[11]</a>. Unsere Agenten-Nutzenden sind die intensiveren Nutzenden, daher setzen wir eine Stunde an.</p>
+          <p id="why-today-agentParallel">Unsere Schätzung, und recht unsicher: im Durchschnitt ein Agent gleichzeitig.</p>
+          <p id="why-future-agentParallel">Wir nehmen an, dass Agenten-Nutzende bis 2030 mehrere Agenten selbstständig arbeiten lassen können, rund drei gleichzeitig.</p>
+          <p id="why-today-powerParallel">Unsere Schätzung, und recht unsicher: vier Agenten gleichzeitig. Bei acht Stunden ergibt das rund 1.6 Millionen Tokens pro Tag, etwa doppelt so viel wie die 820'000, die Goldman Sachs für einen Softwareentwicklungs-Agenten modelliert&nbsp;<a class="cite" href="#ref-9">[9]</a>.</p>
+          <p id="why-future-powerParallel">Wir nehmen an, dass Power-Nutzende bis 2030 ein kleines Team von Agenten steuern, die selbstständig arbeiten, rund acht gleichzeitig.</p>
+          <p id="why-today-agentTokHour">Bei 100 Ausgabe-Tokens pro Sekunde ohne Pause, der Standardgeschwindigkeit in Schritt 5, würde ein Agent 360'000 Tokens pro Stunde erzeugen. Ein Agent schreibt aber nur einen kleinen Teil der Zeit: Meistens wartet er auf Tool-Aufrufe, liest deren Ergebnisse und wartet auf den Menschen. Wir nehmen 50'000 Ausgabe-Tokens pro Stunde an, Reasoning eingeschlossen, was etwa einem Siebtel davon entspricht. Dies ist eine unsichere Arbeitsannahme. In der Copilot-Produktionsstudie impliziert die Tabelle pro Schritt rund 36'000 sichtbare Ausgabe-Tokens pro Stunde, während die Gesamttabelle rund 3'750 impliziert (eine ungeklärte 10-fache Abweichung in der Arbeit), beides ohne Reasoning&nbsp;<a class="cite" href="#ref-11">[11]</a>. Reasoning-Modelle beim agentischen Programmieren verwenden typischerweise 50% bis 90% der Ausgabe-Tokens für Reasoning (das 2- bis 10-Fache der sichtbaren Tokens), während InferenceX-Coding-Traces bei 80'000 bis 140'000 Ausgabe-Tokens pro Stunde liegen. Gegenproben für einen ganzen Nutzungstag: Anthropic nennt rund $13 pro Entwicklerin oder Entwickler und aktivem Tag für seinen Programmieragenten&nbsp;<a class="cite" href="#ref-12">[12]</a>, was nach unserer eigenen Umrechnung (je nach Modellmix und Cache-Trefferquote) 31'000 bis 130'000 Ausgabe-Tokens entspricht; Goldman Sachs modelliert einen Softwareentwicklungs-Agenten mit rund 820'000 Ausgabe-Tokens pro Tag&nbsp;<a class="cite" href="#ref-9">[9]</a>.</p>
+          <p id="why-future-agentTokHour">Gleiche Annahme wie heute.</p>
+          <p id="why-future-shareChat">Unsere Schätzung, und recht unsicher: 70% der Erwerbstätigen nutzen bis 2030 KI, und wer keine Agenten nutzt, gehört zu den Chat-Nutzenden.</p>
+          <p id="why-future-sharePower">Unsere Schätzung, und recht unsicher: rund 60% der Personen, die in der Informations- und Kommunikationstechnologie arbeiten&nbsp;<a class="cite" href="#ref-7">[7]</a>.</p>
+          <p id="why-today-powerHours">Unsere Schätzung, und recht unsicher: der ganze Arbeitstag. Diese Gruppe steht für das obere Extrem intensiver Agenten-Nutzender (deutlich über dem Schnitt von 0.65 Stunden pro Arbeitstag in der Copilot-Studie&nbsp;<a class="cite" href="#ref-11">[11]</a>).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" id="agents">
+      <div class="wrap">
+        <p class="step-n">Schritt 2</p>
+        <h2>Agenten, die nie Feierabend machen</h2>
+        <div class="prose">
+          <p>Wir gehen davon aus, dass Unternehmen zunehmend <strong>Always-on-Agenten</strong> betreiben werden: eine Art künstliche Mitarbeitende, die ohne direkte Begleitung durch einen Menschen arbeiten. Ihr Aufgabenbereich reicht von einer einzelnen eng begrenzten Aufgabe bis zu einer ganzen Funktion. Manche betreuen Kundinnen und Kunden, manche interagieren mit anderen Unternehmen, und manche erledigen interne Abläufe wie die Triage von E-Mails oder die Prüfung von Codeänderungen (Pull Requests). Wir zählen sie zusätzlich zu den Menschen aus Schritt 1. In unserer Rechnung betreibt ein Unternehmen mit solchen Agenten eine bestimmte Anzahl pro 100 Beschäftigte, mindestens aber einen. Ein Always-on-Agent ist jederzeit verfügbar, arbeitet aber nur einen Teil des Tages, wenn etwas für ihn eingeht. Die Unternehmen werden nach Grössenklassen gezählt, die gemessen sind&nbsp;<a class="cite" href="#ref-13">[13]</a>; der Anteil der Unternehmen mit Agenten ist eine Annahme.</p>
+        </div>
+        <div class="pair">
+          <div class="col">
+            <h3 class="col-h">Heute</h3>
+            <div id="agents-today" class="controls"></div>
+            <div id="agents-out-today" class="out"></div>
+          </div>
+          <div class="col">
+            <h3 class="col-h">2030</h3>
+            <div id="agents-future" class="controls"></div>
+            <div id="agents-out-future" class="out"></div>
+          </div>
+        </div>
+        <div class="why-data" hidden>
+          <p id="why-today-coShare">Unsere Schätzungen. In einer Umfrage von 2026 geben 40% der Organisationen mit mindestens 1 Milliarde Dollar Umsatz an, KI-Agenten in mindestens einer Geschäftsfunktion zu skalieren, und 22% der kleineren&nbsp;<a class="cite" href="#ref-14">[14]</a>. Ein Agent, der den ganzen Tag unbeaufsichtigt läuft, ist eine strengere Hürde, und die meisten Schweizer Firmen mit 250 oder mehr Beschäftigten liegen weit unter 1 Milliarde Dollar Umsatz, sodass der Wert von 40% für Grossunternehmen eher eine Obergrenze darstellt. Schweizer Daten zu Always-on-Agenten gibt es nicht.</p>
+          <p id="why-future-coShare">Die Werte für kleine, mittlere und grosse Unternehmen entsprechen den Anteilen der EU-Unternehmen, die 2025 irgendeine KI-Technologie nutzten&nbsp;<a class="cite" href="#ref-15">[15]</a>: Wir nehmen an, dass der Betrieb eines Always-on-Agenten 2030 so verbreitet ist wie die KI-Nutzung in der EU heute (Schweizer KOF/BFS-Umfragewerte liegen tiefer, bei rund 8% für kleine und 34% für grosse Firmen). Für Mikrounternehmen gibt es keine Datengrundlage.</p>
+          <p id="why-today-agentsPer100">Unsere Schätzung, und recht unsicher: eine Handvoll Agenten pro Abteilung, rund zwei pro 100 Beschäftigte. Es gibt kaum Zahlen dazu. Eine grosse Beratungsfirma meldet rund 60 Agenten pro 100 Mitarbeitende, wobei diese Zahl auch interne Such-Bots und Workflow-Skripte umfasst und nicht nur unbeaufsichtigte Agenten, die stundenlang laufen&nbsp;<a class="cite" href="#ref-16">[16]</a>.</p>
+          <p id="why-today-alwaysOnHours">Unsere Schätzung, und recht unsicher: Ein Always-on-Agent ist ständig erreichbar, arbeitet aber dann, wenn etwas eingeht, insgesamt rund vier Stunden am Tag. Die Tokens pro Agentenstunde entsprechen dem Wert aus Schritt 1. Zum Vergleich: Goldman Sachs rechnet mit rund 23'000 Ausgabe-Tokens pro Tag für einen E-Mail-Agenten und rund 820'000 für einen Softwareentwicklungs-Agenten&nbsp;<a class="cite" href="#ref-9">[9]</a>.</p>
+          <p id="why-future-alwaysOnHours">Unsere Schätzung, und recht unsicher: Bis 2030 arbeitet ein Always-on-Agent doppelt so lange wie heute, insgesamt acht Stunden am Tag. In Schritt 4 verteilen wir die Arbeit der Always-on-Agenten gleichmässig über 24 Stunden; fiele sie stattdessen nur während des achtstündigen Arbeitstages an, würde die benötigte Spitzenkapazität heute um rund 12% und 2030 um rund 4% steigen.</p>
+          <p id="why-future-agentsPer100">Unsere Schätzung, und recht unsicher: Bis 2030 kommt ein Always-on-Agent auf fünf Wissensarbeitende. Etwa die Hälfte der Erwerbstätigen sind Wissensarbeitende, was zehn Agenten pro 100 Beschäftigte ergibt.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" id="day">
+      <div class="wrap">
+        <p class="step-n">Schritt 3</p>
+        <h2>Der Token-Bedarf eines Tages</h2>
+        <div class="prose">
+          <p>Beides zusammengezählt ergibt den nationalen Bedarf pro Arbeitstag. Beide Gesamtwerte beruhen auf den Schätzungen aus den Schritten 1 und 2 und sind recht unsicher, der Wert für 2030 noch mehr als der heutige. Mit den Standardwerten erzeugen Menschen in beiden Szenarien den Grossteil der Tokens und Always-on-Agenten den Rest.</p>
+        </div>
+        <div id="day-out" class="out"></div>
+      </div>
+    </section>
+
+    <section class="step" id="busy">
+      <div class="wrap">
+        <p class="step-n">Schritt 4</p>
+        <h2>Die Spitze des Tages</h2>
+        <div class="prose">
+          <p>Schritt 3 liefert Tokens pro Tag. Die Hardware muss den Moment der höchsten Nachfrage abdecken, daher übersetzt dieser Schritt die Tagessummen in zwei Zahlen für diesen Moment: wie viele Chats und Agenten gleichzeitig laufen und wie viele Ausgabe-Tokens pro Sekunde sie zusammen brauchen.</p>
+          <p>Wir treffen zwei Annahmen. Menschen nutzen KI während eines Arbeitstages von acht Stunden, und ihre Nutzung verteilt sich gleichmässig darauf. Agenten, die länger als acht Stunden laufen, laufen während des gesamten Arbeitstages und die restliche Zeit ausserhalb. Always-on-Agenten verteilen ihre Arbeit gleichmässig über 24 Stunden. Die Spitze liegt dann in jedem Moment des Arbeitstages, wenn die Chats und Agenten der Menschen parallel zu den Always-on-Agenten laufen. Realer Büroverkehr hat Lastspitzen innerhalb des Tages (typischerweise das 1.3- bis 2-Fache des Acht-Stunden-Durchschnitts), und produktive Flotten brauchen 15% bis 25% Reserve für Redundanz und Wartung; beides wird hier nicht hinzugerechnet, sodass das Ergebnis eine Untergrenze für die benötigte Kapazität ist.</p>
+          <p>Hardware, die den Arbeitstag abdeckt, ist nachts nicht voll ausgelastet. Die durchschnittliche Auslastung der Kapazität entspricht den Tokens eines Tages geteilt durch die Tokens, die die Hardware bei Spitzenrate in 24 Stunden erzeugen würde. Der ungenutzte Teil ist das, was ein Token-Exporteur verkaufen könnte oder was Agenten nutzen könnten, wenn ihre Arbeit in die Nacht verlagert würde.</p>
+        </div>
+        <div class="pair">
+          <div class="col">
+            <h3 class="col-h">Heute</h3>
+            <div id="busy-out-today" class="out"></div>
+          </div>
+          <div class="col">
+            <h3 class="col-h">2030</h3>
+            <div id="busy-out-future" class="out"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" id="machines">
+      <div class="wrap">
+        <p class="step-n">Schritt 5</p>
+        <h2>Die Maschinen</h2>
+        <div class="prose">
+          <p>In diesem Schritt berechnen wir, wie viel Hardware nötig ist, um die maximale Token-Rate zu bedienen.</p>
+          <p>Wir betrachten acht Systeme: sieben aus vier NVIDIA-Generationen und eines von AMD&nbsp;<a class="cite" href="#ref-17">[17]</a>: vollständige Racks sowie Knoten mit acht Beschleunigern. Wir führen keine eigenen Benchmarks durch. Alle Durchsatzwerte stammen aus InferenceX, einem öffentlichen Benchmark von SemiAnalysis, der misst, wie viele Tokens ein System bei agentischen Workloads erzeugt&nbsp;<a class="cite" href="#ref-18">[18]</a> (mit einer unabhängigen vLLM-Messung auf Vera Rubin als Gegenprobe&nbsp;<a class="cite" href="#ref-19">[19]</a>). Wir haben diese acht Systeme gewählt, weil sie als eigenständige Hardware gekauft werden können und InferenceX für sie Ergebnisse mit mindestens einem der beiden Modelle enthält; reine Cloud-Beschleuniger wie Google TPU und AWS Trainium sind ausgeschlossen (NVIDIAs neuestes Vera-Rubin-System übertrifft sie ohnehin, sodass ihr Ausschluss unsere Schätzung nicht wesentlich verändert). Wie viele Tokens ein System erzeugt, hängt stark vom betriebenen Modell ab. Wir haben daher zwei sehr verbreitete Modelle chinesischer Technologieunternehmen auf InferenceX ausgewählt und zeigen jedes System mit beiden: eines der grössten Open-Weight-Modelle (Kimi K3.1 Pro, 2.8 Bio. Parameter) und ein effizienteres mittelgrosses Modell (DeepSeek V4.1 Flash, 552 Mrd. Parameter).</p>
+          <p>InferenceX misst jedes System bei mehreren Geschwindigkeiten. Je schneller ein System einzelne Nutzende bedient, desto weniger Tokens erzeugt es insgesamt. Standardmässig verwenden wir die Ergebnisse bei 100 Ausgabe-Tokens pro Sekunde für jeden Chat oder Agenten. Unten können Sie eine andere Geschwindigkeit wählen.</p>
+          <p>Um die Anzahl Systeme zu erhalten, teilen wir die maximale Token-Rate durch die Tokens pro Sekunde, die ein System bei dieser Geschwindigkeit erzeugt, und runden auf. Der Einfachheit halber nimmt jede Zeile an, dass der gesamte Bedarf der Schweiz von diesem einen Systemtyp gedeckt wird.</p>
+        </div>
+        <div id="speed-box" class="speed"></div>
+        <div id="systems" class="out"></div>
+        <div class="why-data" hidden><span id="cite-vllm">&nbsp;<a class="cite" href="#ref-19">[19]</a></span></div>
+        <div class="footnotes">
+          <div id="system-notes"></div>
+          <p>Reservekapazität, Netzwerk, Speicher oder Redundanz sind nicht eingerechnet. Die verlustfreie Skalierung eines gemessenen Deployments auf ein ganzes Rack oder einen ganzen Knoten ist eine Annahme, die der Benchmark nicht prüft.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" id="power">
+      <div class="wrap">
+        <p class="step-n">Schritt 6</p>
+        <h2>Leistung und Energie</h2>
+        <div class="prose">
+          <p>In diesem Schritt berechnen wir, wie viel Leistung die Hardware aus Schritt 5 zieht. Wir multiplizieren die Anzahl Systeme mit der Leistung eines Systems, wofür wir die Mitte der veröffentlichten Spanne verwenden&nbsp;<a class="cite" href="#ref-20">[20]</a>. Ein Rechenzentrum zieht mehr Leistung als seine Systeme, wegen Kühlung, Stromwandlung und Gebäude. Wir schlagen dies als prozentualen Zuschlag drauf, den Sie unten anpassen können.</p>
+          <p>Für die Energie nehmen wir an, dass die Systeme rund um die Uhr und das ganze Jahr über unter Volllast laufen. Bei der durchschnittlichen Auslastung aus Schritt 4 würden sie weniger ziehen.</p>
+        </div>
+        <div class="pair">
+          <div class="col"><h3 class="col-h">Heute</h3><div id="over-today" class="controls"></div></div>
+          <div class="col"><h3 class="col-h">2030</h3><div id="over-future" class="controls"></div></div>
+        </div>
+        <div class="why-data" hidden>
+          <p id="why-today-overhead">Neue Schweizer Rechenzentren werden mit einem Zuschlag von rund 15% geplant: Das ist der Planungswert der im Bau befindlichen 36-MW-Anlage in Beringen&nbsp;<a class="cite" href="#ref-21">[21]</a>. Ältere Anlagen brauchen mehr. Wir setzen 20% an.</p>
+          <p id="why-future-overhead">Gleiche Annahme wie heute.</p>
+        </div>
+        <h3 class="sub-h">Leistung und Energie für alle Systeme</h3>
+        <div id="power-table" class="out"></div>
+        <p class="note">Jede Zeile ist eine Möglichkeit, den gesamten Bedarf zu decken: die Anzahl Systeme dieses Typs sowie die Leistung und Energie, die sie einschliesslich Zuschlag ziehen, heute und 2030. Mit (Schätzung), * und ** markierte Zeilen unterliegen den in Schritt 5 genannten Einschränkungen.</p>
+
+        <h3 class="sub-h">Ein System in Schweizer Massstäben</h3>
+        <div class="prose">
+          <p>Um diese Zahlen greifbar zu machen, vergleichen wir ein System und Modell mit Schweizer Vergleichsgrössen. Unsere Zahlen hier enthalten den Zuschlag.</p>
+          <div class="why-data" hidden><span id="cite-bfe">&nbsp;<a class="cite" href="#ref-22">[22]</a></span><span id="cite-dc">&nbsp;<a class="cite" href="#ref-23">[23]</a></span><span id="cite-zurich">&nbsp;<a class="cite" href="#ref-24">[24]</a></span><span id="cite-gotthard">&nbsp;<a class="cite" href="#ref-28">[28]</a></span><span id="cite-speech">&nbsp;<a class="cite" href="#ref-29">[29]</a></span></div>
+        </div>
+        <div class="refcard">
+          <p>Wählen Sie System und Modell für diesen Vergleich. Standard ist das Vera-Rubin-Rack mit dem grossen Modell: Es ist das neueste System, und das grosse Modell ist das anspruchsvollere der beiden.</p>
+          <div id="ref-box"></div>
+        </div>
+        <div id="power-out" class="out"></div>
+      </div>
+    </section>
+
+    <section class="step" id="cost">
+      <div class="wrap">
+        <p class="step-n">Schritt 7</p>
+        <h2>Die Rechnung</h2>
+        <div class="prose">
+          <p>In diesem Schritt berechnen wir, was die Hardware und ihr Strom kosten.</p>
+          <p>Für die Hardware multiplizieren wir die Anzahl Systeme mit dem Kaufpreis eines Systems, in US-Dollar. Die Hersteller veröffentlichen keine Listenpreise. Wir verwenden Preisspannen aus Analystenschätzungen, Presseberichten und Händlerangeboten&nbsp;<a class="cite" href="#ref-25">[25]</a>. <u class="key">Wir verwenden für heute und für 2030 dieselben Preise von 2026. Die Preise decken allein die Rechen-Racks oder -Knoten ab, ohne Rechenzentrumsbau (typischerweise $10 Mio. bis $15 Mio. pro MW), Cluster-Netzwerk, Speicher, Personal oder eine Hardware-Abschreibung über 3 bis 5 Jahre.</u></p>
+          <p>Für den Strom multiplizieren wir die Energie eines Jahres bei Volllast, einschliesslich des Zuschlags aus Schritt 6, mit dem unten eingestellten Preis, in Schweizer Franken.</p>
+        </div>
+        <div class="pair">
+          <div class="col"><h3 class="col-h">Heute</h3><div id="cost-today" class="controls"></div></div>
+          <div class="col"><h3 class="col-h">2030</h3><div id="cost-future" class="controls"></div></div>
+        </div>
+        <h3 class="sub-h" id="cost-table-h">Kosten zur Deckung des geschätzten nationalen Bedarfs, nach System</h3>
+        <div id="cost-table" class="out"></div>
+        <p class="note">Jede Zeile ist eine Möglichkeit, den gesamten Bedarf zu decken: die Anzahl Systeme dieses Typs, ihre Anschaffungskosten und ihre jährlichen Stromkosten, heute und 2030. Mit (Schätzung), * und ** markierte Zeilen unterliegen den in Schritt 5 genannten Einschränkungen.</p>
+        <div id="token-price-note" class="footnotes"></div>
+        <div class="why-data" hidden>
+          <p id="why-today-price">Der Industriestrompreis 2025 für Schweizer Grossverbraucher über 20 GWh pro Jahr&nbsp;<a class="cite" href="#ref-26">[26]</a>, ohne den Netzzuschlag von 2.3 Rappen (stromintensive Rechenzentren haben nach Art. 39 EnG in der Regel Anspruch auf volle Rückerstattung; mit Zuschlag sind es CHF 0.213). Dies ist eine konservative Obergrenze: Eine 500-MW-Anlage am Höchstspannungsnetz mit Grosshandels- oder PPA-Verträgen würde eher CHF 0.10 bis 0.14 pro kWh zahlen.</p>
+          <p id="why-future-price">Der Industriestrompreis hat sich in den zehn Jahren bis 2025 verdoppelt&nbsp;<a class="cite" href="#ref-26">[26]</a>, ein Anstieg von rund einem Rappen pro Jahr, was linear auf CHF 0.24 im Jahr 2030 führt. Diese zehnjährige Steigung war stark von der Energiekrise 2022 bis 2023 geprägt, und regulierte ElCom- und Swissgrid-Tarife sind für 2025 bis 2027 gesunken, sodass CHF 0.24 ein oberes Szenario darstellt, das wir aber für plausibel halten, falls die Stromerzeugung nicht so schnell wächst wie der Ausbau von Rechenzentren.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" id="conclusion">
+      <div class="wrap">
+        <h2>Fazit</h2>
+        <div class="prose">
+          <p>Diese Zahlen sind grobe Richtwerte auf Basis unsicherer Nutzungsannahmen. Reale Lastspitzen, Reservekapazität, Gebäude, Netzwerk, Speicher und der Austausch der Hardware alle 3 bis 5 Jahre würden die tatsächlichen Kosten nach oben treiben. Umgekehrt würden neuere Chips bis 2030 und ein geringerer Stromverbrauch in der Nacht den Energiebedarf senken. Zudem deckt die Rechnung nur den Betrieb (Inference) ab, nicht das Training von Modellen&nbsp;<a class="cite" href="#ref-3">[3]</a>.</p>
+          <div id="conclusion-chart" class="out"></div>
+          <div id="conclusion-out"></div>
+          <p><strong>Neuere Hardware ist deutlich effizienter.</strong> Beim grossen Modell hat jede der letzten beiden Rack-Generationen die Ausgabe-Tokens pro kWh ungefähr verdoppelt (siehe <a href="#appendix">Anhang</a>). Dieser Trend war stabil und dürfte anhalten.</p>
+          <p><strong>Bessere Modelle und Algorithmen können genauso viel ausmachen.</strong> Auf demselben Vera-Rubin-Rack erzeugt das mittelgrosse Modell rund 40-mal mehr Tokens pro kWh als das grosse, und der Wechsel von Kimi K3 zu Kimi K3.1 Pro mit neuerer Serving-Software steigerte den Durchsatz um 70% bis 100%. Jüngste Veröffentlichungen aus der Industrie zu Modellskalierung und Architektur zeigen, dass der algorithmische Fortschritt weiter schnell bleibt: dünner besetzte Modelle, bessere Attention-Mechanismen, 4-Bit-Präzision und schnelleres Dekodieren senken allesamt den Hardwarebedarf&nbsp;<a class="cite" href="#ref-18">[18]</a>. Eine Einschränkung unseres Ansatzes ist die Annahme, dass ein einziges Modell die gesamte Nachfrage bedient. In der Praxis dürften kleinere, günstigere Modelle den Grossteil des Alltagsverkehrs übernehmen, während grosse, teure Modelle für schwierigere Aufgaben reserviert bleiben, und es ist möglich, dass noch kleinere Modelle für die meisten Arbeiten gut genug werden. Wie sich dieser Mix entwickelt, lässt sich derzeit schwer sagen.</p>
+          <p><strong>Spezialisierte Chips könnten das Bild verändern.</strong> Unternehmen wie Cerebras, Etched und Taalas bauen Chips ausschliesslich für den Betrieb von Modellen&nbsp;<a class="cite" href="#ref-27">[27]</a>, und NVIDIA hat 2025 Groqs Technologie für eigene Racks lizenziert. Sie beanspruchen Effizienzgewinne um das Zehnfache oder mehr gegenüber allgemeinen Beschleunigern, auch wenn unabhängige Messungen auf demselben Benchmark noch ausstehen.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" id="appendix">
+      <div class="wrap">
+        <h2>Anhang</h2>
+
+        <h3 class="sub-h">Systempreise</h3>
+        <p class="prose-p">Die Hersteller veröffentlichen keine Listenpreise. Für jedes System haben wir Preise aus Analystenschätzungen, Presseberichten und Händlerangeboten gesammelt und eine Spanne gewählt, die die meisten davon abdeckt. Die Preise gelten allein für das System. Mit "nicht verwendet" markierte Angebote liegen weit über den übrigen und ausserhalb unserer Spanne.</p>
+        <div class="scroll"><table class="facts prices"><thead><tr><td></td><th scope="col">Gefundener Preis</th><th scope="col">Was es ist</th><th scope="col">Quelle</th></tr></thead>
+          <tbody><tr class="grp"><th colspan="4" scope="colgroup">Vera Rubin NVL72 Rack: $7 Mio. bis $9 Mio.</th></tr>
+          <tr><th scope="row"></th><td>$7.8 Mio.</td><td>Morgan-Stanley-Stückliste für Rack-Integratoren (rechnet die 72 Rubin-GPUs zu NVIDIAs Verkaufspreis von $50'000 plus rund $2.0 Mio. Speicher; $6.7 Mio., wenn der Käufer den Speicher selbst beschafft)</td><td><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-memory-costs-soar-485-percent-latest-ai-systems-now-cost-usd7-8-million-to-build-memory-now-comprises-25-percent-of-the-total-cost-rubin-gpus-a-mere-usd50-000-apiece">Tom's Hardware</a></td></tr>
+          <tr><th scope="row"></th><td>$9.09 Mio.</td><td>Bernstein-Schätzung (Rack-Kosten auf Käuferseite)</td><td><a href="https://q.futunn.com/en/feed/116719391540004">Futu</a></td></tr>
+          <tr><th scope="row"></th><td>$5 Mio. bis $7 Mio.</td><td>Lieferkettenbericht vom März 2026, vor dem HBM4-Speicherpreisanstieg Mitte 2026 (nicht verwendet)</td><td><a href="https://enzu.com/nvidia-vera-rubin.php">Enzu, Sekundärseite</a></td></tr></tbody>
+          <tbody><tr class="grp"><th colspan="4" scope="colgroup">GB300 NVL72 Rack: $4 Mio. bis $6.5 Mio.</th></tr>
+          <tr><th scope="row"></th><td>rund $4 Mio.</td><td>Morgan-Stanley-Stückliste für Rack-Integratoren (zu GPU-Verkaufspreisen)</td><td><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-memory-costs-soar-485-percent-latest-ai-systems-now-cost-usd7-8-million-to-build-memory-now-comprises-25-percent-of-the-total-cost-rubin-gpus-a-mere-usd50-000-apiece">Tom's Hardware</a></td></tr>
+          <tr><th scope="row"></th><td>knapp $5.0 Mio.</td><td>Aus Bestellungen; rund $5.7 Mio. installiert</td><td><a href="https://www.datagravity.dev/p/how-much-does-an-nvidia-nvl72-cost">Data Gravity</a></td></tr>
+          <tr><th scope="row"></th><td>$6 Mio. bis $6.5 Mio.</td><td>Medienschätzungen</td><td><a href="https://www.datagravity.dev/p/how-much-does-an-nvidia-nvl72-cost">Data Gravity, sekundär</a></td></tr>
+          <tr><th scope="row"></th><td>$3.7 Mio. bis $6.5 Mio.</td><td>Spanne eines Cloud-Anbieters</td><td><a href="https://www.spheron.network/blog/gb300-nvl72-vs-gb200-nvl72-pricing-availability-2026/">Spheron</a></td></tr></tbody>
+          <tbody><tr class="grp"><th colspan="4" scope="colgroup">GB200 NVL72 Rack: $2 Mio. bis $3.9 Mio.</th></tr>
+          <tr><th scope="row"></th><td>$2 Mio. bis $3 Mio.</td><td>Morgan Stanley, 2024; HSBC nennt rund $3 Mio.</td><td><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-and-partners-could-charge-up-to-dollar3-million-per-blackwell-server-cabinet">Tom's Hardware</a></td></tr>
+          <tr><th scope="row"></th><td>rund $3.9 Mio.</td><td>Gesamtpreis</td><td><a href="https://www.spheron.network/blog/gb300-nvl72-vs-gb200-nvl72-pricing-availability-2026/">Spheron</a></td></tr></tbody>
+          <tbody><tr class="grp"><th colspan="4" scope="colgroup">B300 8-GPU-Knoten: $0.40 Mio. bis $0.65 Mio.</th></tr>
+          <tr><th scope="row"></th><td>$400'000 bis $450'000</td><td>Neuer HGX-B300-Knoten, Oktober 2026</td><td><a href="https://www.amcompute.com/gpu-server-values">American Compute</a></td></tr>
+          <tr><th scope="row"></th><td>$646'878</td><td>Konfigurierter DGX B300, 21. September 2026</td><td><a href="https://gpuperhour.com/blog/nvidia-dgx-explained">GPU per Hour</a></td></tr>
+          <tr><th scope="row"></th><td>&euro;1'161'141</td><td>DGX-B300-Angebot, vor MWST (nicht verwendet)</td><td><a href="https://servermall.com/catalog/servers/nvidia-dgx-b300-nvi0124/">Servermall</a></td></tr></tbody>
+          <tbody><tr class="grp"><th colspan="4" scope="colgroup">B200 8-GPU-Knoten: $0.36 Mio. bis $0.56 Mio.</th></tr>
+          <tr><th scope="row"></th><td>$360'000 bis $470'000</td><td>Neuer HGX-B200-Knoten, Oktober 2026</td><td><a href="https://www.amcompute.com/gpu-server-values/b200">American Compute</a></td></tr>
+          <tr><th scope="row"></th><td>$400'000 bis $500'000</td><td>Spanne eines Händlers</td><td><a href="https://www.servnetuk.com/insights/why-ai-servers-cost-more-2026-hbm-crunch">Servnet</a></td></tr>
+          <tr><th scope="row"></th><td>$399'900</td><td>Gigabyte HGX-B200-Server</td><td><a href="https://millionminer.com/hi/product/ai-hardware/gigabyte-g893-sd1-aax5-hgx-b200-8-gpu-server">Million Miner</a></td></tr>
+          <tr><th scope="row"></th><td>$562'154</td><td>Konfigurierter DGX B200, 21. September 2026</td><td><a href="https://gpuperhour.com/blog/nvidia-dgx-explained">GPU per Hour</a></td></tr>
+          <tr><th scope="row"></th><td>$935'115</td><td>DGX-B200-Angebot, vor Steuern (nicht verwendet)</td><td><a href="https://servermall.com/en-us/catalog/servers/nvidia-dgx-b200/">Servermall</a></td></tr></tbody>
+          <tbody><tr class="grp"><th colspan="4" scope="colgroup">MI355X 8-GPU-Knoten: $0.30 Mio. bis $0.39 Mio.</th></tr>
+          <tr><th scope="row"></th><td>$300'000 bis $390'000</td><td>Flüssigkeitsgekühltes 8-GPU-System, Oktober 2026; $27'000 bis $29'000 pro Beschleuniger</td><td><a href="https://gatewellusa.com/ai-compute/p/amd-instinct-mi355x">Gatewell</a></td></tr>
+          <tr><th scope="row"></th><td>rund $30'000</td><td>Schätzung pro Beschleuniger, also rund $240'000 für acht ohne den Server</td><td><a href="https://gpuadvisor.com/gpu/mi355x">GPU Advisor</a></td></tr></tbody>
+          <tbody><tr class="grp"><th colspan="4" scope="colgroup">H200 8-GPU-Knoten: $0.30 Mio. bis $0.35 Mio.</th></tr>
+          <tr><th scope="row"></th><td>$300'000 bis $330'000</td><td>Spanne eines Cloud-Anbieters</td><td><a href="https://www.hyperbolic.ai/blog/h200-price">Hyperbolic</a></td></tr>
+          <tr><th scope="row"></th><td>rund $340'000</td><td>Neu, bei Abnahme grösserer Stückzahlen, Oktober 2026</td><td><a href="https://www.amcompute.com/gpu-server-values/h200">American Compute</a></td></tr>
+          <tr><th scope="row"></th><td>$467'311</td><td>Konfigurierter DGX H200, 21. September 2026 (nicht verwendet)</td><td><a href="https://gpuperhour.com/blog/nvidia-dgx-explained">GPU per Hour</a></td></tr></tbody>
+          <tbody><tr class="grp"><th colspan="4" scope="colgroup">H100 8-GPU-Knoten: $0.19 Mio. bis $0.44 Mio.</th></tr>
+          <tr><th scope="row"></th><td>rund $190'000</td><td>SemiAnalysis-Schätzung, nur Server, bei Hyperscaler-Volumen</td><td><a href="https://gpuperhour.com/blog/nvidia-h100-price">GPU per Hour</a></td></tr>
+          <tr><th scope="row"></th><td>$234'200 bis $440'620</td><td>Angebote vollständiger 8-GPU-Server</td><td><a href="https://gpuperhour.com/blog/nvidia-h100-price">GPU per Hour</a></td></tr>
+          <tr><th scope="row"></th><td>rund $270'000</td><td>DGX H100, SemiAnalysis-Schätzung von 2023</td><td><a href="https://gpuperhour.com/blog/nvidia-dgx-explained">GPU per Hour</a></td></tr></tbody>
+          </table></div>
+
+        <h3 class="sub-h">Ausgabe-Tokens pro kWh</h3>
+        <div id="efficiency" class="out"></div>
+
+        <h3 class="sub-h">Hier verwendete Systemdaten</h3>
+        <div id="facts"></div>
+        <p class="note">Die Anzahl Beschleuniger pro System stammt von den Herstellern&nbsp;<a class="cite" href="#ref-17">[17]</a>. Die Leistung pro System stammt aus OEM- und Analystenangaben&nbsp;<a class="cite" href="#ref-20">[20]</a>; für den MI355X-Knoten ist es unsere eigene Spanne aus den vom Hersteller angegebenen 1.4 kW pro Beschleuniger plus Host; für das Vera-Rubin-Rack verwenden wir den Mittelpunkt der OEM-Facility-TDP von 210 kW (190 kW Max-Q bis 230 kW Max-P), während NVIDIAs DSX-MaxLPS-Entwicklerblog 136 kW als softwaregesteuerten Betriebsrahmen für Inference angibt (was die Vera-Rubin-Leistung um 35% senken würde). Der Durchsatz entspricht den Ausgabe-Tokens pro Sekunde und Chip im InferenceX-"AgentX"-Workload&nbsp;<a class="cite" href="#ref-18">[18]</a>, der aufgezeichnete Sitzungen von Programmieragenten abspielt (hohes Eingabe-zu-Ausgabe-Verhältnis mit starkem KV-Caching), bei der in Schritt 5 gewählten Geschwindigkeit pro Nutzendem (90. Perzentil). Alle Chips eines Deployments werden mitgezählt, einschliesslich der für Prefill verwendeten.</p>
+
+      </div>
+    </section>
+
+    <section class="step" id="references">
+      <div class="wrap">
+        <h2>Quellen</h2>
+        <p class="prose-p">Jede Zahl in dieser Rechnung ist unten mit ihrer Primär- oder Sekundärquelle verknüpft.</p>
+        <ol class="sources">
+          <li id="ref-1">Nutzung generativer KI in der Schweiz: 47% der Personen im Alter von 16 bis 74 Jahren in den letzten 3 Monaten (<a href="https://ec.europa.eu/eurostat/statistics-explained/SEPDF/cache/145512.pdf">Eurostat 2025</a>, <code>isoc_ai_iaiu</code>) sowie 47% mindestens monatlich, 21% wöchentlich, 17% täglich unter Internetnutzenden ab 14 Jahren (<a href="https://mediachange.ch/media/medialibrary/2025/11/WIP_2025_Executive_Summary_EN.pdf">Universität Zürich World Internet Project 2025</a>).</li>
+          <li id="ref-2">Anteil von KI geschriebenem Code: Bei Google werden 75% des gesamten neuen Codes von KI erzeugt und von Ingenieurinnen und Ingenieuren freigegeben, laut dessen CEO im April 2026, wie berichtet von <a href="https://www.semafor.com/article/04/24/2026/google-ceo-says-75-of-companys-new-code-is-ai-generated">Semafor</a> und <a href="https://www.techspot.com/news/112152-google-ai-now-generates-75-new-code-up.html">TechSpot</a>.</li>
+          <li id="ref-3">Wachstum der Token-Nachfrage: Goldman Sachs, <a href="https://www.goldmansachs.com/insights/articles/ai-agents-forecast-to-boost-tech-cash-flow-as-usage-soars">AI agents forecast to boost tech cash flow as usage soars</a>, 2026: weltweiter Token-Verbrauch von rund 120 Billiarden pro Monat bis 2030, rund das 24-Fache des Niveaus von 2026, hauptsächlich getrieben durch Agenten. McKinsey erwartet, dass Inference 2030 rund 60% des KI-Rechenbedarfs (und Training rund 40%) ausmacht: <a href="https://www.mckinsey.com/industries/technology-media-and-telecommunications/our-insights/the-next-big-shifts-in-ai-workloads-and-hyperscaler-strategies">The next big shifts in AI workloads and hyperscaler strategies</a>.</li>
+          <li id="ref-4">Investitionsausgaben von Amazon, Alphabet, Meta, Microsoft und SpaceX (einschliesslich xAI) im Jahr 2026: Prognose von 803 bis 828 Milliarden Dollar nach den Ergebnissen des dritten Quartals, für die gesamten Unternehmensinvestitionen, mit KI-Infrastruktur als Haupttreiber (<a href="https://www.hl.co.uk/news/ai-hyperscalers-are-expected-to-finish-the-year-spending-a-whopping-828-billion-on-capex">Business Insider, 30. Oktober 2026, wiederveröffentlicht von Hargreaves Lansdown</a>).</li>
+          <li id="ref-5">Bevölkerung: 9'127'100 ständige Wohnbevölkerung Ende 2025, Bundesamt für Statistik, definitive Ergebnisse der Statistik der Bevölkerung und der Haushalte (STATPOP), <a href="https://www.admin.ch/en/newnsb/acGCTisDEW60tUk1jSz4Z">Medienmitteilung vom 20. August 2026</a>.</li>
+          <li id="ref-6">Erwerbstätige: 5.406 Millionen Personen im 2. Quartal 2026 aus der Erwerbstätigenstatistik des Bundesamts für Statistik (ETS, Inlandkonzept, einschliesslich rund 414'000 Grenzgängerinnen und Grenzgängern; Vollzeitäquivalente 4.435 Millionen im 2. Quartal 2026 laut BESTA), wie berichtet von der <a href="https://www.suedostschweiz.ch/schweiz-und-welt/erwerbslosenquote-faellt-im-quartalsvergleich-leicht-zurueck-2-2125523">Südostschweiz</a>.</li>
+          <li id="ref-7">Beschäftigte in der Informations- und Kommunikationstechnologie: rund 266'000, 5% der Erwerbstätigen (ICT-Berufsbildung Schweiz / BSS-Studie), wie berichtet von <a href="https://www.itreseller.ch/Artikel/104051/Die_ICT-Branche_waechst_rasant_und_steht_vor_einem__Kraftakt.html">IT Reseller</a>.</li>
+          <li id="ref-8">Berufsgruppen der Erwerbstätigen 2025: Führungskräfte 8.7%, akademische Berufe 26.6%, Technikerinnen, Techniker und gleichrangige nichttechnische Berufe 17.3% (zusammen 52.6%), Bundesamt für Statistik SAKE, <a href="https://www.bfs.admin.ch/bfs/de/home/statistiken/arbeit-erwerb/erwerbstaetigkeit-arbeitszeit/merkmale-arbeitskraefte/beruf-berufliche-stellung.html">Beruf, berufliche Stellung</a>. Diese drei Gruppen als Wissensarbeitende zu zählen, ist unsere Wahl.</li>
+          <li id="ref-9">Tokens pro Aufgabe und Verbreitung im Goldman-Sachs-Bericht "Decoding the Agentic Economy" vom Mai 2026 (die Agentenwerte von 22'800 für E-Mail und 820'000 für Softwareentwicklung sind Ausgabe-Tokens; Chatbot 1'000 bis 1'700 pro Sitzung und integrierter Assistent über 5'000 pro Tag sind Gesamt-Tokens aus Eingabe und Ausgabe), zusammengefasst von <a href="https://www.macrostream.ai/articles/69fb29f076658432eab137f1">Macrostream</a>, <a href="https://finance.biggo.com/news/xJgPCp4BpwxG186N1i5_">BigGo Finance</a> und <a href="https://tokenscost.com/blog/goldman-sachs-ai-agents-token-forecast-2030">Tokens Cost</a>. Dies sind Sekundärzusammenfassungen; die Seite von Goldman Sachs selbst liess sich nicht öffnen.</li>
+          <li id="ref-10">ChatGPT-Nutzung: rund 700 Millionen wöchentliche Nutzende und rund 18 Milliarden Nachrichten pro Woche im Juli 2025 (3.7 Nachrichten pro Tag; über 70% nicht beruflich), OpenAI / Harvard NBER Working Paper 34255, <a href="https://openai.com/index/how-people-are-using-chatgpt/">How people are using ChatGPT</a>.</li>
+          <li id="ref-11">Einsatz von Programmieragenten in der Produktion: Liu, Qiu, Goiri, Fonseca, Choukse und Bianchini, <a href="https://arxiv.org/abs/2608.00101">Agentic Coding in the Wild: Characterizing GitHub Copilot at Production Scale</a>, Juli 2026, über 13.5 Millionen Sitzungen (95.1 Millionen Schritte) von 3.2 Millionen Nutzenden in einer Woche. Reasoning-Tokens sind ausgeschlossen. Tabelle 4 impliziert rund 36'000 sichtbare Ausgabe-Tokens pro Stunde, während Tabelle 3 (39.3 Mrd. Completion-Tokens / 95.1 Mio. Schritte) rund 3'750 impliziert.</li>
+          <li id="ref-12">Kosten von Programmieragenten pro Entwicklerin oder Entwickler: <a href="https://code.claude.com/docs/en/costs">Claude-Code-Kostenseite</a> (rund $13 pro Entwicklerin oder Entwickler und aktivem Tag; die Umrechnung in 31'000 bis 130'000 Ausgabe-Tokens ist unsere eigene Schätzung auf Basis von Modellmix und Cache-Trefferquote).</li>
+          <li id="ref-13">Unternehmen nach Grössenklassen: <a href="https://www.kmu.admin.ch/de/kmu-in-zahlen-firmen-und-beschaeftigte">KMU-Portal des Bundes</a>, aus der Statistik der Unternehmensstruktur 2024 (STATENT: 631'812 marktwirtschaftliche Unternehmen und 4.84 Millionen Beschäftigte über alle drei Sektoren; schliesst den nicht-marktwirtschaftlichen öffentlichen und gemeinnützigen Sektor aus).</li>
+          <li id="ref-14">Organisationen, die KI-Agenten skalieren, nach Grösse: McKinsey, The state of AI in 2026 (1'719 Befragte in 97 Ländern; 40% der Organisationen mit mindestens $1 Mrd. Umsatz und 22% der kleineren skalieren Agenten in mindestens einer Geschäftsfunktion), wie berichtet von <a href="https://www.civic.com/field-notes/big-companies-scaled-agents">Civic</a>.</li>
+          <li id="ref-15">KI-Nutzung in EU-Unternehmen nach Grösse im Jahr 2025 (17.0% klein, 30.4% mittel, 55.0% gross): <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php/Use_of_artificial_intelligence_in_enterprises">Eurostat</a> (<code>isoc_eb_ai</code>). Schweizer KOF/BFS-Umfragewerte liegen tiefer (rund 8% klein, 34% gross).</li>
+          <li id="ref-16">Agenten pro Mitarbeitendem: McKinsey soll neben rund 40'000 Mitarbeitenden rund 25'000 KI-Agenten betreiben (einschliesslich interner Such-Bots und Workflow-Skripte), aus Äusserungen des CEO laut Presseberichten, etwa <a href="https://byteiota.com/mckinsey-25k-ai-agents-40k-by-2026-25-workforce-cut/">ByteIota</a>.</li>
+          <li id="ref-17">Beschleuniger pro System: NVIDIA-Produktseiten für <a href="https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72.md">Vera Rubin NVL72</a>, <a href="https://www.nvidia.com/en-us/data-center/gb300-nvl72/">GB300 NVL72</a>, <a href="https://www.nvidia.com/en-us/data-center/gb200-nvl72/">GB200 NVL72</a>, <a href="https://www.nvidia.com/en-eu/data-center/dgx-b300.md">DGX B300</a>, <a href="https://www.nvidia.com/en-eu/data-center/dgx-b200.md">DGX B200</a> und das <a href="https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html">DGX-H100/H200-Benutzerhandbuch</a> sowie die AMD-<a href="https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/product-briefs/amd-instinct-mi355x-platform-brochure.pdf">Instinct-MI355X-Plattformbroschüre</a>.</li>
+          <li id="ref-18">Durchsatz: SemiAnalysis InferenceX, <a href="https://inferencex.semianalysis.com">Dashboard</a>, <a href="https://inferencex.semianalysis.com/infx/agentx/methodology">AgentX-Methodik</a>, <a href="https://inferencex.semianalysis.com/api">API</a>. Stand vom 6. Dezember 2026 (Kimi K3.1 Pro und DeepSeek V4.1 Flash).</li>
+          <li id="ref-19">Durchsatz-Gegenprobe für DeepSeek V4.1 Flash auf Vera Rubin: Inferact und das vLLM-Team, <a href="https://vllm.ai/blog/2026-11-12-deepseek-v41-flash-vera-rubin">DeepSeek-V4.1-Flash on Vera Rubin NVL72</a>, 12. November 2026. Die dortigen Zahlen zählen Eingabe- und Ausgabe-Tokens zusammen; die Umrechnung auf Ausgabe-Tokens stammt von uns.</li>
+          <li id="ref-20">Leistung pro System: <a href="https://www.spheron.network/blog/nvidia-vera-rubin-nvl72-guide/">Spheron zu Vera Rubin</a>, <a href="https://semianalysis.com/vr-nvl72-model">SemiAnalysis-Leistungsbudgetmodell</a>, <a href="https://developer.nvidia.com/blog?p=121508">NVIDIA-DSX-MaxLPS-Entwicklerblog (136 kW Inference-Betriebsrahmen)</a>, <a href="https://www.spheron.network/blog/gb300-nvl72-power-consumption-and-liquid-cooling-requirement/">Spheron zu GB300</a>, <a href="https://www.spheron.network/blog/gb300-nvl72-vs-gb200-nvl72-pricing-availability-2026/">Spheron zu GB300 und GB200</a>, <a href="https://www.amcompute.com/site-evaluation/b300-gb300-power-and-cooling">American Compute zu B300</a>.</li>
+          <li id="ref-21">Zuschlag eines neuen Schweizer Rechenzentrums (Planungswert 1.15 für den Standort in Beringen): EnergieSchweiz und Bundesamt für Energie, <a href="https://pubdb.bfe.admin.ch/de/publication/download/12495">Best-Practice-Story Beringen, Januar 2026</a>.</li>
+          <li id="ref-22">Schweizer Elektrizitätsendverbrauch (58.0 TWh, 2025), Bahnen (3.11 TWh, 2025), Nettoleistung eines Blocks in Beznau (365 MW) und von Leibstadt (1'233 MW) sowie deren Produktion 2025 (Beznau Block 1: 2.91 TWh, Leibstadt: 9.56 TWh): Bundesamt für Energie, <a href="https://pubdb.bfe.admin.ch/de/publication/download/12681">Schweizerische Elektrizitätsstatistik 2025</a>, Tabellen 2, 21 und 15. Abschaltdaten von Beznau (2032 für Block 2, 2033 für Block 1): Axpo-Medienmitteilung vom 4. Dezember 2024.</li>
+          <li id="ref-23">Stromverbrauch aller Schweizer Rechenzentren (2.1 TWh, 2024): <a href="https://www.admin.ch/de/newnsb/GV-_d7OgIlqjfQDGZqbkN">Medienmitteilung des Bundesrates vom 7. Mai 2026</a>. Alternative Schätzung (3.5 bis 4.5 TWh im Jahr 2024): <a href="https://parlzhcdws.cmicloud.ch/parlzh5/cdws//Files/abcc59097dbb4bb98db715363ea0fbc8-332/1/pdf">Regierungsrat des Kantons Zürich, Beschluss 1340 vom 17. Dezember 2025</a>.</li>
+          <li id="ref-24">Stromverbrauch der Stadt Zürich (rund 2.7 TWh, 2024): <a href="https://www.stadt-zuerich.ch/artikel/de/monitoring-energiestrategien/handlungsfelder/stromversorgung.html">Stadt Zürich, Monitoring Energiestrategien</a>.</li>
+          <li id="ref-25">Hardwarekosten: <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-memory-costs-soar-485-percent-latest-ai-systems-now-cost-usd7-8-million-to-build-memory-now-comprises-25-percent-of-the-total-cost-rubin-gpus-a-mere-usd50-000-apiece">Tom's Hardware zur Morgan-Stanley-Stückliste</a>, <a href="https://www.datagravity.dev/p/how-much-does-an-nvidia-nvl72-cost">Data Gravity zu NVL72-Kosten</a>, <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-and-partners-could-charge-up-to-dollar3-million-per-blackwell-server-cabinet">Tom's Hardware zu GB200</a>, <a href="https://www.amcompute.com/gpu-server-values">American Compute Serverwerte</a>, <a href="https://gpuperhour.com/blog/nvidia-dgx-explained">GPU per Hour zu DGX-Preisen</a>, <a href="https://www.hyperbolic.ai/blog/h200-price">Hyperbolic zu H200</a>, <a href="https://gpuperhour.com/blog/nvidia-h100-price">GPU per Hour zu H100</a>.</li>
+          <li id="ref-26">Strompreis: <a href="https://www.avenir-suisse.ch/en/blog-why-swiss-industry-pays-more-for-electricity-than-almost-anywhere-in-europe/">Avenir Suisse</a>, auf Basis der BFS-Erhebung bei Grossverbrauchern.</li>
+          <li id="ref-27">Spezialisierte Serving-Hardware: <a href="https://www.cerebras.ai">Cerebras</a>, <a href="https://www.etched.com">Etched</a> und <a href="https://taalas.com">Taalas</a>. Groq lizenzierte seine Technologie im Dezember 2025 an NVIDIA (<a href="https://groq.com/newsroom/groq-and-nvidia-enter-non-exclusive-inference-technology-licensing-agreement-to-accelerate-ai-inference-at-global-scale">Groq-Medienmitteilung</a>). Genannte Herstellerangaben umfassen bis zu 30-mal mehr Tokens pro Sekunde und Nutzendem als bei beschleunigerbasierten Systemen für die Cerebras CS-4 (<a href="https://www.vktr.com/ai-market/cerebras-debuts-cs4-claims-30x-gpu-speed/">VKTR</a>) sowie, laut NVIDIA, den 35-fachen Durchsatz pro Megawatt eines Blackwell-Racks für ein Groq-Rack gekoppelt mit einem Vera-Rubin-Rack (<a href="https://www.tomshardware.com/tech-industry/semiconductors/nvidias-20-billion-groq-deal-produces-its-first-chip">Tom's Hardware</a>). Herstellerangaben aus Suchzusammenfassungen, nicht direkt auf den Zielseiten überprüft.</li>
+          <li id="ref-28">Effektive Gesamtkosten des Gotthard-Basistunnels (CHF 12.2 Milliarden, einschliesslich Teuerung, MWST und Bauzinsen; rund $14.3 Milliarden bei CHF 0.85 pro USD im Dezember 2026): Bundesamt für Verkehr (BAV), <a href="https://www.bav.admin.ch">bav.admin.ch</a>.</li>
+          <li id="ref-29">Vergleichsgrössen für Token-Mengen: Gesprochene Alltagssprache liegt bei rund 150 Wörtern pro Minute (rund 12'000 Tokens pro Stunde bei 1.33 Tokens pro Wort), und die tägliche menschliche Sprache beträgt rund 16'000 Wörter pro Person (Mehl et al., <em>Science</em> 2007), was über 9.13 Millionen Schweizer Einwohnerinnen und Einwohner in 30 Tagen rund 5.8 Billionen Tokens (483 Millionen Sprachstunden) pro Monat ergibt; Google Books schätzte die Zahl aller je veröffentlichten einzigartigen Bücher auf rund 130 Millionen (2010), was bei 100'000 Tokens pro Buch (rund 75'000 Wörter) rund 13 Billionen Tokens entspricht.</li>
+          <li id="ref-30">Makroökonomischer Kontext der Schweiz: nominales BIP von rund $1.04 Billionen im Jahr 2025 (Volkswirtschaftliche Gesamtrechnung BFS / SECO, Schätzungen von Weltbank / OECD) sowie Ausgaben des Schweizer Bundeshaushalts 2026 von CHF 91.1 Milliarden (rund $107 Milliarden bei CHF 0.85 pro USD), Eidgenössische Finanzverwaltung (EFV), <em>Voranschlag 2026</em>, <a href="https://www.efv.admin.ch">efv.admin.ch</a>.</li>
+        </ol>
+      </div>
+    </section>
+  </div>
+
+
+  <footer class="foot">
+    <div class="wrap"><p>Alle Zahlen sind Schätzungen. Dezember 2026. <a href="{{ "/writing/" | relative_url }}">&larr; Alle Beiträge</a></p></div>
+  </footer>
+</div>
+<script src="{{ "/assets/cost-of-ai-independence/model.js?v=4" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/app-de.js?v=4" | relative_url }}"></script>

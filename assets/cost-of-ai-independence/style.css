@@ -537,3 +537,49 @@ table.eff thead th:first-child { width: 46%; }
   margin-bottom: 0.3rem;
 }
 .cite-pop-b a { color: var(--link); }
+
+/* Language switcher and machine-translation notice */
+.hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 0.6rem;
+}
+.hero-top .kicker { margin: 0; }
+.lang-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  font-size: 0.82rem;
+  font-family: var(--sans);
+}
+#ti-article .lang-bar a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  border: 1px solid transparent;
+}
+#ti-article .lang-bar a:hover {
+  color: var(--text);
+  border-color: var(--rule-2);
+}
+.lang-bar .lang-cur {
+  color: var(--text);
+  font-weight: 650;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  background: var(--accent-soft);
+}
+.mt-banner {
+  margin: 1.25rem 0 0;
+  padding: 0.7rem 1rem;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--rule-2);
+  border-radius: 6px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  max-width: 54em;
+}

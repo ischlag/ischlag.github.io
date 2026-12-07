@@ -9,7 +9,15 @@ description: An estimate of the hardware, energy, and capital Switzerland needs 
 
   <header class="hero">
     <div class="wrap">
-      <p class="kicker"><time datetime="{{ page.date | date_to_xmlschema }}">6 December 2026</time></p>
+      <div class="hero-top">
+        <p class="kicker"><time datetime="{{ page.date | date_to_xmlschema }}">6 December 2026</time></p>
+        <nav class="lang-bar" aria-label="Language">
+          <span class="lang-cur" aria-current="page">🇬🇧 EN</span>
+          <a href="{{ "/writing/cost-of-ai-independence/de/" | relative_url }}" hreflang="de">🇩🇪 DE</a>
+          <a href="{{ "/writing/cost-of-ai-independence/fr/" | relative_url }}" hreflang="fr">🇫🇷 FR</a>
+          <a href="{{ "/writing/cost-of-ai-independence/it/" | relative_url }}" hreflang="it">🇮🇹 IT</a>
+        </nav>
+      </div>
       <h1>The cost of AI independence</h1>
       <p class="lead">An estimate of the hardware, energy, and capital Switzerland needs to serve its own demand for AI, today and in 2030.</p>
     </div>
