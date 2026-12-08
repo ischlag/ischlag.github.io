@@ -637,8 +637,8 @@ table.eff thead th:first-child { width: 46%; }
 
 /* Model picker, 2-bar model comparison, unified dual-bar system table, and collapsible notes in Step 4 */
 .model-pick-wrap { margin: 1.1rem 0 1.4rem; }
-.model-pick { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-#ti-article .model-pick button { display: inline-flex; align-items: center; gap: 0.45rem; }
+.model-pick { display: flex; flex-direction: column; align-items: stretch; max-width: 31rem; gap: 0.4rem; }
+#ti-article .model-pick button { display: inline-flex; align-items: center; gap: 0.5rem; text-align: left; }
 #ti-article .model-pick button .sw { margin: 0; }
 #ti-article .model-pick button[aria-pressed="true"],
 #ti-article .model-pick button[aria-pressed="true"]:hover {
