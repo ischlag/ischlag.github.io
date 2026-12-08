@@ -127,7 +127,7 @@ sitemap: false
         <h2>National demand</h2>
         <div class="prose">
           <p>Adding steps 1 and 2 together gives Switzerland's total demand on a working day. Under the defaults, people drive most of that demand in both scenarios, and autonomous agents the rest.</p>
-          <p>Hardware has to cover the busiest hours, not the 24-hour average. Spreading human use across an eight-hour working day and autonomous agents across 24 hours gives the <strong>peak token rate</strong> during working hours and the <strong>average use</strong> of that capacity over the full day (leaving the rest free at night). This treats peak demand as an unqueued upper bound: in practice, latency-sensitive tasks need priority while background agent loops can be queued or shifted to quieter hours, and intra-day bursts or redundancy headroom are not added here.</p>
+          <p>Hardware has to cover the busiest hours, not the 24-hour average. Spreading human use across an eight-hour working day and autonomous agents across 24 hours gives the <strong>peak token rate</strong> during working hours and the <strong>average use</strong> of that capacity over the full day (leaving the rest free at night). This treats peak demand as an unqueued upper bound; in practice, less urgent work can be queued or shifted to quieter hours.</p>
         </div>
         <div id="day-out" class="out"></div>
       </div>
