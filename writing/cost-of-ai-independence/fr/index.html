@@ -6,7 +6,7 @@ noindex: true
 sitemap: false
 description: Une estimation du matériel, de l'énergie et du capital dont la Suisse a besoin pour répondre à sa propre demande en IA, aujourd'hui et en 2030.
 ---
-<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=10" | relative_url }}">
+<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=11" | relative_url }}">
 <div id="ti-article">
 
   <header class="hero">
@@ -139,7 +139,7 @@ description: Une estimation du matériel, de l'énergie et du capital dont la Su
         <h2>Les machines</h2>
         <div class="prose">
           <p>Pour dimensionner le matériel, nous divisons le débit de pointe de l'étape 3 par le débit mesuré de chaque système sur InferenceX&nbsp;<a class="cite" href="#ref-18">[18]</a> (un benchmark public pour les charges agentiques&nbsp;<a class="cite" href="#ref-17">[17]</a>&nbsp;<a class="cite" href="#ref-19">[19]</a>). Chaque ligne suppose que toute la demande suisse tourne sur ce seul système.</p>
-          <p>Le débit dépend fortement du nombre de paramètres qu'un modèle active par token et de sa vitesse de réponse. Les deux modèles ci-dessous sont des modèles Mixture-of-Experts : un grand modèle de pointe (<strong>Kimi K3.1 Pro</strong>, 2 800 milliards au total, 104 milliards actifs) et un modèle rapide beaucoup plus petit (<strong>DeepSeek V4.1 Flash</strong>, 552 milliards au total, 8 à 16 milliards actifs). Comme le petit modèle active bien moins de paramètres par token, il ne demande qu'une infime fraction du matériel. Une génération plus rapide par utilisateur réduit le total de tokens par GPU ; choisissez une vitesse cible ci-dessous.</p>
+          <p>Le débit dépend fortement du nombre de paramètres qu'un modèle active par token et de sa vitesse de réponse. Les deux modèles ci-dessous sont des modèles Mixture-of-Experts : un grand modèle de pointe (<strong>Kimi K3.1 Pro</strong>, 2 800 milliards au total, 104 milliards actifs) et un modèle rapide beaucoup plus petit (<strong>DeepSeek V4.1 Flash</strong>, 552 milliards au total, 16 milliards actifs). Comme le petit modèle active bien moins de paramètres par token, il ne demande qu'une infime fraction du matériel. Une génération plus rapide par utilisateur réduit le total de tokens par GPU ; choisissez une vitesse cible ci-dessous.</p>
         </div>
         <div id="speed-box" class="speed"></div>
         <div id="systems" class="out"></div>
@@ -321,5 +321,5 @@ description: Une estimation du matériel, de l'énergie et du capital dont la Su
     <div class="wrap"><p>Tous les chiffres sont des estimations. Décembre 2026. <a href="{{ "/writing/" | relative_url }}">&larr; Tous les articles</a></p></div>
   </footer>
 </div>
-<script src="{{ "/assets/cost-of-ai-independence/model.js?v=10" | relative_url }}"></script>
-<script src="{{ "/assets/cost-of-ai-independence/app-fr.js?v=10" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/model.js?v=11" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/app-fr.js?v=11" | relative_url }}"></script>

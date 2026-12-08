@@ -37,7 +37,7 @@
 
   var MODEL_SIZES = {
     kimi: "2,8 bilioni totali, 104 miliardi attivi",
-    flash: "552 miliardi totali, 8-16 miliardi attivi"
+    flash: "552 miliardi totali, 16 miliardi attivi"
   };
 
   function powerTextIt(t) {
@@ -326,7 +326,7 @@
     h += '</select></div><div class="ctl"><label for="ref-model">Modello eseguito</label><select id="ref-model">';
     M.MODELS.forEach(function (m, i) {
       h += '<option value="' + i + '"' + (i === ref.model ? " selected" : "") + ">" + esc(m.label) +
-        (i === 0 ? " (grande, 104B attivi)" : " (piccolo, 8-16B attivi)") + "</option>";
+        (i === 0 ? " (grande, 104B attivi)" : " (piccolo, 16B attivi)") + "</option>";
     });
     return h + '</select></div><p class="ref-note">Il confronto qui sotto e la conclusione dipendono da questa selezione.</p></div>';
   }
@@ -437,7 +437,7 @@
         '<p class="model-cmp-h"><strong>Per servire ' + rate(b.rate) + " nel 2030 su " + esc(cs.label) + ":</strong> circa " + multText + " meno " + unitPlur(cs) + " con il modello piccolo</p>" +
         bars([
           { label: "Kimi K3.1 Pro (104B attivi)", value: rk.systems, text: range(rk.systems, int) + " " + unitWord(cs, rk), cls: ref.model === 0 ? "b-ml-hi" : "b-ml-lo" },
-          { label: "DeepSeek V4.1 Flash (8-16B attivi)", value: rf.systems, text: range(rf.systems, int) + " " + unitWord(cs, rf), cls: ref.model === 1 ? "b-ms-hi" : "b-ms-lo" }
+          { label: "DeepSeek V4.1 Flash (16B attivi)", value: rf.systems, text: range(rf.systems, int) + " " + unitWord(cs, rf), cls: ref.model === 1 ? "b-ms-hi" : "b-ms-lo" }
         ], maxCmp, "model-bars") +
         "</div>";
     }
@@ -474,7 +474,7 @@
       '<p class="speed-l">Scegliere il sistema (fare clic su una riga)</p>' +
       '<span class="sys-legend">' +
       '<span><span class="sw m-large" aria-hidden="true"></span>Kimi K3.1 Pro (104B attivi)</span>' +
-      '<span><span class="sw m-small" aria-hidden="true"></span>DeepSeek V4.1 Flash (8-16B attivi)</span>' +
+      '<span><span class="sw m-small" aria-hidden="true"></span>DeepSeek V4.1 Flash (16B attivi)</span>' +
       "</span></div>" +
       '<div class="scroll"><table class="chart"><colgroup>' +
       '<col class="c-sys"><col class="c-gpu"><col class="c-yr"><col class="c-t"><col class="c-f"><col class="c-tps">' +

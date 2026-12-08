@@ -295,7 +295,7 @@
     h += '</select></div><div class="ctl"><label for="ref-model">Model served</label><select id="ref-model">';
     M.MODELS.forEach(function (m, i) {
       h += '<option value="' + i + '"' + (i === ref.model ? " selected" : "") + ">" + esc(m.label) +
-        (i === 0 ? " (large, 104B active)" : " (small, 8-16B active)") + "</option>";
+        (i === 0 ? " (large, 104B active)" : " (small, 16B active)") + "</option>";
     });
     return h + '</select></div><p class="ref-note">The comparison below and the conclusion depend on this selection.</p></div>';
   }
@@ -408,7 +408,7 @@
         '<p class="model-cmp-h"><strong>To serve ' + rate(b.rate) + " in 2030 on " + esc(cs.label) + ":</strong> about " + multText + " fewer " + cs.unit + "s with the smaller model</p>" +
         bars([
           { label: "Kimi K3.1 Pro (104B active)", value: rk.systems, text: range(rk.systems, int) + " " + unitWord(cs, rk), cls: ref.model === 0 ? "b-ml-hi" : "b-ml-lo" },
-          { label: "DeepSeek V4.1 Flash (8-16B active)", value: rf.systems, text: range(rf.systems, int) + " " + unitWord(cs, rf), cls: ref.model === 1 ? "b-ms-hi" : "b-ms-lo" }
+          { label: "DeepSeek V4.1 Flash (16B active)", value: rf.systems, text: range(rf.systems, int) + " " + unitWord(cs, rf), cls: ref.model === 1 ? "b-ms-hi" : "b-ms-lo" }
         ], maxCmp, "model-bars") +
         "</div>";
     }
@@ -445,7 +445,7 @@
       '<p class="speed-l">Choose system (click a row)</p>' +
       '<span class="sys-legend">' +
       '<span><span class="sw m-large" aria-hidden="true"></span>Kimi K3.1 Pro (104B active)</span>' +
-      '<span><span class="sw m-small" aria-hidden="true"></span>DeepSeek V4.1 Flash (8-16B active)</span>' +
+      '<span><span class="sw m-small" aria-hidden="true"></span>DeepSeek V4.1 Flash (16B active)</span>' +
       "</span></div>" +
       '<div class="scroll"><table class="chart"><colgroup>' +
       '<col class="c-sys"><col class="c-gpu"><col class="c-yr"><col class="c-t"><col class="c-f"><col class="c-tps">' +
