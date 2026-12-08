@@ -436,15 +436,17 @@
         axis += '<span class="tick-l" style="left:' + p + '%">' + lab + "</span>";
       }
     }
-    var h = '<div class="scroll"><table class="chart"><thead><tr><th scope="col">Système</th><th scope="col">Sortie</th><th scope="col">Systèmes requis, aujourd\'hui</th><th scope="col">Systèmes requis, 2030</th>' +
-      '<th scope="col" class="axis-h"><span class="axis-t">Nombre de systèmes requis (chaque ligne verticale vaut dix fois la précédente)</span><span class="axis" aria-hidden="true">' + axis + "</span></th></tr></thead>";
+    var h = '<div class="scroll"><table class="chart"><thead><tr><th scope="col">Système</th><th scope="col">GPU</th><th scope="col">Année</th><th scope="col">Aujourd\'hui</th><th scope="col">2030</th>' +
+      '<th scope="col" class="axis-h"><span class="axis-t">Échelle (log10)</span><span class="axis" aria-hidden="true">' + axis + "</span></th></tr></thead>";
     M.MODELS.forEach(function (m, j) {
-      h += '<tbody><tr class="grp"><th colspan="5" scope="colgroup">' + modelTitle(j) + "</th></tr>";
+      h += '<tbody><tr class="grp"><th colspan="6" scope="colgroup">' + modelTitle(j) + "</th></tr>";
       M.SYSTEMS.forEach(function (sys, i) {
         var ra = a.systems[i].rows[j], rb = b.systems[i].rows[j];
-        var cls = ra.kind === "measured" ? "" : "flagged";
+        var sel = i === ref.sys && j === ref.model;
+        var canPick = !!(ra.systems && rb.systems);
+        var cls = (ra.kind === "measured" ? "" : "flagged") + (sel ? " is-ref" : "") + (canPick ? " pickable" : "");
         var trk = grid;
-        if (ra.systems && rb.systems) {
+        if (canPick) {
           var lo = Math.min(ra.systems[0], rb.systems[0]), hi = Math.max(ra.systems[1], rb.systems[1]);
           function mark(r, c) {
             var out = "";
@@ -458,16 +460,18 @@
             mark(ra, "d-today") + mark(rb, "d-future");
         }
         var yr = sys.year || ({ vr: 2026, gb300: 2025, gb200: 2024, b300: 2025, b200: 2024, mi355x: 2025, h200: 2024, h100: 2022 })[sys.key] || "";
-        h += "<tr" + (cls.trim() ? ' class="' + cls.trim() + '"' : "") + '><th scope="row">' + esc(sys.label) + " (" + unitPl(sys) + ")</th>" +
-          '<td class="n">' + yr + '</td><td class="n">' + countText(ra) + '</td><td class="n">' + countText(rb) + "</td>" +
+        var pickAttr = canPick ? ' data-pick-sys="' + i + '" data-pick-model="' + j + '"' : "";
+        h += "<tr" + (cls.trim() ? ' class="' + cls.trim() + '"' : "") + pickAttr + '><th scope="row">' + esc(sys.label) + " (" + unitPl(sys) + ")" +
+          (sel ? ' <span class="tag">sélectionné</span>' : "") + "</th>" +
+          '<td class="gpu">' + sys.gpus + '</td><td class="n">' + yr + '</td><td class="n">' + countText(ra) + '</td><td class="n">' + countText(rb) + "</td>" +
           '<td class="trk-c"><div class="trk" aria-hidden="true">' + trk + "</div></td></tr>";
       });
       h += "</tbody>";
     });
     return h + "</table></div>" +
-      '<p class="note"><span class="dot-k d-today" aria-hidden="true"></span>Aujourd\'hui. ' +
-      '<span class="dot-k d-future" aria-hidden="true"></span>2030. ' +
-      "Le graphique montre les mêmes chiffres que les deux colonnes à sa gauche : 1 représente un système, 10k dix mille et 1M un million.</p>";
+      '<p class="note"><span class="dot-k d-today" aria-hidden="true"></span>Aujourd\'hui ' +
+      '<span class="dot-k d-future" aria-hidden="true"></span>2030 (échelle log). ' +
+      "Cliquer sur une ligne pour la sélectionner pour la suite.</p>";
   }
 
   // A table with one row per system and model. cols: [{title, f(row)}].
@@ -850,6 +854,16 @@
 
   function onClick(e) {
     var t = e.target;
+    var pickRow = t && typeof t.closest === "function" ? t.closest("tr[data-pick-sys]") : (t && t.dataset && t.dataset.pickSys !== undefined ? t : null);
+    if (pickRow) {
+      ref.sys = pick(pickRow.dataset.pickSys, M.SYSTEMS.length);
+      ref.model = pick(pickRow.dataset.pickModel, M.MODELS.length);
+      var rs = document.getElementById("ref-system"), rm = document.getElementById("ref-model");
+      if (rs) rs.value = String(ref.sys);
+      if (rm) rm.value = String(ref.model);
+      update();
+      return;
+    }
     if (t && t.dataset && t.dataset.speed) {
       speed = Number(t.dataset.speed);
       update();

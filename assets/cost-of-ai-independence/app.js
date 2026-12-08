@@ -406,15 +406,17 @@
         axis += '<span class="tick-l" style="left:' + p + '%">' + lab + "</span>";
       }
     }
-    var h = '<div class="scroll"><table class="chart"><thead><tr><th scope="col">System</th><th scope="col">Released</th><th scope="col">Systems needed, today</th><th scope="col">Systems needed, 2030</th>' +
-      '<th scope="col" class="axis-h"><span class="axis-t">Number of systems needed (each gridline is ten times the one before)</span><span class="axis" aria-hidden="true">' + axis + "</span></th></tr></thead>";
+    var h = '<div class="scroll"><table class="chart"><thead><tr><th scope="col">System</th><th scope="col">GPUs</th><th scope="col">Year</th><th scope="col">Today</th><th scope="col">2030</th>' +
+      '<th scope="col" class="axis-h"><span class="axis-t">Scale (log10)</span><span class="axis" aria-hidden="true">' + axis + "</span></th></tr></thead>";
     M.MODELS.forEach(function (m, j) {
-      h += '<tbody><tr class="grp"><th colspan="5" scope="colgroup">' + modelTitle(j) + "</th></tr>";
+      h += '<tbody><tr class="grp"><th colspan="6" scope="colgroup">' + modelTitle(j) + "</th></tr>";
       M.SYSTEMS.forEach(function (sys, i) {
         var ra = a.systems[i].rows[j], rb = b.systems[i].rows[j];
-        var cls = ra.kind === "measured" ? "" : "flagged";
+        var sel = i === ref.sys && j === ref.model;
+        var canPick = !!(ra.systems && rb.systems);
+        var cls = (ra.kind === "measured" ? "" : "flagged") + (sel ? " is-ref" : "") + (canPick ? " pickable" : "");
         var trk = grid;
-        if (ra.systems && rb.systems) {
+        if (canPick) {
           var lo = Math.min(ra.systems[0], rb.systems[0]), hi = Math.max(ra.systems[1], rb.systems[1]);
           function mark(r, c) {
             var out = "";
@@ -428,16 +430,18 @@
             mark(ra, "d-today") + mark(rb, "d-future");
         }
         var yr = sys.year || ({ vr: 2026, gb300: 2025, gb200: 2024, b300: 2025, b200: 2024, mi355x: 2025, h200: 2024, h100: 2022 })[sys.key] || "";
-        h += "<tr" + (cls.trim() ? ' class="' + cls.trim() + '"' : "") + '><th scope="row">' + esc(sys.label) + " " + sys.unit + "s</th>" +
-          '<td class="n">' + yr + '</td><td class="n">' + countText(ra) + '</td><td class="n">' + countText(rb) + "</td>" +
+        var pickAttr = canPick ? ' data-pick-sys="' + i + '" data-pick-model="' + j + '"' : "";
+        h += "<tr" + (cls.trim() ? ' class="' + cls.trim() + '"' : "") + pickAttr + '><th scope="row">' + esc(sys.label) + " " + sys.unit + "s" +
+          (sel ? ' <span class="tag">selected</span>' : "") + "</th>" +
+          '<td class="gpu">' + sys.gpus + '</td><td class="n">' + yr + '</td><td class="n">' + countText(ra) + '</td><td class="n">' + countText(rb) + "</td>" +
           '<td class="trk-c"><div class="trk" aria-hidden="true">' + trk + "</div></td></tr>";
       });
       h += "</tbody>";
     });
     return h + "</table></div>" +
-      '<p class="note"><span class="dot-k d-today" aria-hidden="true"></span>Today. ' +
-      '<span class="dot-k d-future" aria-hidden="true"></span>2030. ' +
-      "The chart shows the same numbers as the two columns to its left: 1 is one system, 10k is ten thousand, and 1M is one million.</p>";
+      '<p class="note"><span class="dot-k d-today" aria-hidden="true"></span>Today ' +
+      '<span class="dot-k d-future" aria-hidden="true"></span>2030 (log scale). ' +
+      "Click a row to select it for the steps below.</p>";
   }
 
   // A table with one row per system and model. cols: [{title, f(row)}].
@@ -819,6 +823,16 @@
 
   function onClick(e) {
     var t = e.target;
+    var pickRow = t && typeof t.closest === "function" ? t.closest("tr[data-pick-sys]") : (t && t.dataset && t.dataset.pickSys !== undefined ? t : null);
+    if (pickRow) {
+      ref.sys = pick(pickRow.dataset.pickSys, M.SYSTEMS.length);
+      ref.model = pick(pickRow.dataset.pickModel, M.MODELS.length);
+      var rs = document.getElementById("ref-system"), rm = document.getElementById("ref-model");
+      if (rs) rs.value = String(ref.sys);
+      if (rm) rm.value = String(ref.model);
+      update();
+      return;
+    }
     if (t && t.dataset && t.dataset.speed) {
       speed = Number(t.dataset.speed);
       update();

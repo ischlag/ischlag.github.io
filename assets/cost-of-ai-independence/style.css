@@ -625,3 +625,25 @@ table.eff thead th:first-child { width: 46%; }
 }
 #ti-article button.ctl-reset:hover { color: var(--text); border-color: var(--rule-2); background: var(--accent-soft); }
 #ti-article button.ctl-reset[hidden] { display: none; }
+
+/* Clickable system rows and collapsible benchmark notes in Step 4 */
+table.chart th.axis-h { width: 40%; }
+table.chart td.gpu { color: var(--muted); }
+table.chart tbody tr.pickable { cursor: pointer; }
+table.chart tbody tr.pickable:hover { background: var(--accent-soft); }
+.bench-notes { margin-top: 0.75rem; }
+.bench-notes > summary {
+  display: inline-block;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 2px;
+  list-style: none;
+  user-select: none;
+}
+.bench-notes > summary::-webkit-details-marker { display: none; }
+.bench-notes > summary:hover, .bench-notes[open] > summary { color: var(--text); }
+.bench-notes .footnotes { margin-top: 0.5rem; }

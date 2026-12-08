@@ -138,18 +138,19 @@ description: Eine Schätzung von Hardware, Energie und Kapital, die die Schweiz 
         <p class="step-n">Schritt 4</p>
         <h2>Die Maschinen</h2>
         <div class="prose">
-          <p>In diesem Schritt berechnen wir, wie viel Hardware nötig ist, um die maximale Token-Rate zu bedienen.</p>
-          <p>Wir betrachten acht Systeme: sieben aus vier NVIDIA-Generationen und eines von AMD&nbsp;<a class="cite" href="#ref-17">[17]</a>: vollständige Racks sowie Knoten mit acht Beschleunigern. Wir führen keine eigenen Benchmarks durch. Alle Durchsatzwerte stammen aus InferenceX, einem öffentlichen Benchmark von SemiAnalysis, der misst, wie viele Tokens ein System bei agentischen Workloads erzeugt&nbsp;<a class="cite" href="#ref-18">[18]</a> (mit einer unabhängigen vLLM-Messung auf Vera Rubin als Gegenprobe&nbsp;<a class="cite" href="#ref-19">[19]</a>). Wir haben diese acht Systeme gewählt, weil sie als eigenständige Hardware gekauft werden können und InferenceX für sie Ergebnisse mit mindestens einem der beiden Modelle enthält; reine Cloud-Beschleuniger wie Google TPU und AWS Trainium sind ausgeschlossen (NVIDIAs neuestes Vera-Rubin-System übertrifft sie ohnehin, sodass ihr Ausschluss unsere Schätzung nicht wesentlich verändert). Wie viele Tokens ein System erzeugt, hängt stark vom betriebenen Modell ab. Wir haben daher zwei sehr verbreitete Modelle chinesischer Technologieunternehmen auf InferenceX ausgewählt und zeigen jedes System mit beiden: eines der grössten Open-Weight-Modelle (Kimi K3.1 Pro, 2.8 Bio. Parameter) und ein effizienteres mittelgrosses Modell (DeepSeek V4.1 Flash, 552 Mrd. Parameter).</p>
-          <p>InferenceX misst jedes System bei mehreren Geschwindigkeiten. Je schneller ein System einzelne Nutzende bedient, desto weniger Tokens erzeugt es insgesamt. Standardmässig verwenden wir die Ergebnisse bei 100 Ausgabe-Tokens pro Sekunde für jeden Chat oder Agenten. Unten können Sie eine andere Geschwindigkeit wählen.</p>
-          <p>Um die Anzahl Systeme zu erhalten, teilen wir die maximale Token-Rate durch die Tokens pro Sekunde, die ein System bei dieser Geschwindigkeit erzeugt, und runden auf. Der Einfachheit halber nimmt jede Zeile an, dass der gesamte Bedarf der Schweiz von diesem einen Systemtyp gedeckt wird.</p>
+          <p>Um die Hardware zu dimensionieren, teilen wir die Spitzen-Token-Rate aus Schritt 3 durch den gemessenen Durchsatz jedes Systems auf InferenceX&nbsp;<a class="cite" href="#ref-18">[18]</a> (ein öffentlicher Benchmark für agentische Workloads; reine Cloud-Chips wie TPUs und Trainium sind ausgeschlossen&nbsp;<a class="cite" href="#ref-17">[17]</a>&nbsp;<a class="cite" href="#ref-19">[19]</a>). Jede Zeile nimmt an, dass der gesamte Schweizer Bedarf auf diesem einen System läuft.</p>
+          <p>Der Durchsatz hängt stark vom Modell und von der Antwortgeschwindigkeit ab. Wir zeigen zwei Open-Weight-Modelle: ein grosses Spitzenmodell (<strong>Kimi K3.1 Pro</strong>, 2.8 Bio. Parameter) und ein effizientes mittelgrosses Modell (<strong>DeepSeek V4.1 Flash</strong>, 552 Mrd. Parameter). Höhere Geschwindigkeit pro Nutzendem senkt die Gesamtzahl Tokens pro Chip; wählen Sie unten eine Zielgeschwindigkeit (Standard: 100 tok/s pro Chat oder Agent).</p>
         </div>
         <div id="speed-box" class="speed"></div>
         <div id="systems" class="out"></div>
         <div class="why-data" hidden><span id="cite-vllm">&nbsp;<a class="cite" href="#ref-19">[19]</a></span></div>
-        <div class="footnotes">
-          <div id="system-notes"></div>
-          <p>Reservekapazität, Netzwerk, Speicher oder Redundanz sind nicht eingerechnet. Die verlustfreie Skalierung eines gemessenen Deployments auf ein ganzes Rack oder einen ganzen Knoten ist eine Annahme, die der Benchmark nicht prüft.</p>
-        </div>
+        <details class="bench-notes">
+          <summary>Benchmark-Hinweise</summary>
+          <div class="footnotes">
+            <div id="system-notes"></div>
+            <p>Reservekapazität, Netzwerk, Speicher oder Redundanz sind nicht eingerechnet. Die verlustfreie Skalierung eines gemessenen Deployments auf ein ganzes Rack oder einen ganzen Knoten ist eine Annahme, die der Benchmark nicht prüft.</p>
+          </div>
+        </details>
       </div>
     </section>
 

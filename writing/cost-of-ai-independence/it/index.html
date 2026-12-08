@@ -138,18 +138,19 @@ description: Una stima dell'hardware, dell'energia e del capitale di cui la Sviz
         <p class="step-n">Passo 4</p>
         <h2>Le macchine</h2>
         <div class="prose">
-          <p>In questo passo calcoliamo quanto hardware occorre per sostenere il tasso di picco di token.</p>
-          <p>Consideriamo otto sistemi: sette provenienti da quattro generazioni NVIDIA e uno da AMD&nbsp;<a class="cite" href="#ref-17">[17]</a>: rack completi e nodi con otto acceleratori. Non eseguiamo benchmark in proprio. Tutti i dati di throughput provengono da InferenceX, un benchmark pubblico di SemiAnalysis che misura quanti token un sistema produce su carichi di lavoro agentici&nbsp;<a class="cite" href="#ref-18">[18]</a> (con una misura indipendente vLLM su Vera Rubin come verifica incrociata&nbsp;<a class="cite" href="#ref-19">[19]</a>). Abbiamo scelto questi otto sistemi perché possono essere acquistati come hardware autonomo e InferenceX dispone di risultati per essi con almeno uno dei due modelli; gli acceleratori disponibili solo su cloud come Google TPU e AWS Trainium sono esclusi (l'ultimo sistema Vera Rubin di NVIDIA li supera comunque, quindi escluderli non cambia in modo significativo la nostra stima). Quanti token produce un sistema dipende fortemente dal modello che esegue. Abbiamo quindi selezionato due modelli molto diffusi di aziende tecnologiche cinesi su InferenceX e mostriamo ogni sistema con entrambi: uno dei maggiori modelli a pesi aperti (Kimi K3.1 Pro, 2,8 bilioni di parametri) e un modello più efficiente di medie dimensioni (DeepSeek V4.1 Flash, 552 miliardi di parametri).</p>
-          <p>InferenceX misura ogni sistema a diverse velocità. Più velocemente un sistema serve ciascun utente, meno token produce in totale. Per impostazione predefinita usiamo i risultati a 100 token in uscita al secondo per ogni chat o agente. È possibile scegliere un'altra velocità qui sotto.</p>
-          <p>Per ottenere il numero di sistemi, dividiamo il tasso di picco di token per i token al secondo prodotti da un sistema a questa velocità e arrotondiamo per eccesso. Per semplicità, ogni riga presuppone che l'intera domanda della Svizzera sia servita da quel solo tipo di sistema.</p>
+          <p>Per dimensionare l'hardware, dividiamo il tasso di picco di token del passo 3 per il throughput misurato di ciascun sistema su InferenceX&nbsp;<a class="cite" href="#ref-18">[18]</a> (un benchmark pubblico per carichi agentici; i chip solo cloud come TPU e Trainium sono esclusi&nbsp;<a class="cite" href="#ref-17">[17]</a>&nbsp;<a class="cite" href="#ref-19">[19]</a>). Ogni riga presuppone che l'intera domanda svizzera giri su quel solo sistema.</p>
+          <p>Il throughput dipende fortemente sia dal modello sia dalla velocità di risposta. Mostriamo due modelli a pesi aperti: un grande modello di frontiera (<strong>Kimi K3.1 Pro</strong>, 2,8 bilioni di parametri) e un modello medio efficiente (<strong>DeepSeek V4.1 Flash</strong>, 552 miliardi di parametri). Una generazione più veloce per utente riduce i token totali per chip; scegliete una velocità obiettivo qui sotto (predefinita: 100 tok/s per chat o agente).</p>
         </div>
         <div id="speed-box" class="speed"></div>
         <div id="systems" class="out"></div>
         <div class="why-data" hidden><span id="cite-vllm">&nbsp;<a class="cite" href="#ref-19">[19]</a></span></div>
-        <div class="footnotes">
-          <div id="system-notes"></div>
-          <p>Non sono inclusi capacità di riserva, rete, archiviazione o ridondanza. Scalare una configurazione misurata a un intero rack o nodo senza perdite è un'ipotesi che il benchmark non testa.</p>
-        </div>
+        <details class="bench-notes">
+          <summary>Note sul benchmark</summary>
+          <div class="footnotes">
+            <div id="system-notes"></div>
+            <p>Non sono inclusi capacità di riserva, rete, archiviazione o ridondanza. Scalare una configurazione misurata a un intero rack o nodo senza perdite è un'ipotesi che il benchmark non testa.</p>
+          </div>
+        </details>
       </div>
     </section>
 

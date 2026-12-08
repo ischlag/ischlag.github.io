@@ -138,18 +138,19 @@ description: E Schätzig vo Hardware, Energie und Kapital, wo d Schwiiz bruucht,
         <p class="step-n">Schritt 4</p>
         <h2>D Maschine</h2>
         <div class="prose">
-          <p>I däm Schritt berächned mir, wie vil Hardware nötig isch, zum di maximal Token-Rate z bediene.</p>
-          <p>Mir lueged acht System aa: sibe us vier NVIDIA-Generatione und eis vo AMD&nbsp;<a class="cite" href="#ref-17">[17]</a>: vollständigi Racks sowie Nodes mit acht Beschleuniger. Mir füehred kei eigeni Benchmarks dure. Alli Durchsatzwärt stammed us InferenceX, em ene öffentliche Benchmark vo SemiAnalysis, wo misst, wie vil Tokens es System bi agentische Workloads erzügt&nbsp;<a class="cite" href="#ref-18">[18]</a> (mit ere unabhängige vLLM-Mässig uf Vera Rubin als Gegeprob&nbsp;<a class="cite" href="#ref-19">[19]</a>). Mir händ die acht System gwählt, wil mer si als eigenständigi Hardware cha chaufe und InferenceX für si Resultat mit mindeschtens eim vo de beide Modell enthaltet; reini Cloud-Beschleuniger wie Google TPU und AWS Trainium sind usgschlosse (NVIDIAs nöischts Vera-Rubin-System übertrifft si sowieso, sodass ihre Usschluss üsi Schätzig nöd wäsentlich veränderet). Wie vil Tokens es System erzügt, hängt starch vom betriebene Modell ab. Mir händ drum zwei sehr verbreiteti Modell vo chinesische Technologiefirme uf InferenceX usgwählt und zeiged jedes System mit beidne: eis vo de gröschte Open-Weight-Modell (Kimi K3.1 Pro, 2.8 Bio. Parameter) und es effiziänters mittelgrosses Modell (DeepSeek V4.1 Flash, 552 Mrd. Parameter).</p>
-          <p>InferenceX misst jedes System bi mehrere Gschwindigkeite. Je schnäller es System einzelni Nutzendi bedient, desto weniger Tokens erzügt es insgsamt. Standardmässig bruuched mir d Resultat bi 100 Usgab-Tokens pro Sekunde für jede Chat oder Agent. Unde chönd Si e anderi Gschwindigkeit wähle.</p>
-          <p>Zum d Aazahl System überzchoo, teiled mir di maximal Token-Rate dur d Tokens pro Sekunde, wo es System bi dere Gschwindigkeit erzügt, und runded uf. De Eifachheit halber nimmt jedi Ziile aa, dass de ganz Bedarf vo de Schwiiz vo däm eine Systemtyp deckt wird.</p>
+          <p>Zum d Hardware z dimensioniere, teiled mir d Spitze-Token-Rate us Schritt 3 dur de gmässeni Durchsatz vo jedem System uf InferenceX&nbsp;<a class="cite" href="#ref-18">[18]</a> (en öffentliche Benchmark für agentischi Workloads; reini Cloud-Chips wie TPUs und Trainium sind usgschlosse&nbsp;<a class="cite" href="#ref-17">[17]</a>&nbsp;<a class="cite" href="#ref-19">[19]</a>). Jedi Ziile nimmt aa, dass de ganz Schwiizer Bedarf uf däm eine System lauft.</p>
+          <p>De Durchsatz hängt starch vom Modell und vo de Antwortgschwindigkeit ab. Mir zeiged zwei Open-Weight-Modell: es grosses Spitzemodell (<strong>Kimi K3.1 Pro</strong>, 2.8 Bio. Parameter) und es effiziänts mittelgrosses Modell (<strong>DeepSeek V4.1 Flash</strong>, 552 Mrd. Parameter). Höcheri Gschwindigkeit pro Nutzendem sänkt d Gsamtzahl Tokens pro Chip; wähled Si unde e Ziilgschwindigkeit (Standard: 100 tok/s pro Chat oder Agent).</p>
         </div>
         <div id="speed-box" class="speed"></div>
         <div id="systems" class="out"></div>
         <div class="why-data" hidden><span id="cite-vllm">&nbsp;<a class="cite" href="#ref-19">[19]</a></span></div>
-        <div class="footnotes">
-          <div id="system-notes"></div>
-          <p>Resärvekapazität, Netzwärch, Spiicher oder Redundanz sind nöd iigrächnet. Di verluschtfrei Skalierig vom ene gmässene Deployment uf es ganzes Rack oder en ganze Node isch e Annahm, wo de Benchmark nöd prüeft.</p>
-        </div>
+        <details class="bench-notes">
+          <summary>Benchmark-Hiiwiis</summary>
+          <div class="footnotes">
+            <div id="system-notes"></div>
+            <p>Resärvekapazität, Netzwärch, Spiicher oder Redundanz sind nöd iigrächnet. Di verluschtfrei Skalierig vom ene gmässene Deployment uf es ganzes Rack oder en ganze Node isch e Annahm, wo de Benchmark nöd prüeft.</p>
+          </div>
+        </details>
       </div>
     </section>
 

@@ -138,18 +138,19 @@ sitemap: false
         <p class="step-n">Step 4</p>
         <h2>The machines</h2>
         <div class="prose">
-          <p>In this step we compute how much hardware is needed to serve the peak token rate.</p>
-          <p>We consider eight systems: seven from four NVIDIA generations and one from AMD&nbsp;<a class="cite" href="#ref-17">[17]</a>: full racks, and nodes with eight accelerators. We do not run benchmarks ourselves. All throughput numbers come from InferenceX, a public benchmark by SemiAnalysis that measures how many tokens a system produces on agentic workloads&nbsp;<a class="cite" href="#ref-18">[18]</a> (with an independent vLLM measurement on Vera Rubin as a cross-check&nbsp;<a class="cite" href="#ref-19">[19]</a>). We chose the eight systems because they can be bought as standalone hardware and InferenceX has results for them with at least one of the two models; cloud-only accelerators such as Google TPU and AWS Trainium are excluded (NVIDIA's latest Vera Rubin system still outperforms them, so excluding them does not meaningfully change our estimate). How many tokens a system produces depends strongly on the model it serves. We therefore selected two very popular models from Chinese technology companies on InferenceX and show every system with both: one of the largest open-weight models (Kimi K3.1 Pro, 2.8T parameters) and a more efficient medium-sized one (DeepSeek V4.1 Flash, 552B parameters).</p>
-          <p>InferenceX measures each system at several speeds. The faster a system serves each user, the fewer tokens it produces in total. By default we use its results at 100 output tokens per second for each chat or agent. You can choose another speed below.</p>
-          <p>To get the number of systems, we divide the peak token rate by the tokens per second that one system produces at this speed, and round up. For simplicity, each row assumes that the whole demand of Switzerland is served by that one type of system.</p>
+          <p>To size the hardware, we divide the peak token rate from step 3 by each system's measured throughput on InferenceX&nbsp;<a class="cite" href="#ref-18">[18]</a> (a public benchmark for agentic workloads; cloud-only chips such as TPUs and Trainium are excluded&nbsp;<a class="cite" href="#ref-17">[17]</a>&nbsp;<a class="cite" href="#ref-19">[19]</a>). Each row assumes Switzerland's entire demand runs on that one system.</p>
+          <p>Throughput depends heavily on both the model and how fast it responds. We show two open-weight models: a frontier large model (<strong>Kimi K3.1 Pro</strong>, 2.8T parameters) and an efficient medium model (<strong>DeepSeek V4.1 Flash</strong>, 552B parameters). Faster per-user generation lowers total tokens per chip; pick a target speed below (default: 100 tok/s per chat or agent).</p>
         </div>
         <div id="speed-box" class="speed"></div>
         <div id="systems" class="out"></div>
         <div class="why-data" hidden><span id="cite-vllm">&nbsp;<a class="cite" href="#ref-19">[19]</a></span></div>
-        <div class="footnotes">
-          <div id="system-notes"></div>
-          <p>No spare capacity, networking, storage, or redundancy is included. Scaling a measured deployment to a full rack or node without loss is an assumption that the benchmark does not test.</p>
-        </div>
+        <details class="bench-notes">
+          <summary>Benchmark notes</summary>
+          <div class="footnotes">
+            <div id="system-notes"></div>
+            <p>No spare capacity, networking, storage, or redundancy is included. Scaling a measured deployment to a full rack or node without loss is an assumption that the benchmark does not test.</p>
+          </div>
+        </details>
       </div>
     </section>
 
