@@ -387,59 +387,78 @@
     return (j === 0 ? "Large model: " : "Small model: ") + esc(m.label) + " (" + m.size + ")";
   }
 
-  // Top 2-bar linear model-size comparison + two separated tables with linear per-GPU throughput bars.
+  // Guided Step 4: model picker -> 2030 peak-rate comparison card -> unified 8-system dual-bar table.
   function systemsChart(a, b) {
+    var m0 = M.MODELS[0], m1 = M.MODELS[1];
+    var h = '<div class="model-pick-wrap">' +
+      '<p class="speed-l" id="model-l">Choose model</p>' +
+      '<div class="model-pick" role="group" aria-labelledby="model-l">' +
+      '<button type="button" data-pick-model-btn="0" aria-pressed="' + (ref.model === 0 ? "true" : "false") + '"><span class="sw m-large" aria-hidden="true"></span>Large: ' + esc(m0.label) + " (" + m0.size + ")</button>" +
+      '<button type="button" data-pick-model-btn="1" aria-pressed="' + (ref.model === 1 ? "true" : "false") + '"><span class="sw m-small" aria-hidden="true"></span>Small: ' + esc(m1.label) + " (" + m1.size + ")</button>" +
+      "</div></div>";
+
     var cmpIdx = (b.systems[ref.sys].rows[0].systems && b.systems[ref.sys].rows[1].systems) ? ref.sys : 0;
     var cs = M.SYSTEMS[cmpIdx];
     var rk = b.systems[cmpIdx].rows[0], rf = b.systems[cmpIdx].rows[1];
-    var h = "";
     if (rk.systems && rf.systems) {
       var ratio = rf.systems[1] > 0 ? rk.systems[1] / rf.systems[1] : 0;
       var multText = ratio >= 10 ? int(ratio) + "x" : fixed(ratio, 1) + "x";
       var maxCmp = Math.max(rk.systems[1], rf.systems[1]);
       h += '<div class="model-cmp">' +
-        '<p class="model-cmp-h"><strong>Model size impact on ' + esc(cs.label) + " (2030):</strong> about " + multText + " fewer " + cs.unit + "s with the smaller model</p>" +
+        '<p class="model-cmp-h"><strong>To serve ' + rate(b.rate) + " in 2030 on " + esc(cs.label) + ":</strong> about " + multText + " fewer " + cs.unit + "s with the smaller model</p>" +
         bars([
-          { label: "Kimi K3.1 Pro (104B active)", value: rk.systems, text: range(rk.systems, int) + " " + unitWord(cs, rk), cls: "b-today" },
-          { label: "DeepSeek V4.1 Flash (8-16B active)", value: rf.systems, text: range(rf.systems, int) + " " + unitWord(cs, rf), cls: "b-future" }
+          { label: "Kimi K3.1 Pro (104B active)", value: rk.systems, text: range(rk.systems, int) + " " + unitWord(cs, rk), cls: ref.model === 0 ? "b-ml-hi" : "b-ml-lo" },
+          { label: "DeepSeek V4.1 Flash (8-16B active)", value: rf.systems, text: range(rf.systems, int) + " " + unitWord(cs, rf), cls: ref.model === 1 ? "b-ms-hi" : "b-ms-lo" }
         ], maxCmp, "model-bars") +
         "</div>";
     }
-    var headings = ["Large model: Kimi K3.1 Pro", "Small model: DeepSeek V4.1 Flash"];
-    var subs = ["2.8T total, 104B active parameters per token", "552B total, 8B to 16B active parameters per token"];
-    M.MODELS.forEach(function (m, j) {
-      var maxTps = 1;
-      M.SYSTEMS.forEach(function (sys, i) {
+
+    var maxTps = [1, 1];
+    M.SYSTEMS.forEach(function (sys, i) {
+      for (var j = 0; j < 2; j++) {
         var r = a.systems[i].rows[j];
-        if (r.tps) maxTps = Math.max(maxTps, r.tps[1]);
-      });
-      h += '<div class="model-block">' +
-        '<h3 class="model-h">' + headings[j] + '</h3><p class="model-sub">' + subs[j] + "</p>" +
-        '<div class="scroll"><table class="chart"><colgroup>' +
-        '<col class="c-sys"><col class="c-gpu"><col class="c-yr"><col class="c-t"><col class="c-f"><col class="c-tps">' +
-        '</colgroup><thead><tr><th scope="col">System</th><th scope="col">GPUs</th><th scope="col">Year</th><th scope="col">Today</th><th scope="col">2030</th>' +
-        '<th scope="col" class="tps-h">Throughput per GPU (linear)</th></tr></thead><tbody>';
-      M.SYSTEMS.forEach(function (sys, i) {
-        var ra = a.systems[i].rows[j], rb = b.systems[i].rows[j];
-        var sel = i === ref.sys && j === ref.model;
-        var canPick = !!(ra.systems && rb.systems);
-        var cls = (ra.kind === "measured" ? "" : "flagged") + (sel ? " is-ref" : "") + (canPick ? " pickable" : "");
-        var yr = sys.year || ({ vr: 2026, gb300: 2025, gb200: 2024, b300: 2025, b200: 2024, mi355x: 2025, h200: 2024, h100: 2022 })[sys.key] || "";
-        var pickAttr = canPick ? ' data-pick-sys="' + i + '" data-pick-model="' + j + '"' : "";
-        var tpsCell = '<span class="tps-na">-</span>';
-        if (ra.tps) {
-          var w = Math.min(100, ra.tps[1] / maxTps * 100);
-          tpsCell = '<div class="tps-wrap"><span class="tps-bar" aria-hidden="true"><span class="tps-fill" style="width:' +
-            w.toFixed(1) + '%"></span></span><span class="tps-v">' + range(ra.tps, int) + " tok/s</span></div>";
-        }
-        h += "<tr" + (cls.trim() ? ' class="' + cls.trim() + '"' : "") + pickAttr + '><th scope="row">' + esc(sys.label) + " " + sys.unit + "s" +
-          (sel ? ' <span class="tag">selected</span>' : "") + "</th>" +
-          '<td class="gpu">' + sys.gpus + '</td><td class="n">' + yr + '</td><td class="n">' + countText(ra) + '</td><td class="n">' + countText(rb) + "</td>" +
-          '<td class="tps-c">' + tpsCell + "</td></tr>";
-      });
-      h += "</tbody></table></div></div>";
+        if (r.tps) maxTps[j] = Math.max(maxTps[j], r.tps[1]);
+      }
     });
-    return h + '<p class="note">Click any measured row to select it for the steps below.</p>';
+
+    function tpsRow(r, j, isStrong) {
+      var cls = j === 0 ? "m-large" : "m-small";
+      if (!r.tps) {
+        return '<div class="tps-wrap"><span class="tps-bar" aria-hidden="true"></span><span class="tps-v tps-na">Not measured**</span></div>';
+      }
+      var w = Math.min(100, r.tps[1] / maxTps[j] * 100);
+      return '<div class="tps-wrap' + (isStrong ? " is-strong" : "") + '"><span class="tps-bar" aria-hidden="true"><span class="tps-fill ' +
+        cls + '" style="width:' + w.toFixed(1) + '%"></span></span><span class="tps-v">' + range(r.tps, int) + " tok/s</span></div>";
+    }
+
+    h += '<div class="sys-pick-head">' +
+      '<p class="speed-l">Choose system (click a row)</p>' +
+      '<span class="sys-legend">' +
+      '<span><span class="sw m-large" aria-hidden="true"></span>Kimi K3.1 Pro (104B active)</span>' +
+      '<span><span class="sw m-small" aria-hidden="true"></span>DeepSeek V4.1 Flash (8-16B active)</span>' +
+      "</span></div>" +
+      '<div class="scroll"><table class="chart"><colgroup>' +
+      '<col class="c-sys"><col class="c-gpu"><col class="c-yr"><col class="c-t"><col class="c-f"><col class="c-tps">' +
+      '</colgroup><thead><tr><th scope="col">System</th><th scope="col">GPUs</th><th scope="col">Year</th><th scope="col">Today</th><th scope="col">2030</th>' +
+      '<th scope="col" class="tps-h">Throughput per GPU (relative per model)</th></tr></thead><tbody>';
+
+    M.SYSTEMS.forEach(function (sys, i) {
+      var ra = a.systems[i].rows[ref.model], rb = b.systems[i].rows[ref.model];
+      var rkRow = a.systems[i].rows[0], rfRow = a.systems[i].rows[1];
+      var sel = i === ref.sys;
+      var canPick = !!(ra.systems && rb.systems);
+      var cls = (ra.kind === "measured" ? "" : "flagged") + (sel ? " is-ref" : "") + (canPick ? " pickable" : "");
+      var yr = sys.year || ({ vr: 2026, gb300: 2025, gb200: 2024, b300: 2025, b200: 2024, mi355x: 2025, h200: 2024, h100: 2022 })[sys.key] || "";
+      var pickAttr = canPick ? ' data-pick-sys="' + i + '" data-pick-model="' + ref.model + '"' : "";
+      h += "<tr" + (cls.trim() ? ' class="' + cls.trim() + '"' : "") + pickAttr + '><th scope="row">' + esc(sys.label) + " " + sys.unit + "s" +
+        (sel ? ' <span class="tag">selected</span>' : "") + "</th>" +
+        '<td class="gpu">' + sys.gpus + '</td><td class="n">' + yr + '</td><td class="n">' + countText(ra) + '</td><td class="n">' + countText(rb) + "</td>" +
+        '<td class="tps-c"><div class="tps-stack">' +
+        tpsRow(rkRow, 0, sel && ref.model === 0) +
+        tpsRow(rfRow, 1, sel && ref.model === 1) +
+        "</div></td></tr>";
+    });
+    return h + "</tbody></table></div>";
   }
 
   // A table with one row per system and model. cols: [{title, f(row)}].
@@ -821,6 +840,16 @@
 
   function onClick(e) {
     var t = e.target;
+    var modelBtn = t && typeof t.closest === "function" ? t.closest("button[data-pick-model-btn]") : (t && t.dataset && t.dataset.pickModelBtn !== undefined ? t : null);
+    if (modelBtn) {
+      ref.model = pick(modelBtn.dataset.pickModelBtn, M.MODELS.length);
+      if (!M.tputAt(M.SYSTEMS[ref.sys], M.MODELS[ref.model].key, speed).tps) ref.sys = 0;
+      var rs0 = document.getElementById("ref-system"), rm0 = document.getElementById("ref-model");
+      if (rs0) rs0.value = String(ref.sys);
+      if (rm0) rm0.value = String(ref.model);
+      update();
+      return;
+    }
     var pickRow = t && typeof t.closest === "function" ? t.closest("tr[data-pick-sys]") : (t && t.dataset && t.dataset.pickSys !== undefined ? t : null);
     if (pickRow) {
       ref.sys = pick(pickRow.dataset.pickSys, M.SYSTEMS.length);
