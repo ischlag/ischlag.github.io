@@ -584,21 +584,27 @@ table.eff thead th:first-child { width: 46%; }
   max-width: 54em;
 }
 
-/* Collapsible justification notes under each control */
-.why-box { margin: 0.15rem 0 0.45rem; }
+/* Collapsible justification notes inline after each control label */
+.ctl:has(> .why-box) > label { display: inline; margin-bottom: 0; }
+.ctl:has(> .why-box) > .ctl-in { margin-top: 0.2rem; }
+.why-box { display: inline; margin: 0; }
 .why-box > summary {
-  display: inline-block;
+  display: inline;
+  margin-left: 0.45rem;
   cursor: pointer;
   font-size: 0.78rem;
+  font-weight: 500;
   color: var(--muted);
   text-decoration: underline;
   text-decoration-style: dotted;
   text-underline-offset: 2px;
+  list-style: none;
   user-select: none;
 }
+.why-box > summary::-webkit-details-marker { display: none; }
 .why-box > summary:hover { color: var(--text); }
-.why-box[open] > summary { margin-bottom: 0.35rem; color: var(--text); }
-.why-box .ctl-why { margin: 0 0 0.25rem; }
+.why-box[open] > summary { color: var(--text); }
+.why-box .ctl-why { margin: 0.3rem 0 0.35rem; }
 
 /* Per-control reset button (shown only when value differs from default) */
 #ti-article button.ctl-reset {
