@@ -583,3 +583,19 @@ table.eff thead th:first-child { width: 46%; }
   color: var(--muted);
   max-width: 54em;
 }
+
+/* Collapsible justification notes under each control */
+.why-box { margin: 0.15rem 0 0.45rem; }
+.why-box > summary {
+  display: inline-block;
+  cursor: pointer;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 2px;
+  user-select: none;
+}
+.why-box > summary:hover { color: var(--text); }
+.why-box[open] > summary { margin-bottom: 0.35rem; color: var(--text); }
+.why-box .ctl-why { margin: 0 0 0.25rem; }

@@ -166,7 +166,8 @@
   function why(sc, key) {
     var e = document.getElementById("why-" + sc + "-" + key);
     var t = e && e.innerHTML;
-    return '<p class="ctl-why">' + ((typeof t === "string" && t) ? t : "") + "</p>";
+    if (typeof t !== "string" || !t.trim()) return "";
+    return '<details class="why-box"><summary>Perché?</summary><p class="ctl-why">' + t + "</p></details>";
   }
 
   function ctl(sc, field, label, value, o) {
@@ -671,17 +672,17 @@
     var ra = refRow(a), rb = refRow(b);
     var firstPara;
     if (!ra.totalMW || !rb.totalMW) {
-      firstPara = "<p><strong>Cosa serve per diventare un esportatore netto di token.</strong> I " + unitPlur(sys) + " " + esc(sys.label) + " con un modello delle dimensioni di " + esc(mod.label) +
+      firstPara = "<p><strong>Cosa serve per coprire la domanda svizzera.</strong> I " + unitPlur(sys) + " " + esc(sys.label) + " con un modello delle dimensioni di " + esc(mod.label) +
         ' non sono stati misurati su InferenceX. Seleziona un altro sistema o modello nel <a href="#power">passo 6</a> per vedere qui le cifre di hardware ed energia.</p>';
     } else {
       var cb = M.context(rb.totalMW[1]);
       function units(r) { return "circa " + range(r.systems, sig3) + " " + unitWord(sys, r); }
       function span(pair, f) { var x = f(pair[0]), y = f(pair[1]); return x === y ? "circa " + x : "tra circa " + x + " e " + y; }
-      firstPara = "<p><strong>Cosa serve per diventare un esportatore netto di token.</strong> Per servire un modello delle dimensioni di " + esc(mod.label) + " in Svizzera nel 2030 su " + unitPlur(sys) + " " + esc(sys.label) + ", il Paese avrebbe bisogno di " +
+      firstPara = "<p><strong>Cosa serve per coprire la domanda svizzera.</strong> Per servire un modello delle dimensioni di " + esc(mod.label) + " in Svizzera nel 2030 su " + unitPlur(sys) + " " + esc(sys.label) + ", il Paese avrebbe bisogno di " +
         units(rb) + " (" + range(rb.totalMW, gw) + " con il raffreddamento, contro " + units(ra) + " e " + range(ra.totalMW, mw) + " MW oggi). " +
         "Funzionando a piena potenza tutto l'anno, ciò richiede circa " + twh(cb.twhYear) + " TWh di elettricità, pari a circa " + mult(cb.ofZurich) + (cb.ofZurich < 0.9995 ? " del" : " il") + " consumo elettrico della città di Zurigo (e " + mult(cb.ofBeznauUnit) +
         (cb.ofBeznauUnit < 0.9995 ? " di" : "") + " un blocco nucleare di Beznau). I soli " + unitPlur(sys) + " costano " +
-        span(rb.hardware, usd) + " nel 2030 (contro " + span(ra.hardware, usd) + " oggi), più " + range(rb.elecYear, chf) + " all'anno di elettricità a piena potenza.</p>";
+        span(rb.hardware, usd) + " nel 2030 (contro " + span(ra.hardware, usd) + " oggi), più " + range(rb.elecYear, chf) + " all'anno di elettricità a piena potenza. Questo copre solo la domanda svizzera; la capacità costruita oltre questa soglia (o la capacità notturna venduta all'estero) rende la Svizzera un esportatore netto di token.</p>";
     }
     return firstPara +
       "<p><strong>Token al mese e il loro valore.</strong> Secondo queste ipotesi, la Svizzera consuma circa " + tokens(a.monthDemand) + " di token in uscita al mese oggi e circa " +
@@ -773,7 +774,7 @@
   function alignPairs() {
     if (typeof window.matchMedia !== "function") return;
     var wide = window.matchMedia("(min-width: 861px)").matches;
-    var sel = ".tier-h, .tier-p, .ctl > label, .ctl-why, .derived";
+    var sel = ".tier-h, .tier-p, .ctl > label, .derived";
     ["people", "agents", "over", "cost"].forEach(function (k) {
       var A = document.getElementById(k + "-today"), B = document.getElementById(k + "-future");
       if (!A || !B || !A.querySelectorAll || !B.querySelectorAll) return;

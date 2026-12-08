@@ -133,9 +133,8 @@
   function why(sc, key) {
     var e = document.getElementById("why-" + sc + "-" + key);
     var t = e && e.innerHTML;
-    // Always emitted, even when empty, so that both scenario columns have the
-    // same structure and can be aligned row by row.
-    return '<p class="ctl-why">' + ((typeof t === "string" && t) ? t : "") + "</p>";
+    if (typeof t !== "string" || !t.trim()) return "";
+    return '<details class="why-box"><summary>Why?</summary><p class="ctl-why">' + t + "</p></details>";
   }
 
   // A labelled number field, with a slider when o.smax is given.
@@ -649,17 +648,17 @@
     var ra = refRow(a), rb = refRow(b);
     var firstPara;
     if (!ra.totalMW || !rb.totalMW) {
-      firstPara = "<p><strong>What it takes to be a net token exporter.</strong> " + esc(sys.label) + " " + sys.unit + "s serving a " + esc(mod.label) + "-sized model" +
+      firstPara = "<p><strong>What it takes to serve Swiss demand.</strong> " + esc(sys.label) + " " + sys.unit + "s serving a " + esc(mod.label) + "-sized model" +
         ' were not measured on InferenceX. Select another system or model in <a href="#power">step 6</a> to see the hardware and energy figures here.</p>';
     } else {
       var cb = M.context(rb.totalMW[1]);
       function units(r) { return "about " + range(r.systems, sig3) + " " + sys.unit + (r.systems[1] === 1 ? "" : "s"); }
       function span(pair, f) { var x = f(pair[0]), y = f(pair[1]); return x === y ? "about " + x : "between about " + x + " and " + y; }
-      firstPara = "<p><strong>What it takes to be a net token exporter.</strong> To serve a " + esc(mod.label) + "-sized model in Switzerland in 2030 on " + esc(sys.label) + " " + sys.unit + "s, the country would need " +
+      firstPara = "<p><strong>What it takes to serve Swiss demand.</strong> To serve a " + esc(mod.label) + "-sized model in Switzerland in 2030 on " + esc(sys.label) + " " + sys.unit + "s, the country would need " +
         units(rb) + " (" + range(rb.totalMW, gw) + " with cooling, up from " + units(ra) + " and " + range(ra.totalMW, mw) + " MW today). " +
         "Running at full power all year, that uses about " + twh(cb.twhYear) + " TWh of electricity, roughly " + mult(cb.ofZurich) + (cb.ofZurich < 0.9995 ? " of" : "") + " the electricity consumption of the city of Zurich (and " + mult(cb.ofBeznauUnit) +
         (cb.ofBeznauUnit < 0.9995 ? " of" : "") + " one Beznau nuclear unit). The " + sys.unit + "s alone cost " +
-        span(rb.hardware, usd) + " in 2030 (versus " + span(ra.hardware, usd) + " today), plus " + range(rb.elecYear, chf) + " a year for electricity at full power.</p>";
+        span(rb.hardware, usd) + " in 2030 (versus " + span(ra.hardware, usd) + " today), plus " + range(rb.elecYear, chf) + " a year for electricity at full power. That covers Swiss demand alone; capacity built beyond this (or spare night-time capacity sold abroad) is what makes Switzerland a net token exporter.</p>";
     }
     return firstPara +
       "<p><strong>Tokens per month and their value.</strong> Under these assumptions, Switzerland uses about " + tokens(a.monthDemand) + " output tokens a month today and about " +
@@ -756,7 +755,7 @@
   function alignPairs() {
     if (typeof window.matchMedia !== "function") return;
     var wide = window.matchMedia("(min-width: 861px)").matches;
-    var sel = ".tier-h, .tier-p, .ctl > label, .ctl-why, .derived";
+    var sel = ".tier-h, .tier-p, .ctl > label, .derived";
     ["people", "agents", "over", "cost"].forEach(function (k) {
       var A = document.getElementById(k + "-today"), B = document.getElementById(k + "-future");
       if (!A || !B || !A.querySelectorAll || !B.querySelectorAll) return;
