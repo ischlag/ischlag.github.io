@@ -46,25 +46,25 @@ title: Imanol Schlag
   <h2>Selected Publications</h2>
   <div class="publication-items">
     <p><em>Apertus: Democratizing Open and Compliant LLMs for Global Language Environments</em><br>
-    A. Hernández-Cano, A. Hägele, A.H. Huang, A. Romanou, ..., <strong>I. Schlag</strong>, et al. &mdash; <a href="https://aclanthology.org/2026.acl-long.2172/" target="_blank">ACL 2026</a></p>
+    A. Hernández-Cano, A. Hägele, A.H. Huang, A. Romanou, ..., <strong>I. Schlag</strong>, et al. &middot; <a href="https://aclanthology.org/2026.acl-long.2172/" target="_blank">ACL 2026</a></p>
+
+    <p><em>Scaling Laws for Multimodal Data Mixtures</em><br>
+    A. Khandelwal, A.K. Tarun, Y. Xu, <strong>I. Schlag</strong>, G. Farnadi, S. Reddy, L. Zettlemoyer, A. Bosselut &middot; <a href="https://arxiv.org/abs/2610.14423" target="_blank">NeurIPS 2026 (Spotlight)</a></p>
+
+    <p><em>Towards Fully FP8 GEMM LLM Training at Scale</em><br>
+    A. Hernández-Cano, D. Garbaya, <strong>I. Schlag</strong>, M. Jaggi &middot; <a href="https://arxiv.org/abs/2505.20524" target="_blank">NeurIPS 2025</a></p>
+
+    <p><em>Positional Fragility in LLMs: How Offset Effects Reshape Our Understanding of Memorization Risks</em><br>
+    Y. Xu, A.-J. Solergibert i Llaquet, A. Bosselut, <strong>I. Schlag</strong> &middot; <a href="https://arxiv.org/abs/2505.13171" target="_blank">NeurIPS 2025</a></p>
 
     <p><em>Can Performant LLMs Be Ethical? Quantifying the Impact of Web Crawling Opt-Outs</em><br>
-    D. Fan, V. Sabolčec, M. Ansaripour, A.K. Tarun, M. Jaggi, A. Bosselut, <strong>I. Schlag</strong> &mdash; <a href="https://arxiv.org/abs/2504.06219" target="_blank">COLM 2025 (Oral)</a></p>
-
-    <p><em>INCLUDE: Evaluating Multilingual Language Understanding with Regional Knowledge</em><br>
-    A. Romanou, N. Foroutan, A. Sotnikova, Z. Chen, ..., <strong>I. Schlag</strong>, et al. &mdash; <a href="https://openreview.net/forum?id=k3gCieTXeY" target="_blank">ICLR 2025</a></p>
-
-    <p><em>On the Effect of (Near) Duplicate Subwords in Language Modelling</em><br>
-    A. Schäfer, T. Hofmann, <strong>I. Schlag</strong>*, T. Pimentel* &mdash; <a href="https://aclanthology.org/2024.findings-acl.571/" target="_blank">ACL 2024 Findings</a></p>
-
-    <p><em>Large Language Model Programs</em><br>
-    <strong>I. Schlag</strong>, S. Sukhbaatar, A. Celikyilmaz, W. Yih, J. Weston, J. Schmidhuber, X. Li &mdash; <a href="https://arxiv.org/abs/2305.05364" target="_blank">Preprint 2023</a></p>
+    D. Fan, V. Sabolčec, M. Ansaripour, A.K. Tarun, M. Jaggi, A. Bosselut, <strong>I. Schlag</strong> &middot; <a href="https://arxiv.org/abs/2504.06219" target="_blank">COLM 2025 (Oral)</a></p>
 
     <p><em>A Modern Self-Referential Weight Matrix That Learns to Modify Itself</em><br>
-    K. Irie*, <strong>I. Schlag</strong>*, R. Csordás, J. Schmidhuber &mdash; <a href="https://proceedings.mlr.press/v162/irie22b" target="_blank">ICML 2022</a></p>
+    K. Irie*, <strong>I. Schlag</strong>*, R. Csordás, J. Schmidhuber &middot; <a href="https://proceedings.mlr.press/v162/irie22b" target="_blank">ICML 2022</a></p>
 
     <p><em>Linear Transformers are Secretly Fast Weight Programmers</em><br>
-    <strong>I. Schlag</strong>*, K. Irie*, J. Schmidhuber &mdash; <a href="https://proceedings.mlr.press/v139/schlag21a/" target="_blank">ICML 2021</a></p>
+    <strong>I. Schlag</strong>*, K. Irie*, J. Schmidhuber &middot; <a href="https://proceedings.mlr.press/v139/schlag21a/" target="_blank">ICML 2021</a> (introduced DeltaNet)</p>
   </div>
   <p><a href="/research/" class="view-all-link">View all publications</a></p>
 </section>
