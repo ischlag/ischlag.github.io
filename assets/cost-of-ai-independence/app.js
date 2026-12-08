@@ -295,7 +295,7 @@
     h += '</select></div><div class="ctl"><label for="ref-model">Model served</label><select id="ref-model">';
     M.MODELS.forEach(function (m, i) {
       h += '<option value="' + i + '"' + (i === ref.model ? " selected" : "") + ">" + esc(m.label) +
-        (i === 0 ? " (large, 104B active)" : " (small, 16B active)") + "</option>";
+        [" (large, 104B active)", " (medium, 42B active)", " (small, 16B active)"][i] + "</option>";
     });
     return h + '</select></div><p class="ref-note">The comparison below and the conclusion depend on this selection.</p></div>';
   }
@@ -384,59 +384,63 @@
   function unitWord(sys, row) { return sys.unit + (row.systems && row.systems[1] === 1 ? "" : "s"); }
   function modelTitle(j) {
     var m = M.MODELS[j];
-    return (j === 0 ? "Large model: " : "Small model: ") + esc(m.label) + " (" + m.size + ")";
+    return ["Large model: ", "Medium model: ", "Small model: "][j] + esc(m.label) + " (" + m.size + ")";
   }
 
-  // Guided Step 4: model picker -> 2030 peak-rate comparison card -> unified 8-system dual-bar table.
+  // Guided Step 4: model picker -> 2030 peak-rate comparison card -> unified 8-system 3-bar table.
   function systemsChart(a, b) {
-    var m0 = M.MODELS[0], m1 = M.MODELS[1];
+    var m0 = M.MODELS[0], m1 = M.MODELS[1], m2 = M.MODELS[2];
     var h = '<div class="model-pick-wrap">' +
       '<p class="speed-l" id="model-l">Choose model</p>' +
       '<div class="model-pick" role="group" aria-labelledby="model-l">' +
       '<button type="button" data-pick-model-btn="0" aria-pressed="' + (ref.model === 0 ? "true" : "false") + '"><span class="sw m-large" aria-hidden="true"></span>Large: ' + esc(m0.label) + " (" + m0.size + ")</button>" +
-      '<button type="button" data-pick-model-btn="1" aria-pressed="' + (ref.model === 1 ? "true" : "false") + '"><span class="sw m-small" aria-hidden="true"></span>Small: ' + esc(m1.label) + " (" + m1.size + ")</button>" +
+      '<button type="button" data-pick-model-btn="1" aria-pressed="' + (ref.model === 1 ? "true" : "false") + '"><span class="sw m-mid" aria-hidden="true"></span>Medium: ' + esc(m1.label) + " (" + m1.size + ")</button>" +
+      '<button type="button" data-pick-model-btn="2" aria-pressed="' + (ref.model === 2 ? "true" : "false") + '"><span class="sw m-small" aria-hidden="true"></span>Small: ' + esc(m2.label) + " (" + m2.size + ")</button>" +
       "</div></div>";
 
-    var cmpIdx = (b.systems[ref.sys].rows[0].systems && b.systems[ref.sys].rows[1].systems) ? ref.sys : 0;
+    var cmpIdx = (b.systems[ref.sys].rows[0].systems && b.systems[ref.sys].rows[1].systems && b.systems[ref.sys].rows[2].systems) ? ref.sys : 0;
     var cs = M.SYSTEMS[cmpIdx];
-    var rk = b.systems[cmpIdx].rows[0], rf = b.systems[cmpIdx].rows[1];
-    if (rk.systems && rf.systems) {
+    var rk = b.systems[cmpIdx].rows[0], rm = b.systems[cmpIdx].rows[1], rf = b.systems[cmpIdx].rows[2];
+    if (rk.systems && rm.systems && rf.systems) {
       var ratio = rf.systems[1] > 0 ? rk.systems[1] / rf.systems[1] : 0;
       var multText = ratio >= 10 ? int(ratio) + "x" : fixed(ratio, 1) + "x";
-      var maxCmp = Math.max(rk.systems[1], rf.systems[1]);
+      var maxCmp = Math.max(rk.systems[1], rm.systems[1], rf.systems[1]);
       h += '<div class="model-cmp">' +
-        '<p class="model-cmp-h"><strong>To serve ' + rate(b.rate) + " in 2030 on " + esc(cs.label) + ":</strong> about " + multText + " fewer " + cs.unit + "s with the smaller model</p>" +
+        '<p class="model-cmp-h"><strong>To serve ' + rate(b.rate) + " in 2030 on " + esc(cs.label) + ":</strong> about " + multText + " fewer " + cs.unit + "s with the smallest model</p>" +
         bars([
           { label: "Kimi K3.1 Pro (104B active)", value: rk.systems, text: range(rk.systems, int) + " " + unitWord(cs, rk), cls: ref.model === 0 ? "b-ml-hi" : "b-ml-lo" },
-          { label: "DeepSeek V4.1 Flash (16B active)", value: rf.systems, text: range(rf.systems, int) + " " + unitWord(cs, rf), cls: ref.model === 1 ? "b-ms-hi" : "b-ms-lo" }
+          { label: "Muse Spark Open (42B active)", value: rm.systems, text: range(rm.systems, int) + " " + unitWord(cs, rm), cls: ref.model === 1 ? "b-mm-hi" : "b-mm-lo" },
+          { label: "DeepSeek V4.1 Flash (16B active)", value: rf.systems, text: range(rf.systems, int) + " " + unitWord(cs, rf), cls: ref.model === 2 ? "b-ms-hi" : "b-ms-lo" }
         ], maxCmp, "model-bars") +
         "</div>";
     }
 
     var maxAxis = 1;
     M.SYSTEMS.forEach(function (sys, i) {
-      var rk0 = a.systems[i].rows[0], rf0 = a.systems[i].rows[1];
-      if (rk0.tps) maxAxis = Math.max(maxAxis, rk0.tps[1]);
-      if (rf0.tps) maxAxis = Math.max(maxAxis, rf0.tps[1] / 10);
+      var r0 = a.systems[i].rows[0], r1 = a.systems[i].rows[1], r2 = a.systems[i].rows[2];
+      if (r0.tps) maxAxis = Math.max(maxAxis, r0.tps[1]);
+      if (r1.tps) maxAxis = Math.max(maxAxis, r1.tps[1]);
+      if (r2.tps) maxAxis = Math.max(maxAxis, r2.tps[1] / 10);
     });
 
-    function numCell(rkRow, rfRow, sel) {
+    function numCell(rows, sel) {
       function one(r, isStrong) {
         if (!r.systems) return '<span class="num-row is-na">' + countText(r) + "</span>";
         return '<span class="num-row' + (isStrong ? " is-strong" : "") + '">' + countText(r) + "</span>";
       }
-      return '<div class="num-stack">' + one(rkRow, sel && ref.model === 0) + one(rfRow, sel && ref.model === 1) + "</div>";
+      return '<div class="num-stack">' + one(rows[0], sel && ref.model === 0) + one(rows[1], sel && ref.model === 1) + one(rows[2], sel && ref.model === 2) + "</div>";
     }
 
     function tpsRow(r, j, isStrong) {
-      var cls = j === 0 ? "m-large" : "m-small";
+      var cls = ["m-large", "m-mid", "m-small"][j];
       if (!r.tps) {
         return '<div class="tps-wrap"><span class="tps-bar" aria-hidden="true"></span><span class="tps-v tps-na">Not measured**</span></div>';
       }
-      var sc = j === 1 ? r.tps[1] / 10 : r.tps[1];
+      var isScaled = j === 2;
+      var sc = isScaled ? r.tps[1] / 10 : r.tps[1];
       var w = Math.min(84, sc / maxAxis * 84);
-      var brk = j === 1 && w >= 7 ? " has-break" : "";
-      var tag = j === 1 ? '<span class="tps-x10">×10</span>' : "";
+      var brk = isScaled && w >= 7 ? " has-break" : "";
+      var tag = isScaled ? '<span class="tps-x10">×10</span>' : "";
       return '<div class="tps-wrap' + (isStrong ? " is-strong" : "") + '"><span class="tps-bar" aria-hidden="true"><span class="tps-fill ' +
         cls + brk + '" style="width:' + w.toFixed(2) + '%"></span>' + tag + '</span><span class="tps-v">' + range(r.tps, int) + " tok/s</span></div>";
     }
@@ -444,8 +448,9 @@
     h += '<div class="sys-pick-head">' +
       '<p class="speed-l">Choose system (click a row)</p>' +
       '<span class="sys-legend">' +
-      '<span><span class="sw m-large" aria-hidden="true"></span>Kimi K3.1 Pro (104B active)</span>' +
-      '<span><span class="sw m-small" aria-hidden="true"></span>DeepSeek V4.1 Flash (16B active)</span>' +
+      '<span><span class="sw m-large" aria-hidden="true"></span>Kimi K3.1 Pro (104B)</span>' +
+      '<span><span class="sw m-mid" aria-hidden="true"></span>Muse Spark Open (42B)</span>' +
+      '<span><span class="sw m-small" aria-hidden="true"></span>DeepSeek V4.1 Flash (16B)</span>' +
       "</span></div>" +
       '<div class="scroll"><table class="chart"><colgroup>' +
       '<col class="c-sys"><col class="c-gpu"><col class="c-yr"><col class="c-t"><col class="c-f"><col class="c-tps">' +
@@ -455,19 +460,19 @@
       '<tr><th scope="col">Today</th><th scope="col">2030</th></tr></thead><tbody>';
 
     M.SYSTEMS.forEach(function (sys, i) {
-      var ra = a.systems[i].rows[ref.model], rb = b.systems[i].rows[ref.model];
-      var rkA = a.systems[i].rows[0], rfA = a.systems[i].rows[1];
-      var rkB = b.systems[i].rows[0], rfB = b.systems[i].rows[1];
+      var rowsA = a.systems[i].rows, rowsB = b.systems[i].rows;
+      var ra = rowsA[ref.model], rb = rowsB[ref.model];
       var sel = i === ref.sys;
       var canPick = !!(ra.systems && rb.systems);
       var cls = (ra.kind === "measured" ? "" : "flagged") + (sel ? " is-ref" : "") + (canPick ? " pickable" : "");
       var yr = sys.year || ({ vr: 2026, gb300: 2025, gb200: 2024, b300: 2025, b200: 2024, mi355x: 2025, h200: 2024, h100: 2022 })[sys.key] || "";
       var pickAttr = canPick ? ' data-pick-sys="' + i + '" data-pick-model="' + ref.model + '"' : "";
       h += "<tr" + (cls.trim() ? ' class="' + cls.trim() + '"' : "") + pickAttr + '><th scope="row">' + esc(sys.label) + " " + sys.unit + "s</th>" +
-        '<td class="gpu">' + sys.gpus + '</td><td class="n">' + yr + '</td><td>' + numCell(rkA, rfA, sel) + '</td><td>' + numCell(rkB, rfB, sel) + "</td>" +
+        '<td class="gpu">' + sys.gpus + '</td><td class="n">' + yr + '</td><td>' + numCell(rowsA, sel) + '</td><td>' + numCell(rowsB, sel) + "</td>" +
         '<td class="tps-c"><div class="tps-stack">' +
-        tpsRow(rkA, 0, sel && ref.model === 0) +
-        tpsRow(rfA, 1, sel && ref.model === 1) +
+        tpsRow(rowsA[0], 0, sel && ref.model === 0) +
+        tpsRow(rowsA[1], 1, sel && ref.model === 1) +
+        tpsRow(rowsA[2], 2, sel && ref.model === 2) +
         "</div></td></tr>";
     });
     return h + "</tbody></table></div>";
