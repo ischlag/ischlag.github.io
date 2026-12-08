@@ -447,13 +447,11 @@
         "</div>";
     }
 
-    var maxAxis = 1;
+    var maxTps = 1;
     M.SYSTEMS.forEach(function (sys, i) {
-      var r0 = a.systems[i].rows[0], r1 = a.systems[i].rows[1], r2 = a.systems[i].rows[2];
-      if (r0.tps) maxAxis = Math.max(maxAxis, r0.tps[1]);
-      if (r1.tps) maxAxis = Math.max(maxAxis, r1.tps[1]);
-      if (r2.tps) maxAxis = Math.max(maxAxis, r2.tps[1] / 10);
+      a.systems[i].rows.forEach(function (r) { if (r.tps) maxTps = Math.max(maxTps, r.tps[1]); });
     });
+    var lineUnit = maxTps / 3.85;
 
     function numCell(rows, sel) {
       function one(r, isStrong) {
@@ -468,13 +466,19 @@
       if (!r.tps) {
         return '<div class="tps-wrap"><span class="tps-bar" aria-hidden="true"></span><span class="tps-v tps-na">Nöd gmässe**</span></div>';
       }
-      var isScaled = j === 2;
-      var sc = isScaled ? r.tps[1] / 10 : r.tps[1];
-      var w = Math.min(84, sc / maxAxis * 84);
-      var brk = isScaled && w >= 7 ? " has-break" : "";
-      var tag = isScaled ? '<span class="tps-x10">×10</span>' : "";
-      return '<div class="tps-wrap' + (isStrong ? " is-strong" : "") + '"><span class="tps-bar" aria-hidden="true"><span class="tps-fill ' +
-        cls + brk + '" style="width:' + w.toFixed(2) + '%"></span>' + tag + '</span><span class="tps-v">' + range(r.tps, int) + " tok/s</span></div>";
+      var v = r.tps[1], barHtml;
+      if (v <= lineUnit) {
+        var w = Math.min(100, v / lineUnit * 100);
+        barHtml = '<span class="tps-bar" aria-hidden="true"><span class="tps-fill ' + cls + '" style="width:' + w.toFixed(2) + '%"></span></span>';
+      } else {
+        var full = Math.floor(v / lineUnit);
+        var rem = (v - full * lineUnit) / lineUnit * 100;
+        var subs = "";
+        for (var k = 0; k < full; k++) subs += '<span class="tps-sub"><span class="tps-fill ' + cls + '" style="width:100%"></span></span>';
+        if (rem >= 0.5) subs += '<span class="tps-sub"><span class="tps-fill ' + cls + '" style="width:' + rem.toFixed(2) + '%"></span></span>';
+        barHtml = '<span class="tps-lines" aria-hidden="true">' + subs + "</span>";
+      }
+      return '<div class="tps-wrap' + (isStrong ? " is-strong" : "") + '">' + barHtml + '<span class="tps-v">' + range(r.tps, int) + " tok/s</span></div>";
     }
 
     h += '<div class="sys-pick-head">' +
