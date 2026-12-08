@@ -847,6 +847,30 @@ h1, h2, h3 {
   }
 }
 
+.phd-section, .student-section, .ta-section {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #ddd;
+}
+
+.phd-section {
+  margin-top: 1.5rem;
+  padding-top: 0;
+  border-top: none;
+}
+
+.team-section {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #ddd;
+}
+
+.section-intro {
+  font-size: 0.92rem;
+  color: #555;
+  margin: 0.25rem 0 0.75rem 0;
+}
+
 .alumni-section {
   margin-top: 2rem;
   padding-top: 1rem;
@@ -856,23 +880,115 @@ h1, h2, h3 {
 .alumni-table, .student-table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 1rem;
+  margin-top: 0.75rem;
+  font-size: 0.92rem;
+
+  thead th {
+    text-align: left;
+    font-weight: 600;
+    color: #333;
+    border-bottom: 1px solid #ddd;
+    padding: 0.4rem 1rem 0.5rem 0;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
 
   tr {
-    border: none;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  tbody tr:last-child {
+    border-bottom: none;
   }
 
   td {
     border: none;
-    padding: 0.4rem 1rem 0.4rem 0;
+    padding: 0.5rem 1rem 0.5rem 0;
     vertical-align: top;
+    line-height: 1.45;
 
     &:first-child {
       font-weight: 500;
+      white-space: nowrap;
+    }
+
+    &:nth-child(2) {
+      color: #555;
+      min-width: 115px;
     }
 
     &:last-child {
       color: #666;
+      white-space: nowrap;
+    }
+  }
+}
+
+.people-table-3col {
+  table-layout: fixed;
+
+  th:nth-child(1), td:nth-child(1) {
+    width: 26%;
+  }
+
+  th:nth-child(2), td:nth-child(2) {
+    width: 54%;
+  }
+
+  th:nth-child(3), td:nth-child(3) {
+    width: 20%;
+  }
+}
+
+@media (max-width: 768px) {
+  .people-table-3col {
+    table-layout: auto;
+
+    th:nth-child(1), td:nth-child(1),
+    th:nth-child(2), td:nth-child(2),
+    th:nth-child(3), td:nth-child(3) {
+      width: auto;
+    }
+  }
+}
+
+.period-range {
+  display: inline-grid;
+  grid-template-columns: 4.7em 0.9em auto;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+
+  span:first-child {
+    text-align: right;
+  }
+
+  span:nth-child(2) {
+    text-align: center;
+  }
+}
+
+.alumni-table-5col {
+  .alumni-next-col {
+    color: #333;
+    font-weight: 500;
+    min-width: 115px;
+    white-space: nowrap;
+  }
+}
+
+.course-projects-archive {
+  margin-top: 1.25rem;
+
+  summary {
+    cursor: pointer;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: #555;
+    padding: 0.35rem 0;
+
+    &:hover {
+      color: #222;
     }
   }
 }
@@ -1576,6 +1692,30 @@ h1, h2, h3 {
   .cv-detail {
     color: #555;
     font-size: 0.95rem;
+  }
+
+  .cv-list {
+    margin: 0.35rem 0 0 1.1rem;
+    padding: 0;
+    color: #555;
+    font-size: 0.95rem;
+
+    &.cv-list-top {
+      margin-top: 0;
+
+      li:first-child {
+        margin-top: 0;
+      }
+    }
+
+    li {
+      margin: 0.2rem 0;
+      line-height: 1.5;
+    }
+
+    strong {
+      color: #222;
+    }
   }
 }
 

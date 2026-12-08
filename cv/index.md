@@ -114,8 +114,25 @@ title: CV
     <tr>
       <td>Supervision</td>
       <td>
-        <strong>Student Research &amp; Theses</strong><br>
-        <span class="cv-detail">Supervised/co-supervised 11 MSc theses, 2 BSc theses, and 30+ semester projects and student researchers at ETH Zurich and EPFL (see <a href="/team/">Team</a>). Guest lectures at ETH Zurich (CAS in Machine Learning), HWZ (CAS Agentic AI), EPFL (CS-461), and University of Lucerne.</span>
+        <strong>Advising &amp; Team Leadership</strong> (<a href="/team/">full list</a>)<br>
+        <ul class="cv-list">
+          <li><strong>1 PhD student</strong> &middot; ETH AI Center Doctoral Fellow (co-advised with Prof. Torsten Hoefler)</li>
+          <li><strong>18 MSc theses</strong> (16 completed, 2 ongoing) &amp; <strong>2 BSc theses</strong> (completed)</li>
+          <li><strong>50+ semester/research projects &amp; student researchers</strong> (13 active, 52 alumni)</li>
+          <li><strong>15 research engineers</strong> led across the Apertus engineering team (11 current, 4 alumni)</li>
+          <li><strong>14 co-supervising professors</strong> across ETH Zurich (Torsten Hoefler, Thomas Hofmann, Andreas Krause, Florian Tramèr, Ana Klimovic, Mrinmaya Sachan, Marc Pollefeys, Roger Wattenhofer; plus Dr. Markus Kalisch), EPFL (Antoine Bosselut, Martin Jaggi, Robert West), USI (Alessandro Giusti), and OST / ETH LET (Mitra Purandare, Gerd Kortemeyer)</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <td>Guest Lectures</td>
+      <td>
+        <ul class="cv-list cv-list-top">
+          <li><strong>HWZ Zurich</strong> &middot; CAS Agentic AI (09/2026)</li>
+          <li><strong>ETH Zurich</strong> &middot; CAS in Machine Learning (06/2026)</li>
+          <li><strong>University of Lucerne</strong> &middot; Ethics of Digital Transformation and AI (11/2025)</li>
+          <li><strong>EPFL</strong> &middot; CS-461 Machine Learning for Natural Language Processing (10/2025)</li>
+        </ul>
       </td>
     </tr>
   </table>

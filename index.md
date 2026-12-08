@@ -181,7 +181,7 @@ title: Imanol Schlag
   <p>I began my career with an apprenticeship in informatics at a Swiss bank followed by my military service. I then earned my BSc in Computer Science from FHNW and MSc in Artificial Intelligence with distinction from the University of St Andrews, Scotland. I completed my PhD with distinction at USI/IDSIA under <a href="https://people.idsia.ch/~juergen/" target="_blank">Prof. Jürgen Schmidhuber</a> in 2023, focusing on systematic generalisation of neural networks and fast weight programmers, scalable self-modifying neural architectures <a href="https://susi.usi.ch/usi/documents/326257" target="_blank">(thesis)</a>. During my PhD I was invited to join Meta FAIR, Google Research, and Microsoft Research for research internships, where I investigated foundational questions in neural computation, scalable neural network architectures, and LLMs. After my defence I worked with <a href="https://da.inf.ethz.ch/people/ThomasHofmann/" target="_blank">Prof. Thomas Hofmann</a> as a postdoc before joining the ETH AI Center staff. Since then, I have been a lecturer at ETH Zurich and serve as the Apertus Lead at ETH Zurich.</p>
 </section>
 
-<section class="opportunities-section">
+<section class="opportunities-section" id="opportunities">
   <h2>Opportunities</h2>
 
   <p><strong>Students.</strong> We welcome motivated MSc students from ETH Zurich, EPFL, and other universities to join our research efforts through a semester project, MSc thesis, or a student assistant position. We offer research and engineering opportunities across various topics like LLM development, high-performance infrastructure, and trustworthy AI. Students can apply through our <a href="https://forms.gle/Hm7RSzrECMUiTRyT7" target="_blank">application form</a>.</p>
