@@ -127,7 +127,7 @@ sitemap: false
         <h2>National demand</h2>
         <div class="prose">
           <p>Adding steps 1 and 2 together gives Switzerland's total demand on a working day. Under the defaults, people drive most of that demand in both scenarios, and autonomous agents the rest.</p>
-          <p>Hardware has to cover the busiest hours, not the 24-hour average. Spreading human use across an eight-hour working day and autonomous agents across 24 hours gives the <strong>peak token rate</strong> during working hours and the <strong>average use</strong> of that capacity over the full day (leaving the rest free at night). This treats peak demand as an unqueued upper bound; in practice, less urgent work can be queued or shifted to quieter hours.</p>
+          <p>Hardware has to cover the busiest hours, not the 24-hour average. Spreading human use across an eight-hour working day and autonomous agents across 24 hours gives the <strong>peak token rate</strong> during working hours as an unqueued upper bound; in practice, less urgent work can be queued or shifted to quieter hours.</p>
         </div>
         <div id="day-out" class="out"></div>
       </div>
@@ -159,7 +159,7 @@ sitemap: false
         <h2>Power and energy</h2>
         <div class="prose">
           <p>In this step we compute how much power the hardware from step 4 draws. We multiply the number of systems by the power of one system, for which we use the middle of its published range&nbsp;<a class="cite" href="#ref-20">[20]</a>. A data centre draws more than its systems, because of cooling, power conversion, and the building. We add this as an overhead in per cent, which you can change below.</p>
-          <p>For the energy we assume that the systems run at full power all day and all year. At the average use of the capacity from step 3, they would draw less.</p>
+          <p>For the energy we assume that the systems run at full power all day and all year. Running at lower load overnight, they would draw less.</p>
         </div>
         <div class="pair">
           <div class="col"><h3 class="col-h">Today</h3><div id="over-today" class="controls"></div></div>

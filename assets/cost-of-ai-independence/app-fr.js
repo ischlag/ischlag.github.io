@@ -384,7 +384,6 @@
         '<div class="figs">' +
         figure("Tokens de sortie par jour ouvré", tokens(r.total), sig3(r.perEmployed) + " par personne active") +
         figure("Débit de pointe en tokens", rate(r.rate), sig3(r.sessions) + " chats et agents en même temps") +
-        figure("Utilisation moyenne de la capacité", pct(r.utilisation), pct(Math.max(0, 1 - r.utilisation)) + " libre la nuit") +
         "</div></div>";
     }
     function row(label, r) {

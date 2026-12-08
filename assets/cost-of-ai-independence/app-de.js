@@ -386,7 +386,6 @@
         '<div class="figs">' +
         figure("Ausgabe-Tokens pro Arbeitstag", tokens(r.total), sig3(r.perEmployed) + " pro erwerbstätige Person") +
         figure("Spitzen-Token-Rate", rate(r.rate), sig3(r.sessions) + " Chats und Agenten gleichzeitig") +
-        figure("Durchschnittliche Auslastung", pct(r.utilisation), pct(Math.max(0, 1 - r.utilisation)) + " nachts frei") +
         "</div></div>";
     }
     function row(label, r) {

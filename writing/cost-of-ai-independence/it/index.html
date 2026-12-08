@@ -127,7 +127,7 @@ description: Una stima dell'hardware, dell'energia e del capitale di cui la Sviz
         <h2>Domanda nazionale</h2>
         <div class="prose">
           <p>Sommando i passi 1 e 2 si ottiene la domanda complessiva della Svizzera in un giorno lavorativo. Con i valori predefiniti, le persone generano la maggior parte di questa domanda in entrambi gli scenari, e gli agenti autonomi il resto.</p>
-          <p>L'hardware deve coprire le ore più intense, non la media sulle 24 ore. Distribuendo l'uso umano su una giornata lavorativa di otto ore e gli agenti autonomi sulle 24 ore si ottengono il <strong>tasso di picco di token</strong> durante l'orario di lavoro e l'<strong>utilizzo medio</strong> di quella capacità sull'intera giornata (lasciando libero il resto di notte). Questo tratta la domanda di picco come limite superiore senza accodamenti; in pratica il lavoro meno urgente può essere accodato o spostato in ore più tranquille.</p>
+          <p>L'hardware deve coprire le ore più intense, non la media sulle 24 ore. Distribuendo l'uso umano su una giornata lavorativa di otto ore e gli agenti autonomi sulle 24 ore si ottiene il <strong>tasso di picco di token</strong> durante l'orario di lavoro come limite superiore senza accodamenti; in pratica il lavoro meno urgente può essere accodato o spostato in ore più tranquille.</p>
         </div>
         <div id="day-out" class="out"></div>
       </div>
@@ -159,7 +159,7 @@ description: Una stima dell'hardware, dell'energia e del capitale di cui la Sviz
         <h2>Potenza ed energia</h2>
         <div class="prose">
           <p>In questo passo calcoliamo quanta potenza assorbe l'hardware del passo 4. Moltiplichiamo il numero di sistemi per la potenza di un singolo sistema, usando il valore centrale del suo intervallo pubblicato&nbsp;<a class="cite" href="#ref-20">[20]</a>. Un centro di calcolo assorbe più potenza dei suoi sistemi, a causa del raffreddamento, della conversione elettrica e dell'edificio. Aggiungiamo questo valore come sovraccarico percentuale, modificabile qui sotto.</p>
-          <p>Per l'energia assumiamo che i sistemi funzionino a piena potenza tutto il giorno e tutto l'anno. All'utilizzo medio della capacità calcolato nel passo 3, assorbirebbero meno energia.</p>
+          <p>Per l'energia assumiamo che i sistemi funzionino a piena potenza tutto il giorno e tutto l'anno. Con un carico inferiore di notte, assorbirebbero meno energia.</p>
         </div>
         <div class="pair">
           <div class="col"><h3 class="col-h">Oggi</h3><div id="over-today" class="controls"></div></div>

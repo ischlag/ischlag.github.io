@@ -127,7 +127,7 @@ description: Eine Schätzung von Hardware, Energie und Kapital, die die Schweiz 
         <h2>Nationaler Bedarf</h2>
         <div class="prose">
           <p>Addiert man die Schritte 1 und 2, ergibt sich der gesamte Bedarf der Schweiz an einem Arbeitstag. Mit den Standardwerten treiben Menschen in beiden Szenarien den Grossteil dieses Bedarfs, und autonome Agenten den Rest.</p>
-          <p>Die Hardware muss die geschäftigsten Stunden abdecken, nicht den 24-Stunden-Durchschnitt. Verteilt man die menschliche Nutzung auf einen achtstündigen Arbeitstag und autonome Agenten auf 24 Stunden, ergeben sich die <strong>Spitzen-Token-Rate</strong> während der Arbeitszeit und die <strong>durchschnittliche Auslastung</strong> dieser Kapazität über den ganzen Tag (der Rest bleibt nachts frei). Das behandelt den Spitzenbedarf als Obergrenze ohne Warteschlangen; in der Praxis lässt sich weniger dringende Arbeit einreihen oder in ruhigere Stunden verschieben.</p>
+          <p>Die Hardware muss die geschäftigsten Stunden abdecken, nicht den 24-Stunden-Durchschnitt. Verteilt man die menschliche Nutzung auf einen achtstündigen Arbeitstag und autonome Agenten auf 24 Stunden, ergibt sich die <strong>Spitzen-Token-Rate</strong> während der Arbeitszeit als Obergrenze ohne Warteschlangen; in der Praxis lässt sich weniger dringende Arbeit einreihen oder in ruhigere Stunden verschieben.</p>
         </div>
         <div id="day-out" class="out"></div>
       </div>
@@ -159,7 +159,7 @@ description: Eine Schätzung von Hardware, Energie und Kapital, die die Schweiz 
         <h2>Leistung und Energie</h2>
         <div class="prose">
           <p>In diesem Schritt berechnen wir, wie viel Leistung die Hardware aus Schritt 4 zieht. Wir multiplizieren die Anzahl Systeme mit der Leistung eines Systems, wofür wir die Mitte der veröffentlichten Spanne verwenden&nbsp;<a class="cite" href="#ref-20">[20]</a>. Ein Rechenzentrum zieht mehr Leistung als seine Systeme, wegen Kühlung, Stromwandlung und Gebäude. Wir schlagen dies als prozentualen Zuschlag drauf, den Sie unten anpassen können.</p>
-          <p>Für die Energie nehmen wir an, dass die Systeme rund um die Uhr und das ganze Jahr über unter Volllast laufen. Bei der durchschnittlichen Auslastung aus Schritt 3 würden sie weniger ziehen.</p>
+          <p>Für die Energie nehmen wir an, dass die Systeme rund um die Uhr und das ganze Jahr über unter Volllast laufen. Bei geringerer Last in der Nacht würden sie weniger ziehen.</p>
         </div>
         <div class="pair">
           <div class="col"><h3 class="col-h">Heute</h3><div id="over-today" class="controls"></div></div>

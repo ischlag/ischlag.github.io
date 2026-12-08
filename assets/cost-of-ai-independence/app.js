@@ -354,7 +354,6 @@
         '<div class="figs">' +
         figure("Output tokens per working day", tokens(r.total), sig3(r.perEmployed) + " per employed person") +
         figure("Peak token rate", rate(r.rate), sig3(r.sessions) + " chats and agents at once") +
-        figure("Average capacity use", pct(r.utilisation), pct(Math.max(0, 1 - r.utilisation)) + " free at night") +
         "</div></div>";
     }
     function row(label, r) {

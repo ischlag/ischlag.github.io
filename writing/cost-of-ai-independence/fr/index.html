@@ -127,7 +127,7 @@ description: Une estimation du matériel, de l'énergie et du capital dont la Su
         <h2>Demande nationale</h2>
         <div class="prose">
           <p>En additionnant les étapes 1 et 2, on obtient la demande totale de la Suisse lors d'un jour ouvré. Avec les valeurs par défaut, les personnes représentent l'essentiel de cette demande dans les deux scénarios, et les agents autonomes le reste.</p>
-          <p>Le matériel doit couvrir les heures les plus chargées, pas la moyenne sur 24 heures. Répartir l'usage humain sur une journée de travail de huit heures et les agents autonomes sur 24 heures donne le <strong>débit de pointe en tokens</strong> pendant les heures de travail et l'<strong>utilisation moyenne</strong> de cette capacité sur la journée complète (le reste demeure libre la nuit). Ce calcul traite le pic comme une borne supérieure sans file d'attente ; en pratique, les tâches moins urgentes peuvent être mises en file ou décalées aux heures creuses.</p>
+          <p>Le matériel doit couvrir les heures les plus chargées, pas la moyenne sur 24 heures. Répartir l'usage humain sur une journée de travail de huit heures et les agents autonomes sur 24 heures donne le <strong>débit de pointe en tokens</strong> pendant les heures de travail comme borne supérieure sans file d'attente ; en pratique, les tâches moins urgentes peuvent être mises en file ou décalées aux heures creuses.</p>
         </div>
         <div id="day-out" class="out"></div>
       </div>
@@ -159,7 +159,7 @@ description: Une estimation du matériel, de l'énergie et du capital dont la Su
         <h2>Puissance et énergie</h2>
         <div class="prose">
           <p>Dans cette étape, nous calculons la puissance électrique appelée par le matériel de l'étape 4. Nous multiplions le nombre de systèmes par la puissance d'un système, pour laquelle nous utilisons le milieu de sa fourchette publiée&nbsp;<a class="cite" href="#ref-20">[20]</a>. Un centre de données consomme davantage que ses seuls systèmes, en raison du refroidissement, de la conversion électrique et du bâtiment. Nous ajoutons cela sous forme d'un surcoût énergétique en pourcentage, que vous pouvez modifier ci-dessous.</p>
-          <p>Pour l'énergie, nous supposons que les systèmes fonctionnent à pleine puissance toute la journée et toute l'année. Au taux d'utilisation moyen de la capacité de l'étape 3, ils consommeraient moins.</p>
+          <p>Pour l'énergie, nous supposons que les systèmes fonctionnent à pleine puissance toute la journée et toute l'année. À charge réduite la nuit, ils consommeraient moins.</p>
         </div>
         <div class="pair">
           <div class="col"><h3 class="col-h">Aujourd'hui</h3><div id="over-today" class="controls"></div></div>
