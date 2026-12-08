@@ -440,7 +440,7 @@
       '<div class="scroll"><table class="chart"><colgroup>' +
       '<col class="c-sys"><col class="c-gpu"><col class="c-yr"><col class="c-t"><col class="c-f"><col class="c-tps">' +
       '</colgroup><thead><tr><th scope="col">System</th><th scope="col">GPUs</th><th scope="col">Year</th><th scope="col">Today</th><th scope="col">2030</th>' +
-      '<th scope="col" class="tps-h">Throughput per GPU (relative per model)</th></tr></thead><tbody>';
+      '<th scope="col" class="tps-h">Throughput per GPU</th></tr></thead><tbody>';
 
     M.SYSTEMS.forEach(function (sys, i) {
       var ra = a.systems[i].rows[ref.model], rb = b.systems[i].rows[ref.model];
