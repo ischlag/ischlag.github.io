@@ -324,7 +324,8 @@
       h += '<option value="' + i + '"' + (i === ref.sys ? " selected" : "") + ">" + esc(s.label) + " (" + unitSg(s) + ")</option>";
     });
     h += '</select></div><div class="ctl"><label for="ref-model">Modèle servi</label><select id="ref-model">';
-    M.MODELS.forEach(function (m, i) {
+    [2, 1, 0].forEach(function (i) {
+      var m = M.MODELS[i];
       h += '<option value="' + i + '"' + (i === ref.model ? " selected" : "") + ">" + esc(m.label) +
         [" (grand, 104 Md actifs)", " (moyen, 42 Md actifs)", " (petit, 16 Md actifs)"][i] + "</option>";
     });
@@ -423,9 +424,9 @@
     var h = '<div class="model-pick-wrap">' +
       '<p class="speed-l" id="model-l">Choisir le modèle</p>' +
       '<div class="model-pick" role="group" aria-labelledby="model-l">' +
-      '<button type="button" data-pick-model-btn="0" aria-pressed="' + (ref.model === 0 ? "true" : "false") + '"><span class="sw m-large" aria-hidden="true"></span>Grand : ' + esc(m0.label) + " (" + (MODEL_SIZE[m0.key] || m0.size) + ")</button>" +
-      '<button type="button" data-pick-model-btn="1" aria-pressed="' + (ref.model === 1 ? "true" : "false") + '"><span class="sw m-mid" aria-hidden="true"></span>Moyen : ' + esc(m1.label) + " (" + (MODEL_SIZE[m1.key] || m1.size) + ")</button>" +
       '<button type="button" data-pick-model-btn="2" aria-pressed="' + (ref.model === 2 ? "true" : "false") + '"><span class="sw m-small" aria-hidden="true"></span>Petit : ' + esc(m2.label) + " (" + (MODEL_SIZE[m2.key] || m2.size) + ")</button>" +
+      '<button type="button" data-pick-model-btn="1" aria-pressed="' + (ref.model === 1 ? "true" : "false") + '"><span class="sw m-mid" aria-hidden="true"></span>Moyen : ' + esc(m1.label) + " (" + (MODEL_SIZE[m1.key] || m1.size) + ")</button>" +
+      '<button type="button" data-pick-model-btn="0" aria-pressed="' + (ref.model === 0 ? "true" : "false") + '"><span class="sw m-large" aria-hidden="true"></span>Grand : ' + esc(m0.label) + " (" + (MODEL_SIZE[m0.key] || m0.size) + ")</button>" +
       "</div></div>";
 
     var cmpIdx = (b.systems[ref.sys].rows[0].systems && b.systems[ref.sys].rows[1].systems && b.systems[ref.sys].rows[2].systems) ? ref.sys : 0;
@@ -438,9 +439,9 @@
       h += '<div class="model-cmp">' +
         '<p class="model-cmp-h"><strong>Pour servir ' + rate(b.rate) + " en 2030 sur " + esc(cs.label) + " :</strong> environ " + multText + " moins de " + unitPl(cs) + " avec le plus petit modèle</p>" +
         bars([
-          { label: "Kimi K3.1 Pro (104 Md actifs)", value: rk.systems, text: range(rk.systems, int) + " " + unitWord(cs, rk), cls: ref.model === 0 ? "b-ml-hi" : "b-ml-lo" },
+          { label: "DeepSeek V4.1 Flash (16 Md actifs)", value: rf.systems, text: range(rf.systems, int) + " " + unitWord(cs, rf), cls: ref.model === 2 ? "b-ms-hi" : "b-ms-lo" },
           { label: "Muse Spark Open (42 Md actifs)", value: rm.systems, text: range(rm.systems, int) + " " + unitWord(cs, rm), cls: ref.model === 1 ? "b-mm-hi" : "b-mm-lo" },
-          { label: "DeepSeek V4.1 Flash (16 Md actifs)", value: rf.systems, text: range(rf.systems, int) + " " + unitWord(cs, rf), cls: ref.model === 2 ? "b-ms-hi" : "b-ms-lo" }
+          { label: "Kimi K3.1 Pro (104 Md actifs)", value: rk.systems, text: range(rk.systems, int) + " " + unitWord(cs, rk), cls: ref.model === 0 ? "b-ml-hi" : "b-ml-lo" }
         ], maxCmp, "model-bars") +
         "</div>";
     }
@@ -456,7 +457,7 @@
         if (!r.systems) return '<span class="num-row is-na">' + countText(r) + "</span>";
         return '<span class="num-row' + (isStrong ? " is-strong" : "") + '">' + countText(r) + "</span>";
       }
-      return '<div class="num-stack">' + one(rows[0], sel && ref.model === 0) + one(rows[1], sel && ref.model === 1) + one(rows[2], sel && ref.model === 2) + "</div>";
+      return '<div class="num-stack">' + one(rows[2], sel && ref.model === 2) + one(rows[1], sel && ref.model === 1) + one(rows[0], sel && ref.model === 0) + "</div>";
     }
 
     function tpsRow(r, j, isStrong) {
@@ -482,9 +483,9 @@
     h += '<div class="sys-pick-head">' +
       '<p class="speed-l">Choisir le système (cliquer sur une ligne)</p>' +
       '<span class="sys-legend">' +
-      '<span><span class="sw m-large" aria-hidden="true"></span>Kimi K3.1 Pro (104 Md)</span>' +
-      '<span><span class="sw m-mid" aria-hidden="true"></span>Muse Spark Open (42 Md)</span>' +
       '<span><span class="sw m-small" aria-hidden="true"></span>DeepSeek V4.1 Flash (16 Md)</span>' +
+      '<span><span class="sw m-mid" aria-hidden="true"></span>Muse Spark Open (42 Md)</span>' +
+      '<span><span class="sw m-large" aria-hidden="true"></span>Kimi K3.1 Pro (104 Md)</span>' +
       "</span></div>" +
       '<div class="scroll"><table class="chart"><colgroup>' +
       '<col class="c-sys"><col class="c-gpu"><col class="c-yr"><col class="c-t"><col class="c-f"><col class="c-tps">' +
@@ -504,9 +505,9 @@
       h += "<tr" + (cls.trim() ? ' class="' + cls.trim() + '"' : "") + pickAttr + '><th scope="row">' + esc(sys.label) + " (" + unitPl(sys) + ")</th>" +
         '<td class="gpu">' + sys.gpus + '</td><td class="n">' + yr + '</td><td>' + numCell(rowsA, sel) + '</td><td>' + numCell(rowsB, sel) + "</td>" +
         '<td class="tps-c"><div class="tps-stack">' +
-        tpsRow(rowsA[0], 0, sel && ref.model === 0) +
-        tpsRow(rowsA[1], 1, sel && ref.model === 1) +
         tpsRow(rowsA[2], 2, sel && ref.model === 2) +
+        tpsRow(rowsA[1], 1, sel && ref.model === 1) +
+        tpsRow(rowsA[0], 0, sel && ref.model === 0) +
         "</div></td></tr>";
     });
     return h + "</tbody></table></div>";
@@ -524,7 +525,7 @@
       cols.forEach(function (c, k) { h += '<th scope="col"' + (k === 0 ? ' class="g-first"' : "") + ">" + c.title + "</th>"; });
     });
     h += "</tr></thead>";
-    M.MODELS.forEach(function (m, j) {
+    [2, 1, 0].forEach(function (j) {
       h += '<tbody><tr class="grp"><th colspan="' + (2 + n * 2) + '" scope="colgroup">' + modelTitle(j) + "</th></tr>";
       M.SYSTEMS.forEach(function (sys, i) {
         var ra = a.systems[i].rows[j], rb = b.systems[i].rows[j];

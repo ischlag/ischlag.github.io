@@ -6,7 +6,7 @@ noindex: true
 sitemap: false
 description: Eine Schätzung von Hardware, Energie und Kapital, die die Schweiz braucht, um ihren eigenen Bedarf an KI zu decken, heute und 2030.
 ---
-<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=13" | relative_url }}">
+<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=14" | relative_url }}">
 <div id="ti-article">
 
   <header class="hero">
@@ -139,7 +139,7 @@ description: Eine Schätzung von Hardware, Energie und Kapital, die die Schweiz 
         <h2>Die Maschinen</h2>
         <div class="prose">
           <p>Um die Hardware zu dimensionieren, teilen wir die Spitzen-Token-Rate aus Schritt 3 durch den gemessenen Durchsatz jedes Systems auf InferenceX&nbsp;<a class="cite" href="#ref-18">[18]</a> (ein öffentlicher Benchmark für agentische Workloads&nbsp;<a class="cite" href="#ref-17">[17]</a>&nbsp;<a class="cite" href="#ref-19">[19]</a>). Jede Zeile nimmt an, dass der gesamte Schweizer Bedarf auf diesem einen System läuft.</p>
-          <p>Der Durchsatz hängt stark davon ab, wie viele Parameter ein Modell pro Token aktiviert und wie schnell es antwortet. Alle drei Modelle unten sind Mixture-of-Experts-Modelle: ein grosses Spitzenmodell (<strong>Kimi K3.1 Pro</strong>, 2.8 Bio. gesamt, 104 Mrd. aktiv), ein mittleres Modell (<strong>Muse Spark Open</strong>, 816 Mrd. gesamt, 42 Mrd. aktiv) und ein deutlich kleineres schnelles Modell (<strong>DeepSeek V4.1 Flash</strong>, 552 Mrd. gesamt, 16 Mrd. aktiv). Weil kleinere Modelle pro Token weit weniger Parameter aktivieren, brauchen sie weit weniger Hardware. Höhere Geschwindigkeit pro Nutzendem senkt die Gesamtzahl Tokens pro GPU; wählen Sie unten eine Zielgeschwindigkeit.</p>
+          <p>Der Durchsatz hängt stark davon ab, wie viele Parameter ein Modell pro Token aktiviert und wie schnell es antwortet. Alle drei Modelle unten sind Mixture-of-Experts-Modelle: ein kleines schnelles Modell (<strong>DeepSeek V4.1 Flash</strong>, 552 Mrd. gesamt, 16 Mrd. aktiv), ein mittleres Modell (<strong>Muse Spark Open</strong>, 816 Mrd. gesamt, 42 Mrd. aktiv) und ein grosses Spitzenmodell (<strong>Kimi K3.1 Pro</strong>, 2.8 Bio. gesamt, 104 Mrd. aktiv). Weil kleinere Modelle pro Token weit weniger Parameter aktivieren, brauchen sie weit weniger Hardware. Höhere Geschwindigkeit pro Nutzendem senkt die Gesamtzahl Tokens pro GPU; wählen Sie unten eine Zielgeschwindigkeit.</p>
         </div>
         <div id="speed-box" class="speed"></div>
         <div id="systems" class="out"></div>
@@ -321,5 +321,5 @@ description: Eine Schätzung von Hardware, Energie und Kapital, die die Schweiz 
     <div class="wrap"><p>Alle Zahlen sind Schätzungen. Dezember 2026. <a href="{{ "/writing/" | relative_url }}">&larr; Alle Beiträge</a></p></div>
   </footer>
 </div>
-<script src="{{ "/assets/cost-of-ai-independence/model.js?v=13" | relative_url }}"></script>
-<script src="{{ "/assets/cost-of-ai-independence/app-de.js?v=13" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/model.js?v=14" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/app-de.js?v=14" | relative_url }}"></script>
