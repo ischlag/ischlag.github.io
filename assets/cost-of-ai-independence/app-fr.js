@@ -670,17 +670,17 @@
         { label: "2030", value: rb.hardware, text: range(rb.hardware, usd), cls: "b-future" },
         { label: "Tunnel de base du Saint-Gothard" + cite("gotthard"), value: S.gotthardUSD, text: "environ " + usd(S.gotthardUSD) + " (CHF 12,2 Md)", cls: "b-fix" }
       ], hMax, "short") +
-      '<p class="note">Les ' + unitPl(sys) + " " + esc(sys.label) + " servant un modèle de la taille de " + esc(mod.label) + " à " + a.speed + ' tokens par seconde par utilisateur (modifier à l\'<a href="#power">étape 6</a>). Les barres grises sont des valeurs de référence suisses.</p></div>';
+      '<p class="note">Les ' + unitPl(sys) + " " + esc(sys.label) + " servant un modèle de la taille de " + esc(mod.label) + " à " + a.speed + ' tokens par seconde par utilisateur (modifier à l\'<a href="#power">étape 5</a>). Les barres grises sont des valeurs de référence suisses.</p></div>';
   }
 
-  // The practical conclusion: follows the selected system and model from step 6.
+  // The practical conclusion: follows the selected system and model from step 5.
   function conclusionHtml(a, b) {
     var sys = M.SYSTEMS[ref.sys], mod = M.MODELS[ref.model];
     var ra = refRow(a), rb = refRow(b);
     var firstPara;
     if (!ra.totalMW || !rb.totalMW) {
       firstPara = "<p><strong>Ce qu'il faut pour couvrir la demande suisse.</strong> Les " + unitPl(sys) + " " + esc(sys.label) + " servant un modèle de la taille de " + esc(mod.label) +
-        ' n\'ont pas été mesurés sur InferenceX. Sélectionnez un autre système ou modèle à l\'<a href="#power">étape 6</a> pour afficher ici les chiffres de matériel et d\'énergie.</p>';
+        ' n\'ont pas été mesurés sur InferenceX. Sélectionnez un autre système ou modèle à l\'<a href="#power">étape 5</a> pour afficher ici les chiffres de matériel et d\'énergie.</p>';
     } else {
       var cb = M.context(rb.totalMW[1]);
       function units(r) { return "environ " + range(r.systems, sig3) + " " + unitWord(sys, r); }
@@ -715,7 +715,7 @@
       h += '<tr><th scope="row">' + esc(s.label) + " (" + unitSg(s) + ")</th><td>" + cell(s, "kimi") + "</td><td>" + cell(s, "flash") + "</td></tr>";
     });
     return h + "</tbody></table></div>" +
-      '<p class="note">Système le plus récent en premier. Puissance des systèmes seuls, sans le surcoût énergétique. Marques comme à l\'étape 5 : (estimation) est notre propre estimation, * n\'atteint pas la vitesse, ** n\'a pas été mesuré.</p>';
+      '<p class="note">Système le plus récent en premier. Puissance des systèmes seuls, sans le surcoût énergétique. Marques comme à l\'étape 4 : (estimation) est notre propre estimation, * n\'atteint pas la vitesse, ** n\'a pas été mesuré.</p>';
   }
 
   // Ballpark all-in price per 1M output tokens for the selected system and model

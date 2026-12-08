@@ -38,12 +38,11 @@ description: Eine Schätzung von Hardware, Energie und Kapital, die die Schweiz 
           <p>Warum die Schweiz? Erstens ist dies das Umfeld, in dem ich arbeite. Zweitens verfügt die Schweiz über gründliche, gut zugängliche nationale Statistiken, die ich kenne. Eine ähnliche Rechnung lässt sich auf jedes andere Land oder auf Europa als Ganzes anwenden, wenn auch vermutlich mit grösserer Unsicherheit.</p>
           <p>Diese Rechnung baut eine Schätzung von Grund auf auf. Sie beginnt mit anpassbaren Annahmen darüber, wie viele Tokens die erwerbstätige Bevölkerung und ihre Unternehmen nutzen. Daraus leitet sie ab, welche Hardware diese Nachfrage in brauchbarer Geschwindigkeit bedient, wie viel Strom diese Hardware zieht und was das alles kostet. Das Ergebnis ist eine Schätzung von Hardware, Energie und Kapital, die für Unabhängigkeit auf Ebene der Infrastruktur nötig sind.</p>
           <p>Diese Unabhängigkeit beschränkt sich darauf, wo die Modelle laufen. Die Rechnung <u class="key">nimmt an, dass die Chips gekauft werden können und dass leistungsfähige Modelle verfügbar sind</u>, die darauf laufen. Wer die Chips herstellt und wer die Modelle trainiert, liegt ausserhalb ihres Rahmens. Natürlich ist ein Land, das bei einem von beiden von anderen abhängt, nicht vollständig unabhängig.</p>
-          <p>Die Rechnung folgt sieben Schritten:</p>
+          <p>Die Rechnung folgt sechs Schritten:</p>
           <ol class="toc">
             <li><a href="#people">KI-unterstützte Menschen bei der Arbeit</a>: wie viele Erwerbstätige KI nutzen und wie viele Tokens jede Person pro Tag verbraucht.</li>
             <li><a href="#agents">Agenten, die nie Feierabend machen</a>: wie viele durchgehend aktive Agenten Unternehmen betreiben und wie viele Tokens sie erzeugen.</li>
-            <li><a href="#day">Der Token-Bedarf eines Tages</a>: beides zusammengezählt zum nationalen Bedarf pro Arbeitstag.</li>
-            <li><a href="#busy">Die Spitze des Tages</a>: die maximale Token-Rate und wie viele Chats und Agenten gleichzeitig laufen.</li>
+            <li><a href="#day">Tages- und Spitzenbedarf</a>: der nationale Bedarf pro Arbeitstag, die maximale Token-Rate und wie viele Chats und Agenten gleichzeitig laufen.</li>
             <li><a href="#machines">Die Maschinen</a>: wie viel Hardware dafür nötig ist, über heutige Produkte und zwei Modelle hinweg.</li>
             <li><a href="#power">Leistung und Energie</a>: welche Leistung und Energie die Hardware zieht, verglichen mit Schweizer Stromverbrauch und -produktion.</li>
             <li><a href="#cost">Die Rechnung</a>: was das alles kostet.</li>
@@ -98,7 +97,7 @@ description: Eine Schätzung von Hardware, Energie und Kapital, die die Schweiz 
           <p id="why-future-agentParallel">Wir nehmen an, dass Agenten-Nutzende bis 2030 mehrere Agenten selbstständig arbeiten lassen können, rund drei gleichzeitig.</p>
           <p id="why-today-powerParallel">Unsere Schätzung, und recht unsicher: vier Agenten gleichzeitig. Bei acht Stunden ergibt das rund 1.6 Millionen Tokens pro Tag, etwa doppelt so viel wie die 820'000, die Goldman Sachs für einen Softwareentwicklungs-Agenten modelliert&nbsp;<a class="cite" href="#ref-9">[9]</a>.</p>
           <p id="why-future-powerParallel">Wir nehmen an, dass Power-Nutzende bis 2030 ein kleines Team von Agenten steuern, die selbstständig arbeiten, rund acht gleichzeitig.</p>
-          <p id="why-today-agentTokHour">Bei 100 Ausgabe-Tokens pro Sekunde ohne Pause, der Standardgeschwindigkeit in Schritt 5, würde ein Agent 360'000 Tokens pro Stunde erzeugen. Ein Agent schreibt aber nur einen kleinen Teil der Zeit: Meistens wartet er auf Tool-Aufrufe, liest deren Ergebnisse und wartet auf den Menschen. Wir nehmen 50'000 Ausgabe-Tokens pro Stunde an, Reasoning eingeschlossen, was etwa einem Siebtel davon entspricht. Dies ist eine unsichere Arbeitsannahme. In der Copilot-Produktionsstudie impliziert die Tabelle pro Schritt rund 36'000 sichtbare Ausgabe-Tokens pro Stunde, während die Gesamttabelle rund 3'750 impliziert (eine ungeklärte 10-fache Abweichung in der Arbeit), beides ohne Reasoning&nbsp;<a class="cite" href="#ref-11">[11]</a>. Reasoning-Modelle beim agentischen Programmieren verwenden typischerweise 50% bis 90% der Ausgabe-Tokens für Reasoning (das 2- bis 10-Fache der sichtbaren Tokens), während InferenceX-Coding-Traces bei 80'000 bis 140'000 Ausgabe-Tokens pro Stunde liegen. Gegenproben für einen ganzen Nutzungstag: Anthropic nennt rund $13 pro Entwicklerin oder Entwickler und aktivem Tag für seinen Programmieragenten&nbsp;<a class="cite" href="#ref-12">[12]</a>, was nach unserer eigenen Umrechnung (je nach Modellmix und Cache-Trefferquote) 31'000 bis 130'000 Ausgabe-Tokens entspricht; Goldman Sachs modelliert einen Softwareentwicklungs-Agenten mit rund 820'000 Ausgabe-Tokens pro Tag&nbsp;<a class="cite" href="#ref-9">[9]</a>.</p>
+          <p id="why-today-agentTokHour">Bei 100 Ausgabe-Tokens pro Sekunde ohne Pause, der Standardgeschwindigkeit in Schritt 4, würde ein Agent 360'000 Tokens pro Stunde erzeugen. Ein Agent schreibt aber nur einen kleinen Teil der Zeit: Meistens wartet er auf Tool-Aufrufe, liest deren Ergebnisse und wartet auf den Menschen. Wir nehmen 50'000 Ausgabe-Tokens pro Stunde an, Reasoning eingeschlossen, was etwa einem Siebtel davon entspricht. Dies ist eine unsichere Arbeitsannahme. In der Copilot-Produktionsstudie impliziert die Tabelle pro Schritt rund 36'000 sichtbare Ausgabe-Tokens pro Stunde, während die Gesamttabelle rund 3'750 impliziert (eine ungeklärte 10-fache Abweichung in der Arbeit), beides ohne Reasoning&nbsp;<a class="cite" href="#ref-11">[11]</a>. Reasoning-Modelle beim agentischen Programmieren verwenden typischerweise 50% bis 90% der Ausgabe-Tokens für Reasoning (das 2- bis 10-Fache der sichtbaren Tokens), während InferenceX-Coding-Traces bei 80'000 bis 140'000 Ausgabe-Tokens pro Stunde liegen. Gegenproben für einen ganzen Nutzungstag: Anthropic nennt rund $13 pro Entwicklerin oder Entwickler und aktivem Tag für seinen Programmieragenten&nbsp;<a class="cite" href="#ref-12">[12]</a>, was nach unserer eigenen Umrechnung (je nach Modellmix und Cache-Trefferquote) 31'000 bis 130'000 Ausgabe-Tokens entspricht; Goldman Sachs modelliert einen Softwareentwicklungs-Agenten mit rund 820'000 Ausgabe-Tokens pro Tag&nbsp;<a class="cite" href="#ref-9">[9]</a>.</p>
           <p id="why-future-agentTokHour">Gleiche Annahme wie heute.</p>
           <p id="why-future-shareChat">Unsere Schätzung, und recht unsicher: 70% der Erwerbstätigen nutzen bis 2030 KI, und wer keine Agenten nutzt, gehört zu den Chat-Nutzenden.</p>
           <p id="why-future-sharePower">Unsere Schätzung, und recht unsicher: rund 60% der Personen, die in der Informations- und Kommunikationstechnologie arbeiten&nbsp;<a class="cite" href="#ref-7">[7]</a>.</p>
@@ -131,7 +130,7 @@ description: Eine Schätzung von Hardware, Energie und Kapital, die die Schweiz 
           <p id="why-future-coShare">Die Werte für kleine, mittlere und grosse Unternehmen entsprechen den Anteilen der EU-Unternehmen, die 2025 irgendeine KI-Technologie nutzten&nbsp;<a class="cite" href="#ref-15">[15]</a>: Wir nehmen an, dass der Betrieb eines Always-on-Agenten 2030 so verbreitet ist wie die KI-Nutzung in der EU heute (Schweizer KOF/BFS-Umfragewerte liegen tiefer, bei rund 8% für kleine und 34% für grosse Firmen). Für Mikrounternehmen gibt es keine Datengrundlage.</p>
           <p id="why-today-agentsPer100">Unsere Schätzung, und recht unsicher: eine Handvoll Agenten pro Abteilung, rund zwei pro 100 Beschäftigte. Es gibt kaum Zahlen dazu. Eine grosse Beratungsfirma meldet rund 60 Agenten pro 100 Mitarbeitende, wobei diese Zahl auch interne Such-Bots und Workflow-Skripte umfasst und nicht nur unbeaufsichtigte Agenten, die stundenlang laufen&nbsp;<a class="cite" href="#ref-16">[16]</a>.</p>
           <p id="why-today-alwaysOnHours">Unsere Schätzung, und recht unsicher: Ein Always-on-Agent ist ständig erreichbar, arbeitet aber dann, wenn etwas eingeht, insgesamt rund vier Stunden am Tag. Die Tokens pro Agentenstunde entsprechen dem Wert aus Schritt 1. Zum Vergleich: Goldman Sachs rechnet mit rund 23'000 Ausgabe-Tokens pro Tag für einen E-Mail-Agenten und rund 820'000 für einen Softwareentwicklungs-Agenten&nbsp;<a class="cite" href="#ref-9">[9]</a>.</p>
-          <p id="why-future-alwaysOnHours">Unsere Schätzung, und recht unsicher: Bis 2030 arbeitet ein Always-on-Agent doppelt so lange wie heute, insgesamt acht Stunden am Tag. In Schritt 4 verteilen wir die Arbeit der Always-on-Agenten gleichmässig über 24 Stunden; fiele sie stattdessen nur während des achtstündigen Arbeitstages an, würde die benötigte Spitzenkapazität heute um rund 12% und 2030 um rund 4% steigen.</p>
+          <p id="why-future-alwaysOnHours">Unsere Schätzung, und recht unsicher: Bis 2030 arbeitet ein Always-on-Agent doppelt so lange wie heute, insgesamt acht Stunden am Tag. In Schritt 3 verteilen wir die Arbeit der Always-on-Agenten gleichmässig über 24 Stunden; fiele sie stattdessen nur während des achtstündigen Arbeitstages an, würde die benötigte Spitzenkapazität heute um rund 12% und 2030 um rund 4% steigen.</p>
           <p id="why-future-agentsPer100">Unsere Schätzung, und recht unsicher: Bis 2030 kommt ein Always-on-Agent auf fünf Wissensarbeitende. Etwa die Hälfte der Erwerbstätigen sind Wissensarbeitende, was zehn Agenten pro 100 Beschäftigte ergibt.</p>
         </div>
       </div>
@@ -140,20 +139,14 @@ description: Eine Schätzung von Hardware, Energie und Kapital, die die Schweiz 
     <section class="step" id="day">
       <div class="wrap">
         <p class="step-n">Schritt 3</p>
-        <h2>Der Token-Bedarf eines Tages</h2>
+        <h2>Tages- und Spitzenbedarf</h2>
         <div class="prose">
           <p>Beides zusammengezählt ergibt den nationalen Bedarf pro Arbeitstag. Beide Gesamtwerte beruhen auf den Schätzungen aus den Schritten 1 und 2 und sind recht unsicher, der Wert für 2030 noch mehr als der heutige. Mit den Standardwerten erzeugen Menschen in beiden Szenarien den Grossteil der Tokens und Always-on-Agenten den Rest.</p>
         </div>
         <div id="day-out" class="out"></div>
-      </div>
-    </section>
-
-    <section class="step" id="busy">
-      <div class="wrap">
-        <p class="step-n">Schritt 4</p>
-        <h2>Die Spitze des Tages</h2>
+        <h3 class="sub-h" id="busy">Die Spitze des Tages</h3>
         <div class="prose">
-          <p>Schritt 3 liefert Tokens pro Tag. Als Obergrenze für die unmittelbare Bereitstellungskapazität dimensionieren wir die Hardware so, dass sie den Moment der höchsten Nachfrage ohne Warteschlangen abdeckt. In der Praxis muss Hardware das nicht für jede Aufgabe leisten: Latenzkritische Anwendungen wie Autovervollständigung beim Tippen oder Live-Chat brauchen Priorität, während Agenten-Schleifen im Hintergrund je nach Service-Level-Ziel (SLO) eingereiht, zurückgestellt oder in ruhigere Stunden verschoben werden können. Unter diesem Vorbehalt übersetzt dieser Schritt die Tagessummen in zwei Zahlen für die Arbeitstagsspitze: wie viele Chats und Agenten gleichzeitig laufen und wie viele Ausgabe-Tokens pro Sekunde sie zusammen brauchen.</p>
+          <p>Als Obergrenze für die unmittelbare Bereitstellungskapazität dimensionieren wir die Hardware so, dass sie den Moment der höchsten Nachfrage ohne Warteschlangen abdeckt. In der Praxis muss Hardware das nicht für jede Aufgabe leisten: Latenzkritische Anwendungen wie Autovervollständigung beim Tippen oder Live-Chat brauchen Priorität, während Agenten-Schleifen im Hintergrund je nach Service-Level-Ziel (SLO) eingereiht, zurückgestellt oder in ruhigere Stunden verschoben werden können. Unter diesem Vorbehalt übersetzt dieser Schritt die Tagessummen in zwei Zahlen für die Arbeitstagsspitze: wie viele Chats und Agenten gleichzeitig laufen und wie viele Ausgabe-Tokens pro Sekunde sie zusammen brauchen.</p>
           <p>Wir treffen zwei Annahmen. Menschen nutzen KI während eines Arbeitstages von acht Stunden, und ihre Nutzung verteilt sich gleichmässig darauf. Agenten, die länger als acht Stunden laufen, laufen während des gesamten Arbeitstages und die restliche Zeit ausserhalb. Always-on-Agenten verteilen ihre Arbeit gleichmässig über 24 Stunden. Die Spitze liegt dann in jedem Moment des Arbeitstages, wenn die Chats und Agenten der Menschen parallel zu den Always-on-Agenten laufen. Realer Büroverkehr hat zudem Lastspitzen innerhalb des Tages (typischerweise das 1.3- bis 2-Fache des Acht-Stunden-Durchschnitts), und produktive Flotten brauchen 15% bis 25% Reserve für Redundanz und Wartung; beides wird hier nicht hinzugerechnet, sodass echte Lastspitzen und Redundanz die Kapazität weiter erhöhen würden, falls der gesamte Spitzenverkehr ohne Warteschlangen bedient wird.</p>
           <p>Hardware, die den Arbeitstag abdeckt, ist nachts nicht voll ausgelastet. Die durchschnittliche Auslastung der Kapazität entspricht den Tokens eines Tages geteilt durch die Tokens, die die Hardware bei Spitzenrate in 24 Stunden erzeugen würde. Der ungenutzte Teil ist das, was ein Token-Exporteur verkaufen könnte oder was Agenten nutzen könnten, wenn ihre Arbeit in die Nacht verlagert würde.</p>
         </div>
@@ -172,7 +165,7 @@ description: Eine Schätzung von Hardware, Energie und Kapital, die die Schweiz 
 
     <section class="step" id="machines">
       <div class="wrap">
-        <p class="step-n">Schritt 5</p>
+        <p class="step-n">Schritt 4</p>
         <h2>Die Maschinen</h2>
         <div class="prose">
           <p>In diesem Schritt berechnen wir, wie viel Hardware nötig ist, um die maximale Token-Rate zu bedienen.</p>
@@ -192,11 +185,11 @@ description: Eine Schätzung von Hardware, Energie und Kapital, die die Schweiz 
 
     <section class="step" id="power">
       <div class="wrap">
-        <p class="step-n">Schritt 6</p>
+        <p class="step-n">Schritt 5</p>
         <h2>Leistung und Energie</h2>
         <div class="prose">
-          <p>In diesem Schritt berechnen wir, wie viel Leistung die Hardware aus Schritt 5 zieht. Wir multiplizieren die Anzahl Systeme mit der Leistung eines Systems, wofür wir die Mitte der veröffentlichten Spanne verwenden&nbsp;<a class="cite" href="#ref-20">[20]</a>. Ein Rechenzentrum zieht mehr Leistung als seine Systeme, wegen Kühlung, Stromwandlung und Gebäude. Wir schlagen dies als prozentualen Zuschlag drauf, den Sie unten anpassen können.</p>
-          <p>Für die Energie nehmen wir an, dass die Systeme rund um die Uhr und das ganze Jahr über unter Volllast laufen. Bei der durchschnittlichen Auslastung aus Schritt 4 würden sie weniger ziehen.</p>
+          <p>In diesem Schritt berechnen wir, wie viel Leistung die Hardware aus Schritt 4 zieht. Wir multiplizieren die Anzahl Systeme mit der Leistung eines Systems, wofür wir die Mitte der veröffentlichten Spanne verwenden&nbsp;<a class="cite" href="#ref-20">[20]</a>. Ein Rechenzentrum zieht mehr Leistung als seine Systeme, wegen Kühlung, Stromwandlung und Gebäude. Wir schlagen dies als prozentualen Zuschlag drauf, den Sie unten anpassen können.</p>
+          <p>Für die Energie nehmen wir an, dass die Systeme rund um die Uhr und das ganze Jahr über unter Volllast laufen. Bei der durchschnittlichen Auslastung aus Schritt 3 würden sie weniger ziehen.</p>
         </div>
         <div class="pair">
           <div class="col"><h3 class="col-h">Heute</h3><div id="over-today" class="controls"></div></div>
@@ -208,7 +201,7 @@ description: Eine Schätzung von Hardware, Energie und Kapital, die die Schweiz 
         </div>
         <h3 class="sub-h">Leistung und Energie für alle Systeme</h3>
         <div id="power-table" class="out"></div>
-        <p class="note">Jede Zeile ist eine Möglichkeit, den gesamten Bedarf zu decken: die Anzahl Systeme dieses Typs sowie die Leistung und Energie, die sie einschliesslich Zuschlag ziehen, heute und 2030. Mit (Schätzung), * und ** markierte Zeilen unterliegen den in Schritt 5 genannten Einschränkungen.</p>
+        <p class="note">Jede Zeile ist eine Möglichkeit, den gesamten Bedarf zu decken: die Anzahl Systeme dieses Typs sowie die Leistung und Energie, die sie einschliesslich Zuschlag ziehen, heute und 2030. Mit (Schätzung), * und ** markierte Zeilen unterliegen den in Schritt 4 genannten Einschränkungen.</p>
 
         <h3 class="sub-h">Ein System in Schweizer Massstäben</h3>
         <div class="prose">
@@ -225,12 +218,12 @@ description: Eine Schätzung von Hardware, Energie und Kapital, die die Schweiz 
 
     <section class="step" id="cost">
       <div class="wrap">
-        <p class="step-n">Schritt 7</p>
+        <p class="step-n">Schritt 6</p>
         <h2>Die Rechnung</h2>
         <div class="prose">
           <p>In diesem Schritt berechnen wir, was die Hardware und ihr Strom kosten.</p>
           <p>Für die Hardware multiplizieren wir die Anzahl Systeme mit dem Kaufpreis eines Systems, in US-Dollar. Die Hersteller veröffentlichen keine Listenpreise. Wir verwenden Preisspannen aus Analystenschätzungen, Presseberichten und Händlerangeboten&nbsp;<a class="cite" href="#ref-25">[25]</a>. <u class="key">Wir verwenden für heute und für 2030 dieselben Preise von 2026. Die Preise decken allein die Rechen-Racks oder -Knoten ab, ohne Rechenzentrumsbau (typischerweise $10 Mio. bis $15 Mio. pro MW), Cluster-Netzwerk, Speicher, Personal oder eine Hardware-Abschreibung über 3 bis 5 Jahre.</u></p>
-          <p>Für den Strom multiplizieren wir die Energie eines Jahres bei Volllast, einschliesslich des Zuschlags aus Schritt 6, mit dem unten eingestellten Preis, in Schweizer Franken.</p>
+          <p>Für den Strom multiplizieren wir die Energie eines Jahres bei Volllast, einschliesslich des Zuschlags aus Schritt 5, mit dem unten eingestellten Preis, in Schweizer Franken.</p>
         </div>
         <div class="pair">
           <div class="col"><h3 class="col-h">Heute</h3><div id="cost-today" class="controls"></div></div>
@@ -238,7 +231,7 @@ description: Eine Schätzung von Hardware, Energie und Kapital, die die Schweiz 
         </div>
         <h3 class="sub-h" id="cost-table-h">Kosten zur Deckung des geschätzten nationalen Bedarfs, nach System</h3>
         <div id="cost-table" class="out"></div>
-        <p class="note">Jede Zeile ist eine Möglichkeit, den gesamten Bedarf zu decken: die Anzahl Systeme dieses Typs, ihre Anschaffungskosten und ihre jährlichen Stromkosten, heute und 2030. Mit (Schätzung), * und ** markierte Zeilen unterliegen den in Schritt 5 genannten Einschränkungen.</p>
+        <p class="note">Jede Zeile ist eine Möglichkeit, den gesamten Bedarf zu decken: die Anzahl Systeme dieses Typs, ihre Anschaffungskosten und ihre jährlichen Stromkosten, heute und 2030. Mit (Schätzung), * und ** markierte Zeilen unterliegen den in Schritt 4 genannten Einschränkungen.</p>
         <div id="token-price-note" class="footnotes"></div>
         <div class="why-data" hidden>
           <p id="why-today-price">Der Industriestrompreis 2025 für Schweizer Grossverbraucher über 20 GWh pro Jahr&nbsp;<a class="cite" href="#ref-26">[26]</a>, ohne den Netzzuschlag von 2.3 Rappen (stromintensive Rechenzentren haben nach Art. 39 EnG in der Regel Anspruch auf volle Rückerstattung; mit Zuschlag sind es CHF 0.213). Dies ist eine konservative Obergrenze: Eine 500-MW-Anlage am Höchstspannungsnetz mit Grosshandels- oder PPA-Verträgen würde eher CHF 0.10 bis 0.14 pro kWh zahlen.</p>
@@ -308,7 +301,7 @@ description: Eine Schätzung von Hardware, Energie und Kapital, die die Schweiz 
 
         <h3 class="sub-h">Hier verwendete Systemdaten</h3>
         <div id="facts"></div>
-        <p class="note">Die Anzahl Beschleuniger pro System stammt von den Herstellern&nbsp;<a class="cite" href="#ref-17">[17]</a>. Die Leistung pro System stammt aus OEM- und Analystenangaben&nbsp;<a class="cite" href="#ref-20">[20]</a>; für den MI355X-Knoten ist es unsere eigene Spanne aus den vom Hersteller angegebenen 1.4 kW pro Beschleuniger plus Host; für das Vera-Rubin-Rack verwenden wir den Mittelpunkt der OEM-Facility-TDP von 210 kW (190 kW Max-Q bis 230 kW Max-P), während NVIDIAs DSX-MaxLPS-Entwicklerblog 136 kW als softwaregesteuerten Betriebsrahmen für Inference angibt (was die Vera-Rubin-Leistung um 35% senken würde). Der Durchsatz entspricht den Ausgabe-Tokens pro Sekunde und Chip im InferenceX-"AgentX"-Workload&nbsp;<a class="cite" href="#ref-18">[18]</a>, der aufgezeichnete Sitzungen von Programmieragenten abspielt (hohes Eingabe-zu-Ausgabe-Verhältnis mit starkem KV-Caching), bei der in Schritt 5 gewählten Geschwindigkeit pro Nutzendem (90. Perzentil). Alle Chips eines Deployments werden mitgezählt, einschliesslich der für Prefill verwendeten.</p>
+        <p class="note">Die Anzahl Beschleuniger pro System stammt von den Herstellern&nbsp;<a class="cite" href="#ref-17">[17]</a>. Die Leistung pro System stammt aus OEM- und Analystenangaben&nbsp;<a class="cite" href="#ref-20">[20]</a>; für den MI355X-Knoten ist es unsere eigene Spanne aus den vom Hersteller angegebenen 1.4 kW pro Beschleuniger plus Host; für das Vera-Rubin-Rack verwenden wir den Mittelpunkt der OEM-Facility-TDP von 210 kW (190 kW Max-Q bis 230 kW Max-P), während NVIDIAs DSX-MaxLPS-Entwicklerblog 136 kW als softwaregesteuerten Betriebsrahmen für Inference angibt (was die Vera-Rubin-Leistung um 35% senken würde). Der Durchsatz entspricht den Ausgabe-Tokens pro Sekunde und Chip im InferenceX-"AgentX"-Workload&nbsp;<a class="cite" href="#ref-18">[18]</a>, der aufgezeichnete Sitzungen von Programmieragenten abspielt (hohes Eingabe-zu-Ausgabe-Verhältnis mit starkem KV-Caching), bei der in Schritt 4 gewählten Geschwindigkeit pro Nutzendem (90. Perzentil). Alle Chips eines Deployments werden mitgezählt, einschliesslich der für Prefill verwendeten.</p>
 
       </div>
     </section>

@@ -38,12 +38,11 @@ description: Una stima dell'hardware, dell'energia e del capitale di cui la Sviz
           <p>Perché la Svizzera? Primo, è il contesto in cui opero. Secondo, la Svizzera dispone di statistiche nazionali accurate e accessibili che conosco bene. Un calcolo simile può essere applicato a qualsiasi altro Paese, o all'Europa nel suo insieme, sebbene probabilmente con una maggiore incertezza.</p>
           <p>Questo calcolo costruisce una stima dal basso verso l'alto. Parte da ipotesi configurabili su quanti token utilizzano la popolazione attiva e le sue imprese. Da lì ricava quale hardware serve a gestirli a una velocità utilizzabile, quanta elettricità assorbe quell'hardware e quanto costa il tutto. Il risultato è una stima dell'hardware, dell'energia e del capitale necessari per l'indipendenza a livello infrastrutturale.</p>
           <p>Questa indipendenza si limita al luogo in cui vengono eseguiti i modelli. Il calcolo <u class="key">presuppone che i chip possano essere acquistati e che siano disponibili modelli capaci</u> da eseguire su di essi. Chi produce i chip e chi addestra i modelli esula dal suo ambito. Naturalmente, un Paese che dipende da altri per uno di questi due aspetti non è pienamente indipendente.</p>
-          <p>Il calcolo procede in sette passi:</p>
+          <p>Il calcolo procede in sei passi:</p>
           <ol class="toc">
             <li><a href="#people">Persone assistite dall'IA sul lavoro</a>: quante persone occupate usano l'IA e quanti token ciascuna utilizza al giorno.</li>
             <li><a href="#agents">Agenti che non timbrano mai il cartellino</a>: quanti agenti sempre attivi gestiscono le aziende e quanti token producono.</li>
-            <li><a href="#day">Il fabbisogno giornaliero di token</a>: la somma di entrambi nella domanda nazionale per giorno lavorativo.</li>
-            <li><a href="#busy">Il picco della giornata</a>: il tasso di picco di token e quante chat e agenti girano contemporaneamente.</li>
+            <li><a href="#day">Domanda giornaliera e picco</a>: la domanda nazionale per giorno lavorativo, il tasso di picco di token e quante chat e agenti girano contemporaneamente.</li>
             <li><a href="#machines">Le macchine</a>: quanto hardware occorre, confrontando i prodotti odierni e due modelli.</li>
             <li><a href="#power">Potenza ed energia</a>: la potenza e l'energia assorbite dall'hardware, messe a confronto con il consumo e la produzione energetica svizzera.</li>
             <li><a href="#cost">Il conto</a>: il costo complessivo di tutto questo.</li>
@@ -98,7 +97,7 @@ description: Una stima dell'hardware, dell'energia e del capitale di cui la Sviz
           <p id="why-future-agentParallel">Assumiamo che entro il 2030 un utente agenti possa lasciare lavorare più agenti in modo indipendente, circa tre contemporaneamente.</p>
           <p id="why-today-powerParallel">Una nostra stima, piuttosto incerta: quattro agenti contemporaneamente. Con otto ore si ottengono circa 1,6 milioni di token al giorno, circa il doppio degli 820.000 che Goldman Sachs modella per un agente di sviluppo software&nbsp;<a class="cite" href="#ref-9">[9]</a>.</p>
           <p id="why-future-powerParallel">Assumiamo che entro il 2030 un utente avanzato diriga un piccolo team di agenti che lavorano in modo indipendente, circa otto contemporaneamente.</p>
-          <p id="why-today-agentTokHour">A 100 token in uscita al secondo senza pause, la velocità predefinita nel passo 5, un agente produrrebbe 360.000 token all'ora. Un agente scrive solo per una piccola parte del tempo: per lo più attende le chiamate agli strumenti, ne legge i risultati e aspetta la persona. Assumiamo 50.000 token in uscita all'ora, ragionamento incluso, ovvero circa un settimo di tale valore. Si tratta di un'ipotesi di lavoro incerta. Nello studio sulla produzione di Copilot, la tabella per turno implica circa 36.000 token in uscita visibili all'ora, mentre la tabella aggregata ne implica circa 3.750 (una discrepanza di 10 volte non risolta nell'articolo), entrambi escluso il ragionamento&nbsp;<a class="cite" href="#ref-11">[11]</a>. I modelli di ragionamento nella programmazione agentica impiegano tipicamente dal 50% al 90% dei token in uscita per il ragionamento (da 2 a 10 volte i token visibili), mentre le tracce di programmazione InferenceX girano tra 80.000 e 140.000 token in uscita all'ora. Verifiche incrociate per un'intera giornata d'uso: Anthropic segnala circa $13 per sviluppatore per giorno attivo per il proprio agente di programmazione&nbsp;<a class="cite" href="#ref-12">[12]</a>, che secondo la nostra conversione (a seconda del mix di modelli e del tasso di hit della cache) corrisponde a 31.000-130.000 token in uscita; Goldman Sachs modella un agente di sviluppo software a circa 820.000 token in uscita al giorno&nbsp;<a class="cite" href="#ref-9">[9]</a>.</p>
+          <p id="why-today-agentTokHour">A 100 token in uscita al secondo senza pause, la velocità predefinita nel passo 4, un agente produrrebbe 360.000 token all'ora. Un agente scrive solo per una piccola parte del tempo: per lo più attende le chiamate agli strumenti, ne legge i risultati e aspetta la persona. Assumiamo 50.000 token in uscita all'ora, ragionamento incluso, ovvero circa un settimo di tale valore. Si tratta di un'ipotesi di lavoro incerta. Nello studio sulla produzione di Copilot, la tabella per turno implica circa 36.000 token in uscita visibili all'ora, mentre la tabella aggregata ne implica circa 3.750 (una discrepanza di 10 volte non risolta nell'articolo), entrambi escluso il ragionamento&nbsp;<a class="cite" href="#ref-11">[11]</a>. I modelli di ragionamento nella programmazione agentica impiegano tipicamente dal 50% al 90% dei token in uscita per il ragionamento (da 2 a 10 volte i token visibili), mentre le tracce di programmazione InferenceX girano tra 80.000 e 140.000 token in uscita all'ora. Verifiche incrociate per un'intera giornata d'uso: Anthropic segnala circa $13 per sviluppatore per giorno attivo per il proprio agente di programmazione&nbsp;<a class="cite" href="#ref-12">[12]</a>, che secondo la nostra conversione (a seconda del mix di modelli e del tasso di hit della cache) corrisponde a 31.000-130.000 token in uscita; Goldman Sachs modella un agente di sviluppo software a circa 820.000 token in uscita al giorno&nbsp;<a class="cite" href="#ref-9">[9]</a>.</p>
           <p id="why-future-agentTokHour">Stessa ipotesi di oggi.</p>
           <p id="why-future-shareChat">Una nostra stima, piuttosto incerta: il 70% degli occupati utilizza l'IA entro il 2030, e chi non è utente agenti è utente chat.</p>
           <p id="why-future-sharePower">Una nostra stima, piuttosto incerta: circa il 60% delle persone che lavorano nelle tecnologie dell'informazione e della comunicazione&nbsp;<a class="cite" href="#ref-7">[7]</a>.</p>
@@ -131,7 +130,7 @@ description: Una stima dell'hardware, dell'energia e del capitale di cui la Sviz
           <p id="why-future-coShare">I valori per le piccole, medie e grandi imprese corrispondono alle quote di imprese dell'UE che utilizzavano una qualsiasi tecnologia IA nel 2025&nbsp;<a class="cite" href="#ref-15">[15]</a>: assumiamo che gestire un agente sempre attivo nel 2030 sia comune quanto lo è oggi nell'UE usare l'IA in generale (i valori di riferimento dei sondaggi svizzeri KOF/UST sono più bassi, circa l'8% per le piccole imprese e il 34% per le grandi). Il valore per le microimprese non ha dati a supporto.</p>
           <p id="why-today-agentsPer100">Una nostra stima, piuttosto incerta: una manciata di agenti per reparto, circa due ogni 100 dipendenti. Esistono pochi numeri. Una grande società di consulenza segnala circa 60 agenti ogni 100 dipendenti, anche se quel conteggio include bot di ricerca interna e script di workflow piuttosto che agenti autonomi in funzione per ore al giorno&nbsp;<a class="cite" href="#ref-16">[16]</a>.</p>
           <p id="why-today-alwaysOnHours">Una nostra stima, piuttosto incerta: un agente sempre attivo è sempre disponibile ma lavora quando arriva qualcosa, per circa quattro ore al giorno in totale. I token per ora-agente sono quelli impostati nel passo 1. Per confronto, Goldman Sachs conta circa 23.000 token in uscita al giorno per un agente e-mail e circa 820.000 per un agente di sviluppo software&nbsp;<a class="cite" href="#ref-9">[9]</a>.</p>
-          <p id="why-future-alwaysOnHours">Una nostra stima, piuttosto incerta: entro il 2030 un agente sempre attivo lavora il doppio di oggi, otto ore al giorno in totale. Nel passo 4 distribuiamo il lavoro sempre attivo in modo uniforme sulle 24 ore; se invece arrivasse solo durante la giornata lavorativa di otto ore, la capacità di picco aumenterebbe di circa il 12% oggi e del 4% nel 2030.</p>
+          <p id="why-future-alwaysOnHours">Una nostra stima, piuttosto incerta: entro il 2030 un agente sempre attivo lavora il doppio di oggi, otto ore al giorno in totale. Nel passo 3 distribuiamo il lavoro sempre attivo in modo uniforme sulle 24 ore; se invece arrivasse solo durante la giornata lavorativa di otto ore, la capacità di picco aumenterebbe di circa il 12% oggi e del 4% nel 2030.</p>
           <p id="why-future-agentsPer100">Una nostra stima, piuttosto incerta: entro il 2030 c'è un agente sempre attivo ogni cinque lavoratori della conoscenza. Circa metà degli occupati sono lavoratori della conoscenza, il che dà dieci agenti ogni 100 dipendenti.</p>
         </div>
       </div>
@@ -140,20 +139,14 @@ description: Una stima dell'hardware, dell'energia e del capitale di cui la Sviz
     <section class="step" id="day">
       <div class="wrap">
         <p class="step-n">Passo 3</p>
-        <h2>Il fabbisogno giornaliero di token</h2>
+        <h2>Domanda giornaliera e picco</h2>
         <div class="prose">
           <p>Sommando le due componenti si ottiene la domanda nazionale per giorno lavorativo. Entrambi i totali poggiano sulle stime formulate nei passi 1 e 2 e sono piuttosto incerti, quello del 2030 più di quello odierno. Con i valori predefiniti, le persone produrrebbero la maggior parte dei token in entrambi gli scenari, e gli agenti sempre attivi il resto.</p>
         </div>
         <div id="day-out" class="out"></div>
-      </div>
-    </section>
-
-    <section class="step" id="busy">
-      <div class="wrap">
-        <p class="step-n">Passo 4</p>
-        <h2>Il picco della giornata</h2>
+        <h3 class="sub-h" id="busy">Il picco della giornata</h3>
         <div class="prose">
-          <p>Il passo 3 fornisce i token al giorno. Come limite superiore alla capacità di servizio immediata, dimensioniamo l'hardware per coprire il momento di massima domanda senza accodamenti. In pratica, l'hardware non deve farlo per ogni compito: gli usi sensibili alla latenza, come il completamento automatico durante la digitazione o la chat dal vivo, hanno bisogno di priorità, mentre i cicli di agenti in background possono essere messi in coda, declassati o spostati in ore più tranquille a seconda dell'obiettivo di livello di servizio (SLO). Con questa riserva, questo passo trasforma i totali giornalieri in due numeri per il picco della giornata lavorativa: quante chat e agenti girano contemporaneamente, e quanti token in uscita al secondo richiedono insieme.</p>
+          <p>Come limite superiore alla capacità di servizio immediata, dimensioniamo l'hardware per coprire il momento di massima domanda senza accodamenti. In pratica, l'hardware non deve farlo per ogni compito: gli usi sensibili alla latenza, come il completamento automatico durante la digitazione o la chat dal vivo, hanno bisogno di priorità, mentre i cicli di agenti in background possono essere messi in coda, declassati o spostati in ore più tranquille a seconda dell'obiettivo di livello di servizio (SLO). Con questa riserva, questo passo trasforma i totali giornalieri in due numeri per il picco della giornata lavorativa: quante chat e agenti girano contemporaneamente, e quanti token in uscita al secondo richiedono insieme.</p>
           <p>Facciamo due ipotesi. Le persone usano l'IA durante una giornata lavorativa di otto ore, e il loro utilizzo è distribuito uniformemente su di essa. Gli agenti che girano per più di otto ore operano durante tutta la giornata lavorativa e per il resto al di fuori di essa. Gli agenti sempre attivi distribuiscono il loro lavoro uniformemente sulle 24 ore. Il picco corrisponde quindi a qualsiasi momento della giornata lavorativa, quando le chat e gli agenti delle persone girano insieme agli agenti sempre attivi. Il traffico d'ufficio reale presenta anche picchi infragiornalieri (tipicamente da 1,3 a 2 volte la media sulle otto ore) e i parchi macchine in produzione richiedono dal 15% al 25% di margine per ridondanza e manutenzione; nessuno dei due fattori è aggiunto qui, quindi se tutto il traffico di picco venisse servito senza code, i picchi reali e la ridondanza spingerebbero la capacità ancora più in alto.</p>
           <p>L'hardware dimensionato per coprire la giornata lavorativa non viene sfruttato appieno di notte. L'utilizzo medio della capacità è dato dai token di un giorno divisi per i token che l'hardware produrrebbe al tasso di picco per 24 ore. La parte inutilizzata è ciò che un esportatore di token potrebbe vendere, o ciò che gli agenti potrebbero sfruttare se il loro lavoro venisse spostato alla notte.</p>
         </div>
@@ -172,7 +165,7 @@ description: Una stima dell'hardware, dell'energia e del capitale di cui la Sviz
 
     <section class="step" id="machines">
       <div class="wrap">
-        <p class="step-n">Passo 5</p>
+        <p class="step-n">Passo 4</p>
         <h2>Le macchine</h2>
         <div class="prose">
           <p>In questo passo calcoliamo quanto hardware occorre per sostenere il tasso di picco di token.</p>
@@ -192,11 +185,11 @@ description: Una stima dell'hardware, dell'energia e del capitale di cui la Sviz
 
     <section class="step" id="power">
       <div class="wrap">
-        <p class="step-n">Passo 6</p>
+        <p class="step-n">Passo 5</p>
         <h2>Potenza ed energia</h2>
         <div class="prose">
-          <p>In questo passo calcoliamo quanta potenza assorbe l'hardware del passo 5. Moltiplichiamo il numero di sistemi per la potenza di un singolo sistema, usando il valore centrale del suo intervallo pubblicato&nbsp;<a class="cite" href="#ref-20">[20]</a>. Un centro di calcolo assorbe più potenza dei suoi sistemi, a causa del raffreddamento, della conversione elettrica e dell'edificio. Aggiungiamo questo valore come sovraccarico percentuale, modificabile qui sotto.</p>
-          <p>Per l'energia assumiamo che i sistemi funzionino a piena potenza tutto il giorno e tutto l'anno. All'utilizzo medio della capacità calcolato nel passo 4, assorbirebbero meno energia.</p>
+          <p>In questo passo calcoliamo quanta potenza assorbe l'hardware del passo 4. Moltiplichiamo il numero di sistemi per la potenza di un singolo sistema, usando il valore centrale del suo intervallo pubblicato&nbsp;<a class="cite" href="#ref-20">[20]</a>. Un centro di calcolo assorbe più potenza dei suoi sistemi, a causa del raffreddamento, della conversione elettrica e dell'edificio. Aggiungiamo questo valore come sovraccarico percentuale, modificabile qui sotto.</p>
+          <p>Per l'energia assumiamo che i sistemi funzionino a piena potenza tutto il giorno e tutto l'anno. All'utilizzo medio della capacità calcolato nel passo 3, assorbirebbero meno energia.</p>
         </div>
         <div class="pair">
           <div class="col"><h3 class="col-h">Oggi</h3><div id="over-today" class="controls"></div></div>
@@ -208,7 +201,7 @@ description: Una stima dell'hardware, dell'energia e del capitale di cui la Sviz
         </div>
         <h3 class="sub-h">Potenza ed energia per tutti i sistemi</h3>
         <div id="power-table" class="out"></div>
-        <p class="note">Ogni riga rappresenta un modo per soddisfare l'intera domanda: il numero di sistemi di quel tipo e la potenza ed energia assorbite incluso il sovraccarico, oggi e nel 2030. Le righe contrassegnate con (stima), * e ** riportano le avvertenze indicate nel passo 5.</p>
+        <p class="note">Ogni riga rappresenta un modo per soddisfare l'intera domanda: il numero di sistemi di quel tipo e la potenza ed energia assorbite incluso il sovraccarico, oggi e nel 2030. Le righe contrassegnate con (stima), * e ** riportano le avvertenze indicate nel passo 4.</p>
 
         <h3 class="sub-h">Un sistema in termini svizzeri</h3>
         <div class="prose">
@@ -225,12 +218,12 @@ description: Una stima dell'hardware, dell'energia e del capitale di cui la Sviz
 
     <section class="step" id="cost">
       <div class="wrap">
-        <p class="step-n">Passo 7</p>
+        <p class="step-n">Passo 6</p>
         <h2>Il conto</h2>
         <div class="prose">
           <p>In questo passo calcoliamo quanto costano l'hardware e la relativa elettricità.</p>
           <p>Per l'hardware, moltiplichiamo il numero di sistemi per il prezzo d'acquisto di un sistema, in dollari statunitensi. I produttori non pubblicano listini prezzi. Utilizziamo fasce di prezzo tratte da stime di analisti, articoli di stampa e listini di rivenditori&nbsp;<a class="cite" href="#ref-25">[25]</a>. <u class="key">Usiamo gli stessi prezzi del 2026 sia per oggi sia per il 2030. I prezzi coprono esclusivamente i rack o i nodi di calcolo, senza la costruzione del centro di calcolo (tipicamente da $10 mln a $15 mln per MW), la rete del cluster, l'archiviazione, il personale o l'ammortamento dell'hardware su 3-5 anni.</u></p>
-          <p>Per l'elettricità, moltiplichiamo l'energia di un anno a piena potenza, incluso il sovraccarico del passo 6, per il prezzo indicato sotto, in franchi svizzeri.</p>
+          <p>Per l'elettricità, moltiplichiamo l'energia di un anno a piena potenza, incluso il sovraccarico del passo 5, per il prezzo indicato sotto, in franchi svizzeri.</p>
         </div>
         <div class="pair">
           <div class="col"><h3 class="col-h">Oggi</h3><div id="cost-today" class="controls"></div></div>
@@ -238,7 +231,7 @@ description: Una stima dell'hardware, dell'energia e del capitale di cui la Sviz
         </div>
         <h3 class="sub-h" id="cost-table-h">Costo per soddisfare la domanda nazionale stimata, per sistema</h3>
         <div id="cost-table" class="out"></div>
-        <p class="note">Ogni riga rappresenta un modo per soddisfare l'intera domanda: il numero di sistemi di quel tipo, il loro costo d'acquisto e il costo annuo dell'elettricità, oggi e nel 2030. Le righe contrassegnate con (stima), * e ** riportano le avvertenze indicate nel passo 5.</p>
+        <p class="note">Ogni riga rappresenta un modo per soddisfare l'intera domanda: il numero di sistemi di quel tipo, il loro costo d'acquisto e il costo annuo dell'elettricità, oggi e nel 2030. Le righe contrassegnate con (stima), * e ** riportano le avvertenze indicate nel passo 4.</p>
         <div id="token-price-note" class="footnotes"></div>
         <div class="why-data" hidden>
           <p id="why-today-price">Il prezzo industriale del 2025 per i consumatori svizzeri sopra i 20 GWh all'anno&nbsp;<a class="cite" href="#ref-26">[26]</a>, senza il supplemento rete per le rinnovabili di 2,3 centesimi (i centri di calcolo ad alta intensità elettrica hanno generalmente diritto al rimborso integrale ai sensi dell'art. 39 LEne; con il supplemento è CHF 0,213). Si tratta di un limite superiore prudenziale: un impianto da 500 MW collegato alla rete di trasmissione ad alta tensione con contratti all'ingrosso o PPA pagherebbe probabilmente tra CHF 0,10 e 0,14 per kWh.</p>
@@ -308,7 +301,7 @@ description: Una stima dell'hardware, dell'energia e del capitale di cui la Sviz
 
         <h3 class="sub-h">Dati di sistema utilizzati</h3>
         <div id="facts"></div>
-        <p class="note">Gli acceleratori per sistema provengono dai produttori&nbsp;<a class="cite" href="#ref-17">[17]</a>. La potenza per sistema proviene da specifiche OEM e di analisti&nbsp;<a class="cite" href="#ref-20">[20]</a>; per il nodo MI355X è il nostro intervallo, ricavato dagli 1,4 kW per acceleratore dichiarati dal produttore più l'host; per il rack Vera Rubin utilizziamo il valore centrale del TDP dell'impianto OEM di 210 kW (da 190 kW Max-Q a 230 kW Max-P), mentre il blog per sviluppatori NVIDIA DSX MaxLPS indica 136 kW come inviluppo operativo di inferenza gestito via software (che ridurrebbe del 35% la potenza di Vera Rubin). Il throughput è espresso in token in uscita al secondo per chip sul carico di lavoro InferenceX "AgentX"&nbsp;<a class="cite" href="#ref-18">[18]</a>, che riproduce sessioni registrate di agenti di programmazione (alto rapporto input/output con forte utilizzo di KV cache), alla velocità per utente scelta nel passo 5 (90° percentile). Tutti i chip di una configurazione sono conteggiati, compresi quelli usati per il prefill.</p>
+        <p class="note">Gli acceleratori per sistema provengono dai produttori&nbsp;<a class="cite" href="#ref-17">[17]</a>. La potenza per sistema proviene da specifiche OEM e di analisti&nbsp;<a class="cite" href="#ref-20">[20]</a>; per il nodo MI355X è il nostro intervallo, ricavato dagli 1,4 kW per acceleratore dichiarati dal produttore più l'host; per il rack Vera Rubin utilizziamo il valore centrale del TDP dell'impianto OEM di 210 kW (da 190 kW Max-Q a 230 kW Max-P), mentre il blog per sviluppatori NVIDIA DSX MaxLPS indica 136 kW come inviluppo operativo di inferenza gestito via software (che ridurrebbe del 35% la potenza di Vera Rubin). Il throughput è espresso in token in uscita al secondo per chip sul carico di lavoro InferenceX "AgentX"&nbsp;<a class="cite" href="#ref-18">[18]</a>, che riproduce sessioni registrate di agenti di programmazione (alto rapporto input/output con forte utilizzo di KV cache), alla velocità per utente scelta nel passo 4 (90° percentile). Tutti i chip di una configurazione sono conteggiati, compresi quelli usati per il prefill.</p>
 
       </div>
     </section>

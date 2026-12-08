@@ -38,12 +38,11 @@ description: E Schätzig vo Hardware, Energie und Kapital, wo d Schwiiz bruucht,
           <p>Warum d Schwiiz? Erschtens isch das s Umfäld, won ich schaffe. Zweitens hät d Schwiiz gründlichi, guet zuegänglichi nationali Statistike, won ich känne. E ähnlichi Rächnig laat sich uf jedes andere Land oder uf Europa als Ganzes aawände, wänn au vermuetlich mit grösserer Unsicherheit.</p>
           <p>Die Rächnig bout e Schätzig vo Grund uf. Si fangt aa mit aapassbare Annahme drüber, wie vil Tokens di erwerbstätig Bevölkerig und ihri Firme bruuched. Drus leitet si ab, weli Hardware die Nachfrag i bruuchbarer Gschwindigkeit bedient, wie vil Strom die Hardware zieht und was das alles choschtet. S Resultat isch e Schätzig vo Hardware, Energie und Kapital, wo für Unabhängigkeit uf Ebeni vo de Infrastruktur nötig sind.</p>
           <p>Die Unabhängigkeit beschränkt sich druf, wo d Modell laufed. D Rächnig <u class="key">nimmt aa, dass mer d Chips cha chaufe und dass leischtigsfähigi Modell verfüegbar sind</u>, wo druf laufed. Wer d Chips herstellt und wer d Modell trainiert, liit usserhalb vo ihrem Rahme. Natürlich isch es Land, wo bi eim vo beidne vo andere abhängig isch, nöd vollständig unabhängig.</p>
-          <p>D Rächnig folgt sibe Schritt:</p>
+          <p>D Rächnig folgt sächs Schritt:</p>
           <ol class="toc">
             <li><a href="#people">KI-unterstützti Mänsche bi de Arbet</a>: wie vil Erwerbstätigi KI bruuched und wie vil Tokens jedi Person pro Tag verbruucht.</li>
             <li><a href="#agents">Agente, wo nie Fiirabig mached</a>: wie vil duregehend aktivi Agente Firme betriibed und wie vil Tokens si erzüged.</li>
-            <li><a href="#day">De Token-Bedarf vom ene Tag</a>: beides zämezält zum nationale Bedarf pro Arbetstag.</li>
-            <li><a href="#busy">D Spitze vom Tag</a>: di maximal Token-Rate und wie vil Chats und Agente gliichziitig laufed.</li>
+            <li><a href="#day">Tages- und Spitzebedarf</a>: de nationali Bedarf pro Arbetstag, di maximal Token-Rate und wie vil Chats und Agente gliichziitig laufed.</li>
             <li><a href="#machines">D Maschine</a>: wie vil Hardware defür nötig isch, über hütigi Produkt und zwei Modell ewäg.</li>
             <li><a href="#power">Leischtig und Energie</a>: weli Leischtig und Energie d Hardware zieht, vergliche mit Schwiizer Stromverbruuch und -produktion.</li>
             <li><a href="#cost">D Rächnig</a>: was das alles choschtet.</li>
@@ -98,7 +97,7 @@ description: E Schätzig vo Hardware, Energie und Kapital, wo d Schwiiz bruucht,
           <p id="why-future-agentParallel">Mir nämed aa, dass Agente-Nutzendi bis 2030 mehreri Agente sälbstständig chönd schaffe laa, rund drü gliichziitig.</p>
           <p id="why-today-powerParallel">Üsi Schätzig, und rächt unsicher: vier Agente gliichziitig. Bi acht Stunde ergit das rund 1.6 Millione Tokens pro Tag, öppe dopplet so vil wie di 820'000, wo Goldman Sachs für en Softwareentwickligs-Agent modelliert&nbsp;<a class="cite" href="#ref-9">[9]</a>.</p>
           <p id="why-future-powerParallel">Mir nämed aa, dass Power-Nutzendi bis 2030 es chliises Team vo Agente stüüred, wo sälbstständig schaffed, rund acht gliichziitig.</p>
-          <p id="why-today-agentTokHour">Bi 100 Usgab-Tokens pro Sekunde ohni Pause, de Standardgschwindigkeit i Schritt 5, würd en Agent 360'000 Tokens pro Stund erzüge. En Agent schriibt aber nur en chliine Teil vo de Ziit: Meischtens wartet er uf Tool-Ufruäf, list dere Resultat und wartet uf de Mänsch. Mir nämed 50'000 Usgab-Tokens pro Stund aa, Reasoning iigschlosse, was öppe em ene Sibtel devo entspricht. Das isch e unsicheri Arbetsannahm. I de Copilot-Produktionsstudie impliziert d Tabälle pro Schritt rund 36'000 sichtbari Usgab-Tokens pro Stund, während d Gsamttabälle rund 3'750 impliziert (e ungklärti 10-fachi Abwiichig i de Arbet), beides ohni Reasoning&nbsp;<a class="cite" href="#ref-11">[11]</a>. Reasoning-Modell bim agentische Programmiere bruuched typischerwiis 50% bis 90% vo de Usgab-Tokens fürs Reasoning (s 2- bis 10-Fache vo de sichtbare Tokens), während InferenceX-Coding-Traces bi 80'000 bis 140'000 Usgab-Tokens pro Stund liiged. Gegeprobe für en ganze Nutzigstag: Anthropic nännt rund $13 pro Entwicklerin oder Entwickler und aktivem Tag für siin Programmieragent&nbsp;<a class="cite" href="#ref-12">[12]</a>, was nach üsere eigene Umrächnig (je nach Modellmix und Cache-Träfferquote) 31'000 bis 130'000 Usgab-Tokens entspricht; Goldman Sachs modelliert en Softwareentwickligs-Agent mit rund 820'000 Usgab-Tokens pro Tag&nbsp;<a class="cite" href="#ref-9">[9]</a>.</p>
+          <p id="why-today-agentTokHour">Bi 100 Usgab-Tokens pro Sekunde ohni Pause, de Standardgschwindigkeit i Schritt 4, würd en Agent 360'000 Tokens pro Stund erzüge. En Agent schriibt aber nur en chliine Teil vo de Ziit: Meischtens wartet er uf Tool-Ufruäf, list dere Resultat und wartet uf de Mänsch. Mir nämed 50'000 Usgab-Tokens pro Stund aa, Reasoning iigschlosse, was öppe em ene Sibtel devo entspricht. Das isch e unsicheri Arbetsannahm. I de Copilot-Produktionsstudie impliziert d Tabälle pro Schritt rund 36'000 sichtbari Usgab-Tokens pro Stund, während d Gsamttabälle rund 3'750 impliziert (e ungklärti 10-fachi Abwiichig i de Arbet), beides ohni Reasoning&nbsp;<a class="cite" href="#ref-11">[11]</a>. Reasoning-Modell bim agentische Programmiere bruuched typischerwiis 50% bis 90% vo de Usgab-Tokens fürs Reasoning (s 2- bis 10-Fache vo de sichtbare Tokens), während InferenceX-Coding-Traces bi 80'000 bis 140'000 Usgab-Tokens pro Stund liiged. Gegeprobe für en ganze Nutzigstag: Anthropic nännt rund $13 pro Entwicklerin oder Entwickler und aktivem Tag für siin Programmieragent&nbsp;<a class="cite" href="#ref-12">[12]</a>, was nach üsere eigene Umrächnig (je nach Modellmix und Cache-Träfferquote) 31'000 bis 130'000 Usgab-Tokens entspricht; Goldman Sachs modelliert en Softwareentwickligs-Agent mit rund 820'000 Usgab-Tokens pro Tag&nbsp;<a class="cite" href="#ref-9">[9]</a>.</p>
           <p id="why-future-agentTokHour">Gliichi Annahm wie hüt.</p>
           <p id="why-future-shareChat">Üsi Schätzig, und rächt unsicher: 70% vo de Erwerbstätige bruuched bis 2030 KI, und wer kei Agente bruucht, ghört zu de Chat-Nutzende.</p>
           <p id="why-future-sharePower">Üsi Schätzig, und rächt unsicher: rund 60% vo de Lüt, wo i de Informations- und Kommunikationstechnologie schaffed&nbsp;<a class="cite" href="#ref-7">[7]</a>.</p>
@@ -131,7 +130,7 @@ description: E Schätzig vo Hardware, Energie und Kapital, wo d Schwiiz bruucht,
           <p id="why-future-coShare">D Wärt für chliini, mittleri und grossi Firme entspreched de Aateil vo de EU-Unternäme, wo 2025 irgendeini KI-Technologie bruucht händ&nbsp;<a class="cite" href="#ref-15">[15]</a>: Mir nämed aa, dass de Betriib vom ene Always-on-Agent 2030 so verbreitet isch wie d KI-Nutzig i de EU hüt (Schwiizer KOF/BFS-Umfragwärt liiged tüüfer, bi rund 8% für chliini und 34% für grossi Firme). Für Mikrounternäme gits kei Dategrundlag.</p>
           <p id="why-today-agentsPer100">Üsi Schätzig, und rächt unsicher: e Handvoll Agente pro Abteilig, rund zwei pro 100 Beschäftigti. Es git chuum Zahle dezue. E grossi Beratigsfirma mäldet rund 60 Agente pro 100 Mitarbeitendi, wobi die Zahl au interni Suech-Bots und Workflow-Skript umfasst und nöd nur unbeufsichtigti Agente, wo stundelang laufed&nbsp;<a class="cite" href="#ref-16">[16]</a>.</p>
           <p id="why-today-alwaysOnHours">Üsi Schätzig, und rächt unsicher: En Always-on-Agent isch ständig erreichbar, schaffed aber dänn, wänn öppis iigaaht, insgsamt rund vier Stunde am Tag. D Tokens pro Agentestund entspreched em Wärt us Schritt 1. Zum Vergliich: Goldman Sachs rächnet mit rund 23'000 Usgab-Tokens pro Tag für en E-Mail-Agent und rund 820'000 für en Softwareentwickligs-Agent&nbsp;<a class="cite" href="#ref-9">[9]</a>.</p>
-          <p id="why-future-alwaysOnHours">Üsi Schätzig, und rächt unsicher: Bis 2030 schaffed en Always-on-Agent dopplet so lang wie hüt, insgsamt acht Stunde am Tag. I Schritt 4 verteiled mir d Arbet vo de Always-on-Agente gliichmässig über 24 Stunde; fieli si stattdesse nur während em achtstündige Arbetstag aa, würd di benötigti Spitzekapazität hüt um rund 12% und 2030 um rund 4% stiige.</p>
+          <p id="why-future-alwaysOnHours">Üsi Schätzig, und rächt unsicher: Bis 2030 schaffed en Always-on-Agent dopplet so lang wie hüt, insgsamt acht Stunde am Tag. I Schritt 3 verteiled mir d Arbet vo de Always-on-Agente gliichmässig über 24 Stunde; fieli si stattdesse nur während em achtstündige Arbetstag aa, würd di benötigti Spitzekapazität hüt um rund 12% und 2030 um rund 4% stiige.</p>
           <p id="why-future-agentsPer100">Üsi Schätzig, und rächt unsicher: Bis 2030 chunt ein Always-on-Agent uf füf Wüssensarbeitendi. Öppe d Hälfti vo de Erwerbstätige sind Wüssensarbeitendi, was zäh Agente pro 100 Beschäftigti ergit.</p>
         </div>
       </div>
@@ -140,20 +139,14 @@ description: E Schätzig vo Hardware, Energie und Kapital, wo d Schwiiz bruucht,
     <section class="step" id="day">
       <div class="wrap">
         <p class="step-n">Schritt 3</p>
-        <h2>De Token-Bedarf vom ene Tag</h2>
+        <h2>Tages- und Spitzebedarf</h2>
         <div class="prose">
           <p>Beides zämezält ergit de nationali Bedarf pro Arbetstag. Beidi Gsamtwärt beruehed uf de Schätzige us de Schritt 1 und 2 und sind rächt unsicher, de Wärt für 2030 na meh als de hütig. Mit de Standardwärt erzüged Mänsche i beidne Szenarie de Grossteil vo de Tokens und Always-on-Agente de Räscht.</p>
         </div>
         <div id="day-out" class="out"></div>
-      </div>
-    </section>
-
-    <section class="step" id="busy">
-      <div class="wrap">
-        <p class="step-n">Schritt 4</p>
-        <h2>D Spitze vom Tag</h2>
+        <h3 class="sub-h" id="busy">D Spitze vom Tag</h3>
         <div class="prose">
-          <p>Schritt 3 liferet Tokens pro Tag. Als Obergränze für di unmittelbar Bereitstelligskapazität dimensioniered mir d Hardware so, dass si de Momänt vo de höchschte Nachfrag ohni Warteschlange abdeckt. I de Praxis muess Hardware das nöd für jedi Ufgab leischte: Latänzkritischi Aawändige wie Autovervollständigung bim Tippe oder Live-Chat bruuched Priorität, während Agente-Schlaufe im Hindergrund je nach Service-Level-Ziil (SLO) iigreiht, zruggstellt oder i ruehigeri Stunde verschobe wärde chönd. Under däm Vorbehalt übersetzt dä Schritt d Tagessumme i zwei Zahle für d Arbetstagsspitze: wie vil Chats und Agente gliichziitig laufed und wie vil Usgab-Tokens pro Sekunde si zäme bruuched.</p>
+          <p>Als Obergränze für di unmittelbar Bereitstelligskapazität dimensioniered mir d Hardware so, dass si de Momänt vo de höchschte Nachfrag ohni Warteschlange abdeckt. I de Praxis muess Hardware das nöd für jedi Ufgab leischte: Latänzkritischi Aawändige wie Autovervollständigung bim Tippe oder Live-Chat bruuched Priorität, während Agente-Schlaufe im Hindergrund je nach Service-Level-Ziil (SLO) iigreiht, zruggstellt oder i ruehigeri Stunde verschobe wärde chönd. Under däm Vorbehalt übersetzt dä Schritt d Tagessumme i zwei Zahle für d Arbetstagsspitze: wie vil Chats und Agente gliichziitig laufed und wie vil Usgab-Tokens pro Sekunde si zäme bruuched.</p>
           <p>Mir träffed zwei Annahme. Mänsche bruuched KI während em ene Arbetstag vo acht Stunde, und ihri Nutzig verteilt sich gliichmässig druf. Agente, wo länger als acht Stunde laufed, laufed während em ganze Arbetstag und di räschtlich Ziit usserhalb. Always-on-Agente verteiled ihri Arbet gliichmässig über 24 Stunde. D Spitze liit dänn i jedem Momänt vom Arbetstag, wänn d Chats und Agente vo de Mänsche parallel zu de Always-on-Agente laufed. Reale Büroverkehr hät zuedäm Laschtspitze innerhalb vom Tag (typischerwiis s 1.3- bis 2-Fache vom Acht-Stunde-Durchschnitt), und produktivi Flotte bruuched 15% bis 25% Resärve für Redundanz und Wartig; beides wird da nöd dezuegrächnet, sodass ächti Laschtspitze und Redundanz d Kapazität wiiter erhöhe würded, falls de ganz Spitzeverkehr ohni Warteschlange bedient wird.</p>
           <p>Hardware, wo de Arbetstag abdeckt, isch z Nacht nöd voll usglaschtet. Di durchschnittlich Usglaschtig vo de Kapazität entspricht de Tokens vom ene Tag teilt dur d Tokens, wo d Hardware bi Spitzerate i 24 Stunde erzüge würd. De ungnutzti Teil isch das, was en Token-Exporteur verchaufe chönnti oder was Agente bruuche chönnted, wänn ihri Arbet i d Nacht verlageret würd.</p>
         </div>
@@ -172,7 +165,7 @@ description: E Schätzig vo Hardware, Energie und Kapital, wo d Schwiiz bruucht,
 
     <section class="step" id="machines">
       <div class="wrap">
-        <p class="step-n">Schritt 5</p>
+        <p class="step-n">Schritt 4</p>
         <h2>D Maschine</h2>
         <div class="prose">
           <p>I däm Schritt berächned mir, wie vil Hardware nötig isch, zum di maximal Token-Rate z bediene.</p>
@@ -192,11 +185,11 @@ description: E Schätzig vo Hardware, Energie und Kapital, wo d Schwiiz bruucht,
 
     <section class="step" id="power">
       <div class="wrap">
-        <p class="step-n">Schritt 6</p>
+        <p class="step-n">Schritt 5</p>
         <h2>Leischtig und Energie</h2>
         <div class="prose">
-          <p>I däm Schritt berächned mir, wie vil Leischtig d Hardware us Schritt 5 zieht. Mir multipliziered d Aazahl System mit de Leischtig vom ene System, wofür mir d Mitti vo de veröffentlichte Spanni bruuched&nbsp;<a class="cite" href="#ref-20">[20]</a>. Es Rächezäntrum zieht meh Leischtig als siini System, wäge Chüehlig, Stromwandlig und Gebäud. Mir schlönd das als prozäntuale Zueschlag druf, wo Si unde aapasse chönd.</p>
-          <p>Für d Energie nämed mir aa, dass d System rund um d Uhr und s ganz Jahr über under Volllascht laufed. Bi de durchschnittliche Usglaschtig us Schritt 4 würded si weniger zieh.</p>
+          <p>I däm Schritt berächned mir, wie vil Leischtig d Hardware us Schritt 4 zieht. Mir multipliziered d Aazahl System mit de Leischtig vom ene System, wofür mir d Mitti vo de veröffentlichte Spanni bruuched&nbsp;<a class="cite" href="#ref-20">[20]</a>. Es Rächezäntrum zieht meh Leischtig als siini System, wäge Chüehlig, Stromwandlig und Gebäud. Mir schlönd das als prozäntuale Zueschlag druf, wo Si unde aapasse chönd.</p>
+          <p>Für d Energie nämed mir aa, dass d System rund um d Uhr und s ganz Jahr über under Volllascht laufed. Bi de durchschnittliche Usglaschtig us Schritt 3 würded si weniger zieh.</p>
         </div>
         <div class="pair">
           <div class="col"><h3 class="col-h">Hüt</h3><div id="over-today" class="controls"></div></div>
@@ -208,7 +201,7 @@ description: E Schätzig vo Hardware, Energie und Kapital, wo d Schwiiz bruucht,
         </div>
         <h3 class="sub-h">Leischtig und Energie für alli System</h3>
         <div id="power-table" class="out"></div>
-        <p class="note">Jedi Ziile isch e Möglichkeit, de ganz Bedarf z decke: d Aazahl System vo däm Typ sowie d Leischtig und Energie, wo si iischliesslich Zueschlag ziehnd, hüt und 2030. Mit (Schätzig), * und ** markierti Ziile underliiged de i Schritt 5 gnännte Iischränkige.</p>
+        <p class="note">Jedi Ziile isch e Möglichkeit, de ganz Bedarf z decke: d Aazahl System vo däm Typ sowie d Leischtig und Energie, wo si iischliesslich Zueschlag ziehnd, hüt und 2030. Mit (Schätzig), * und ** markierti Ziile underliiged de i Schritt 4 gnännte Iischränkige.</p>
 
         <h3 class="sub-h">Es System i Schwiizer Massstäb</h3>
         <div class="prose">
@@ -225,12 +218,12 @@ description: E Schätzig vo Hardware, Energie und Kapital, wo d Schwiiz bruucht,
 
     <section class="step" id="cost">
       <div class="wrap">
-        <p class="step-n">Schritt 7</p>
+        <p class="step-n">Schritt 6</p>
         <h2>D Rächnig</h2>
         <div class="prose">
           <p>I däm Schritt berächned mir, was d Hardware und ihre Strom choschted.</p>
           <p>Für d Hardware multipliziered mir d Aazahl System mit em Chaufpriis vom ene System, i US-Dollar. D Hersteller veröffentliched kei Lischtepriise. Mir bruuched Priisspanne us Analysteschätzige, Prässebricht und Händleraagebot&nbsp;<a class="cite" href="#ref-25">[25]</a>. <u class="key">Mir bruuched für hüt und für 2030 di gliiche Priise vo 2026. D Priise decked allei d Räche-Racks oder -Nodes ab, ohni Rächezäntrumsbou (typischerwiis $10 Mio. bis $15 Mio. pro MW), Cluster-Netzwärch, Spiicher, Personal oder e Hardware-Abschriibig über 3 bis 5 Jahr.</u></p>
-          <p>Für de Strom multipliziered mir d Energie vom ene Jahr bi Volllascht, iischliesslich em Zueschlag us Schritt 6, mit em unde iigstellte Priis, i Schwiizer Franke.</p>
+          <p>Für de Strom multipliziered mir d Energie vom ene Jahr bi Volllascht, iischliesslich em Zueschlag us Schritt 5, mit em unde iigstellte Priis, i Schwiizer Franke.</p>
         </div>
         <div class="pair">
           <div class="col"><h3 class="col-h">Hüt</h3><div id="cost-today" class="controls"></div></div>
@@ -238,7 +231,7 @@ description: E Schätzig vo Hardware, Energie und Kapital, wo d Schwiiz bruucht,
         </div>
         <h3 class="sub-h" id="cost-table-h">Chöschte zum de gschätzti nationali Bedarf z decke, nach System</h3>
         <div id="cost-table" class="out"></div>
-        <p class="note">Jedi Ziile isch e Möglichkeit, de ganz Bedarf z decke: d Aazahl System vo däm Typ, ihri Aaschaffigschöschte und ihri jährliche Stromchöschte, hüt und 2030. Mit (Schätzig), * und ** markierti Ziile underliiged de i Schritt 5 gnännte Iischränkige.</p>
+        <p class="note">Jedi Ziile isch e Möglichkeit, de ganz Bedarf z decke: d Aazahl System vo däm Typ, ihri Aaschaffigschöschte und ihri jährliche Stromchöschte, hüt und 2030. Mit (Schätzig), * und ** markierti Ziile underliiged de i Schritt 4 gnännte Iischränkige.</p>
         <div id="token-price-note" class="footnotes"></div>
         <div class="why-data" hidden>
           <p id="why-today-price">De Industriestrompriis 2025 für Schwiizer Grossverbruucher über 20 GWh pro Jahr&nbsp;<a class="cite" href="#ref-26">[26]</a>, ohni de Netzzueschlag vo 2.3 Rappe (stromintensivi Rächezäntre händ nach Art. 39 EnG i de Regle Aaspruch uf volli Rückerstattig; mit Zueschlag sinds CHF 0.213). Das isch e konservativi Obergränze: E 500-MW-Aalag am Höchschtspannigsnetz mit Grosshandels- oder PPA-Verträg würd ehnder CHF 0.10 bis 0.14 pro kWh zahle.</p>
@@ -308,7 +301,7 @@ description: E Schätzig vo Hardware, Energie und Kapital, wo d Schwiiz bruucht,
 
         <h3 class="sub-h">Da bruuchti Systemdate</h3>
         <div id="facts"></div>
-        <p class="note">D Aazahl Beschleuniger pro System stammt vo de Hersteller&nbsp;<a class="cite" href="#ref-17">[17]</a>. D Leischtig pro System stammt us OEM- und Analysteaagabe&nbsp;<a class="cite" href="#ref-20">[20]</a>; für de MI355X-Node isch es üsi eigeni Spanni us de vom Hersteller aagäbene 1.4 kW pro Beschleuniger plus Host; fürs Vera-Rubin-Rack bruuched mir de Mittelpunkt vo de OEM-Facility-TDP vo 210 kW (190 kW Max-Q bis 230 kW Max-P), während NVIDIAs DSX-MaxLPS-Entwicklerblog 136 kW als softwaregstüürete Betriibsrahme für Inference aagit (was d Vera-Rubin-Leischtig um 35% sänke würd). De Durchsatz entspricht de Usgab-Tokens pro Sekunde und Chip im InferenceX-"AgentX"-Workload&nbsp;<a class="cite" href="#ref-18">[18]</a>, wo ufzeichneti Sitzige vo Programmieragente abspilt (höchs Iigab-zu-Usgab-Verhältnis mit starchem KV-Caching), bi de i Schritt 5 gwählte Gschwindigkeit pro Nutzendem (90. Perzäntil). Alli Chips vom ene Deployment wärded mitzält, iischliesslich dene, wo für Prefill bruucht wärded.</p>
+        <p class="note">D Aazahl Beschleuniger pro System stammt vo de Hersteller&nbsp;<a class="cite" href="#ref-17">[17]</a>. D Leischtig pro System stammt us OEM- und Analysteaagabe&nbsp;<a class="cite" href="#ref-20">[20]</a>; für de MI355X-Node isch es üsi eigeni Spanni us de vom Hersteller aagäbene 1.4 kW pro Beschleuniger plus Host; fürs Vera-Rubin-Rack bruuched mir de Mittelpunkt vo de OEM-Facility-TDP vo 210 kW (190 kW Max-Q bis 230 kW Max-P), während NVIDIAs DSX-MaxLPS-Entwicklerblog 136 kW als softwaregstüürete Betriibsrahme für Inference aagit (was d Vera-Rubin-Leischtig um 35% sänke würd). De Durchsatz entspricht de Usgab-Tokens pro Sekunde und Chip im InferenceX-"AgentX"-Workload&nbsp;<a class="cite" href="#ref-18">[18]</a>, wo ufzeichneti Sitzige vo Programmieragente abspilt (höchs Iigab-zu-Usgab-Verhältnis mit starchem KV-Caching), bi de i Schritt 4 gwählte Gschwindigkeit pro Nutzendem (90. Perzäntil). Alli Chips vom ene Deployment wärded mitzält, iischliesslich dene, wo für Prefill bruucht wärded.</p>
 
       </div>
     </section>

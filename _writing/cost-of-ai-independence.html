@@ -38,12 +38,11 @@ sitemap: false
           <p>Why Switzerland? First, this is the theatre I operate in. Second, Switzerland has thorough, accessible national statistics that I know. A similar calculus can be applied to any other country, or to Europe as a whole, though likely with larger uncertainty.</p>
           <p>This calculus builds an estimate from the ground up. It starts from configurable assumptions about how many tokens the working population and its companies use. From there it works out what hardware serves them at a usable speed, how much electricity that hardware draws, and what it all costs. The result is an estimate of the hardware, energy, and capital needed for independence at the infrastructure level.</p>
           <p>This independence is limited to where the models run. The calculus <u class="key">assumes that the chips can be bought and that capable models are available</u> to run on them. Who makes the chips and who trains the models is outside its scope. Naturally, a country that depends on others for either is not fully independent.</p>
-          <p>The calculus proceeds in seven steps:</p>
+          <p>The calculus proceeds in six steps:</p>
           <ol class="toc">
             <li><a href="#people">AI-augmented people at work</a>: how many employed people use AI, and how many tokens each of them uses per day.</li>
             <li><a href="#agents">Agents that never clock off</a>: how many always-on agents companies run, and how many tokens they produce.</li>
-            <li><a href="#day">A day's worth of tokens</a>: both added into the national demand per working day.</li>
-            <li><a href="#busy">The peak of the day</a>: the peak token rate, and how many chats and agents run at the same time.</li>
+            <li><a href="#day">Daily and peak demand</a>: national demand per working day, the peak token rate, and how many chats and agents run at the same time.</li>
             <li><a href="#machines">The machines</a>: how much hardware that takes, across today's products and two models.</li>
             <li><a href="#power">Power and energy</a>: the power and energy the hardware draws, set against Swiss energy consumption and production.</li>
             <li><a href="#cost">The bill</a>: the cost of it all.</li>
@@ -98,7 +97,7 @@ sitemap: false
           <p id="why-future-agentParallel">We assume that by 2030 an agent user can leave several agents to work independently, about three at once.</p>
           <p id="why-today-powerParallel">Our guess, and quite uncertain: four agents at once. With eight hours this gives about 1.6 million tokens a day, about twice the 820,000 that Goldman Sachs models for a software development agent&nbsp;<a class="cite" href="#ref-9">[9]</a>.</p>
           <p id="why-future-powerParallel">We assume that by 2030 a power user directs a small team of agents that work independently, about eight at once.</p>
-          <p id="why-today-agentTokHour">At 100 output tokens per second without pause, the default speed in step 5, an agent would produce 360,000 tokens an hour. An agent writes only for a small part of the time: it mostly waits for tool calls, reads their results, and waits for the person. We assume 50,000 output tokens an hour, reasoning included, which is about a seventh of that. This is an uncertain working assumption. In the Copilot production study, the per-turn table implies about 36,000 visible output tokens an hour, while the aggregate table implies about 3,750 (an unresolved 10x discrepancy in the paper), both excluding reasoning&nbsp;<a class="cite" href="#ref-11">[11]</a>. Reasoning models in agentic coding typically spend 50% to 90% of output tokens on reasoning (2 to 10 times visible tokens), while InferenceX coding traces run at 80,000 to 140,000 output tokens an hour. Cross-checks for a whole day of use: Anthropic reports about $13 per developer per active day for its coding agent&nbsp;<a class="cite" href="#ref-12">[12]</a>, which by our own conversion (depending on model mix and cache hit rate) is 31,000 to 130,000 output tokens; Goldman Sachs models a software development agent at about 820,000 output tokens a day&nbsp;<a class="cite" href="#ref-9">[9]</a>.</p>
+          <p id="why-today-agentTokHour">At 100 output tokens per second without pause, the default speed in step 4, an agent would produce 360,000 tokens an hour. An agent writes only for a small part of the time: it mostly waits for tool calls, reads their results, and waits for the person. We assume 50,000 output tokens an hour, reasoning included, which is about a seventh of that. This is an uncertain working assumption. In the Copilot production study, the per-turn table implies about 36,000 visible output tokens an hour, while the aggregate table implies about 3,750 (an unresolved 10x discrepancy in the paper), both excluding reasoning&nbsp;<a class="cite" href="#ref-11">[11]</a>. Reasoning models in agentic coding typically spend 50% to 90% of output tokens on reasoning (2 to 10 times visible tokens), while InferenceX coding traces run at 80,000 to 140,000 output tokens an hour. Cross-checks for a whole day of use: Anthropic reports about $13 per developer per active day for its coding agent&nbsp;<a class="cite" href="#ref-12">[12]</a>, which by our own conversion (depending on model mix and cache hit rate) is 31,000 to 130,000 output tokens; Goldman Sachs models a software development agent at about 820,000 output tokens a day&nbsp;<a class="cite" href="#ref-9">[9]</a>.</p>
           <p id="why-future-agentTokHour">Same assumption as today.</p>
           <p id="why-future-shareChat">Our guess, and quite uncertain: 70% of employed people use AI by 2030, and those who are not agent users are chat users.</p>
           <p id="why-future-sharePower">Our guess, and quite uncertain: about 60% of the people who work in information and communication technology&nbsp;<a class="cite" href="#ref-7">[7]</a>.</p>
@@ -131,7 +130,7 @@ sitemap: false
           <p id="why-future-coShare">The values for small, medium, and large companies are the shares of EU companies that used any AI technology in 2025&nbsp;<a class="cite" href="#ref-15">[15]</a>: we assume that running an always-on agent in 2030 is as common as using AI at all is in the EU today (Swiss KOF/FSO survey baselines are lower, about 8% for small and 34% for large firms). The value for micro companies has no data behind it.</p>
           <p id="why-today-agentsPer100">Our guess, and quite uncertain: a handful of agents per department, about two per 100 employees. Few numbers exist. One large consulting firm reports about 60 agents per 100 staff, though that count includes internal search bots and workflow scripts rather than unattended agents running for hours a day&nbsp;<a class="cite" href="#ref-16">[16]</a>.</p>
           <p id="why-today-alwaysOnHours">Our guess, and quite uncertain: an always-on agent is always available but works when something arrives, about four hours a day in total. The tokens per agent-hour are the ones set in step 1. For comparison, Goldman Sachs counts about 23,000 output tokens a day for an email agent and about 820,000 for a software development agent&nbsp;<a class="cite" href="#ref-9">[9]</a>.</p>
-          <p id="why-future-alwaysOnHours">Our guess, and quite uncertain: by 2030 an always-on agent works twice as long as today, eight hours a day in total. In step 4 we spread always-on work evenly over 24 hours; if it instead arrived only during the eight-hour working day, peak capacity would rise by about 12% today and 4% in 2030.</p>
+          <p id="why-future-alwaysOnHours">Our guess, and quite uncertain: by 2030 an always-on agent works twice as long as today, eight hours a day in total. In step 3 we spread always-on work evenly over 24 hours; if it instead arrived only during the eight-hour working day, peak capacity would rise by about 12% today and 4% in 2030.</p>
           <p id="why-future-agentsPer100">Our guess, and quite uncertain: by 2030 there is one always-on agent for every five knowledge workers. About half of the employed are knowledge workers, which gives ten agents per 100 employees.</p>
         </div>
       </div>
@@ -140,20 +139,14 @@ sitemap: false
     <section class="step" id="day">
       <div class="wrap">
         <p class="step-n">Step 3</p>
-        <h2>A day's worth of tokens</h2>
+        <h2>Daily and peak demand</h2>
         <div class="prose">
           <p>Adding the two together gives the national demand per working day. Both totals rest on the guesses made in steps 1 and 2 and are quite uncertain, the 2030 total more so than today's. With the defaults, people would produce most of the tokens in both scenarios, and always-on agents the rest.</p>
         </div>
         <div id="day-out" class="out"></div>
-      </div>
-    </section>
-
-    <section class="step" id="busy">
-      <div class="wrap">
-        <p class="step-n">Step 4</p>
-        <h2>The peak of the day</h2>
+        <h3 class="sub-h" id="busy">The peak of the day</h3>
         <div class="prose">
-          <p>Step 3 gives tokens per day. As an upper bound on immediate serving capacity, we size the hardware to cover the moment of highest demand without queueing. In practice, hardware does not have to do that for every task: latency-sensitive uses such as typing autocomplete or live chat need priority, whereas background agent loops can be queued, deprioritised, or shifted into quieter hours depending on the service level objective. With that caveat, this step turns the daily totals into two numbers for the working-day peak: how many chats and agents run at the same time, and how many output tokens per second they need together.</p>
+          <p>As an upper bound on immediate serving capacity, we size the hardware to cover the moment of highest demand without queueing. In practice, hardware does not have to do that for every task: latency-sensitive uses such as typing autocomplete or live chat need priority, whereas background agent loops can be queued, deprioritised, or shifted into quieter hours depending on the service level objective. With that caveat, this step turns the daily totals into two numbers for the working-day peak: how many chats and agents run at the same time, and how many output tokens per second they need together.</p>
           <p>We make two assumptions. People use AI during a working day of eight hours, and their use is spread evenly over it. Agents that run longer than eight hours run through the whole working day and the rest outside it. Always-on agents spread their work evenly over 24 hours. The peak is then any moment of the working day, when the chats and agents of people run next to the always-on agents. Real office traffic also has intra-day bursts (typically 1.3 to 2 times the eight-hour average) and production fleets need 15% to 25% headroom for redundancy and maintenance, neither of which is added here, so if all peak traffic were served unqueued, real bursts and redundancy would push capacity higher.</p>
           <p>Hardware that covers the working day is not fully used at night. The average use of the capacity is the tokens of one day divided by the tokens the hardware would produce at the peak rate for 24 hours. The unused part is what a token exporter could sell, or what agents could use if their work were moved to the night.</p>
         </div>
@@ -172,7 +165,7 @@ sitemap: false
 
     <section class="step" id="machines">
       <div class="wrap">
-        <p class="step-n">Step 5</p>
+        <p class="step-n">Step 4</p>
         <h2>The machines</h2>
         <div class="prose">
           <p>In this step we compute how much hardware is needed to serve the peak token rate.</p>
@@ -192,11 +185,11 @@ sitemap: false
 
     <section class="step" id="power">
       <div class="wrap">
-        <p class="step-n">Step 6</p>
+        <p class="step-n">Step 5</p>
         <h2>Power and energy</h2>
         <div class="prose">
-          <p>In this step we compute how much power the hardware from step 5 draws. We multiply the number of systems by the power of one system, for which we use the middle of its published range&nbsp;<a class="cite" href="#ref-20">[20]</a>. A data centre draws more than its systems, because of cooling, power conversion, and the building. We add this as an overhead in per cent, which you can change below.</p>
-          <p>For the energy we assume that the systems run at full power all day and all year. At the average use of the capacity from step 4, they would draw less.</p>
+          <p>In this step we compute how much power the hardware from step 4 draws. We multiply the number of systems by the power of one system, for which we use the middle of its published range&nbsp;<a class="cite" href="#ref-20">[20]</a>. A data centre draws more than its systems, because of cooling, power conversion, and the building. We add this as an overhead in per cent, which you can change below.</p>
+          <p>For the energy we assume that the systems run at full power all day and all year. At the average use of the capacity from step 3, they would draw less.</p>
         </div>
         <div class="pair">
           <div class="col"><h3 class="col-h">Today</h3><div id="over-today" class="controls"></div></div>
@@ -208,7 +201,7 @@ sitemap: false
         </div>
         <h3 class="sub-h">Power and energy for all systems</h3>
         <div id="power-table" class="out"></div>
-        <p class="note">Each row is one way to serve the whole demand: the number of systems of that type, and the power and energy they draw including the overhead, today and in 2030. Rows marked (estimate), * and ** carry the caveats given in step 5.</p>
+        <p class="note">Each row is one way to serve the whole demand: the number of systems of that type, and the power and energy they draw including the overhead, today and in 2030. Rows marked (estimate), * and ** carry the caveats given in step 4.</p>
 
         <h3 class="sub-h">One system in Swiss terms</h3>
         <div class="prose">
@@ -225,12 +218,12 @@ sitemap: false
 
     <section class="step" id="cost">
       <div class="wrap">
-        <p class="step-n">Step 7</p>
+        <p class="step-n">Step 6</p>
         <h2>The bill</h2>
         <div class="prose">
           <p>In this step we compute what the hardware and its electricity cost.</p>
           <p>For the hardware, we multiply the number of systems by the purchase price of one system, in US dollars. Vendors publish no list prices. We use price ranges from analyst estimates, press reports, and reseller listings&nbsp;<a class="cite" href="#ref-25">[25]</a>. <u class="key">We use the same 2026 prices for today and for 2030. The prices cover the compute racks or nodes alone, without data centre buildout (typically $10M to $15M per MW), cluster networking, storage, staffing, or 3 to 5 year hardware depreciation.</u></p>
-          <p>For the electricity, we multiply the energy of one year at full power, including the overhead from step 6, by the price below, in Swiss francs.</p>
+          <p>For the electricity, we multiply the energy of one year at full power, including the overhead from step 5, by the price below, in Swiss francs.</p>
         </div>
         <div class="pair">
           <div class="col"><h3 class="col-h">Today</h3><div id="cost-today" class="controls"></div></div>
@@ -238,7 +231,7 @@ sitemap: false
         </div>
         <h3 class="sub-h" id="cost-table-h">Cost to serve the estimated national demand, by system</h3>
         <div id="cost-table" class="out"></div>
-        <p class="note">Each row is one way to serve the whole demand: the number of systems of that type, what they cost to buy, and what their electricity costs per year, today and in 2030. Rows marked (estimate), * and ** carry the caveats given in step 5.</p>
+        <p class="note">Each row is one way to serve the whole demand: the number of systems of that type, what they cost to buy, and what their electricity costs per year, today and in 2030. Rows marked (estimate), * and ** carry the caveats given in step 4.</p>
         <div id="token-price-note" class="footnotes"></div>
         <div class="why-data" hidden>
           <p id="why-today-price">The 2025 industrial price for Swiss consumers above 20 GWh a year&nbsp;<a class="cite" href="#ref-26">[26]</a>, without the renewable surcharge of 2.3 centimes (electricity-intensive data centres generally qualify for a full refund under Art. 39 EnG; with the surcharge it is CHF 0.213). This is a conservative upper bound: a 500 MW facility connected to the high-voltage transmission grid on wholesale or PPA contracts would likely pay closer to CHF 0.10 to 0.14 per kWh.</p>
@@ -308,7 +301,7 @@ sitemap: false
 
         <h3 class="sub-h">System data used here</h3>
         <div id="facts"></div>
-        <p class="note">Accelerators per system are from the vendors&nbsp;<a class="cite" href="#ref-17">[17]</a>. Power per system is from OEM and analyst specifications&nbsp;<a class="cite" href="#ref-20">[20]</a>; for the MI355X node it is our own range, from the 1.4 kW per accelerator that the vendor states plus the host; for the Vera Rubin rack we use the OEM facility TDP midpoint of 210 kW (190 kW Max-Q to 230 kW Max-P), whereas NVIDIA's DSX MaxLPS developer blog gives 136 kW as a software-managed inference operational envelope (which would cut Vera Rubin power by 35%). Throughput is output tokens per second per chip on the InferenceX "AgentX" workload&nbsp;<a class="cite" href="#ref-18">[18]</a>, which replays recorded coding-agent sessions (high input-to-output ratio with heavy KV caching), at the speed per user chosen in step 5 (90th percentile). All chips in a deployment are counted, including those used for prefill.</p>
+        <p class="note">Accelerators per system are from the vendors&nbsp;<a class="cite" href="#ref-17">[17]</a>. Power per system is from OEM and analyst specifications&nbsp;<a class="cite" href="#ref-20">[20]</a>; for the MI355X node it is our own range, from the 1.4 kW per accelerator that the vendor states plus the host; for the Vera Rubin rack we use the OEM facility TDP midpoint of 210 kW (190 kW Max-Q to 230 kW Max-P), whereas NVIDIA's DSX MaxLPS developer blog gives 136 kW as a software-managed inference operational envelope (which would cut Vera Rubin power by 35%). Throughput is output tokens per second per chip on the InferenceX "AgentX" workload&nbsp;<a class="cite" href="#ref-18">[18]</a>, which replays recorded coding-agent sessions (high input-to-output ratio with heavy KV caching), at the speed per user chosen in step 4 (90th percentile). All chips in a deployment are counted, including those used for prefill.</p>
 
       </div>
     </section>

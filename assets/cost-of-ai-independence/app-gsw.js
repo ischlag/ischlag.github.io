@@ -671,17 +671,17 @@
         { label: "2030", value: rb.hardware, text: range(rb.hardware, usd), cls: "b-future" },
         { label: "Gotthard-Basistunnel" + cite("gotthard"), value: S.gotthardUSD, text: "rund " + usd(S.gotthardUSD) + " (CHF 12.2 Mrd.)", cls: "b-fix" }
       ], hMax, "short") +
-      '<p class="note">' + esc(sys.label) + " " + unitName(sys.unit, true) + " für es Modell vo de Grössi vo " + esc(mod.label) + " bi " + a.speed + ' Tokens pro Sekunde und Nutzendem (ändere i <a href="#power">Schritt 6</a>). Graui Balke sind Schwiizer Vergliichswärt.</p></div>';
+      '<p class="note">' + esc(sys.label) + " " + unitName(sys.unit, true) + " für es Modell vo de Grössi vo " + esc(mod.label) + " bi " + a.speed + ' Tokens pro Sekunde und Nutzendem (ändere i <a href="#power">Schritt 5</a>). Graui Balke sind Schwiizer Vergliichswärt.</p></div>';
   }
 
-  // The practical conclusion: follows the selected system and model from step 6.
+  // The practical conclusion: follows the selected system and model from step 5.
   function conclusionHtml(a, b) {
     var sys = M.SYSTEMS[ref.sys], mod = M.MODELS[ref.model];
     var ra = refRow(a), rb = refRow(b);
     var firstPara;
     if (!ra.totalMW || !rb.totalMW) {
       firstPara = "<p><strong>Was es brucht, zum de Schwiizer Bedarf z decke.</strong> " + esc(sys.label) + " " + unitName(sys.unit, true) + " für es Modell vo de Grössi vo " + esc(mod.label) +
-        ' sind uf InferenceX nöd gmässe worde. Wäled Si i <a href="#power">Schritt 6</a> es anders System oder Modell, zum da d Hardware- und Energiezahle z gseh.</p>';
+        ' sind uf InferenceX nöd gmässe worde. Wäled Si i <a href="#power">Schritt 5</a> es anders System oder Modell, zum da d Hardware- und Energiezahle z gseh.</p>';
     } else {
       var cb = M.context(rb.totalMW[1]);
       function units(r) { return "rund " + range(r.systems, sig3) + " " + unitName(sys.unit, !(r.systems[1] === 1)); }
@@ -721,7 +721,7 @@
       h += '<tr><th scope="row">' + esc(s.label) + " " + unitName(s.unit, false) + "</th><td>" + cell(s, "kimi") + "</td><td>" + cell(s, "flash") + "</td></tr>";
     });
     return h + "</tbody></table></div>" +
-      '<p class="note">Nöischts System zerscht. Nur d Leischtig vo de System, ohni Zueschlag. Markierige wie i Schritt 5: (Schätzig) isch üsi eigeni Schätzig, * erreicht d Gschwindigkeit nöd, ** isch nöd gmässe worde.</p>';
+      '<p class="note">Nöischts System zerscht. Nur d Leischtig vo de System, ohni Zueschlag. Markierige wie i Schritt 4: (Schätzig) isch üsi eigeni Schätzig, * erreicht d Gschwindigkeit nöd, ** isch nöd gmässe worde.</p>';
   }
 
   // Ballpark all-in price per 1M output tokens for the selected system and model

@@ -663,17 +663,17 @@
         { label: "2030", value: rb.hardware, text: range(rb.hardware, usd), cls: "b-future" },
         { label: "Galleria di base del San Gottardo" + cite("gotthard"), value: S.gotthardUSD, text: "circa " + usd(S.gotthardUSD) + " (CHF 12,2 mld)", cls: "b-fix" }
       ], hMax, "short") +
-      '<p class="note">' + unitPlur(sys) + " " + esc(sys.label) + " con un modello delle dimensioni di " + esc(mod.label) + " a " + a.speed + ' token al secondo per utente (modificabile nel <a href="#power">passo 6</a>). Le barre grigie sono valori di riferimento svizzeri.</p></div>';
+      '<p class="note">' + unitPlur(sys) + " " + esc(sys.label) + " con un modello delle dimensioni di " + esc(mod.label) + " a " + a.speed + ' token al secondo per utente (modificabile nel <a href="#power">passo 5</a>). Le barre grigie sono valori di riferimento svizzeri.</p></div>';
   }
 
-  // Conclusione pratica: segue il sistema e il modello selezionati nel passo 6.
+  // Conclusione pratica: segue il sistema e il modello selezionati nel passo 5.
   function conclusionHtml(a, b) {
     var sys = M.SYSTEMS[ref.sys], mod = M.MODELS[ref.model];
     var ra = refRow(a), rb = refRow(b);
     var firstPara;
     if (!ra.totalMW || !rb.totalMW) {
       firstPara = "<p><strong>Cosa serve per coprire la domanda svizzera.</strong> I " + unitPlur(sys) + " " + esc(sys.label) + " con un modello delle dimensioni di " + esc(mod.label) +
-        ' non sono stati misurati su InferenceX. Seleziona un altro sistema o modello nel <a href="#power">passo 6</a> per vedere qui le cifre di hardware ed energia.</p>';
+        ' non sono stati misurati su InferenceX. Seleziona un altro sistema o modello nel <a href="#power">passo 5</a> per vedere qui le cifre di hardware ed energia.</p>';
     } else {
       var cb = M.context(rb.totalMW[1]);
       function units(r) { return "circa " + range(r.systems, sig3) + " " + unitWord(sys, r); }
@@ -708,7 +708,7 @@
       h += '<tr><th scope="row">' + esc(s.label) + " (" + unitSing(s) + ")</th><td>" + cell(s, "kimi") + "</td><td>" + cell(s, "flash") + "</td></tr>";
     });
     return h + "</tbody></table></div>" +
-      '<p class="note">Sistema più recente per primo. Solo potenza dei sistemi, senza sovraccarico. Simboli come nel passo 5: (stima) è una nostra stima, * non raggiunge la velocità, ** non è stato misurato.</p>';
+      '<p class="note">Sistema più recente per primo. Solo potenza dei sistemi, senza sovraccarico. Simboli come nel passo 4: (stima) è una nostra stima, * non raggiunge la velocità, ** non è stato misurato.</p>';
   }
 
   // Prezzo indicativo tutto incluso per 1 milione di token in uscita per il sistema e modello selezionati.

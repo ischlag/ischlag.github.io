@@ -639,17 +639,17 @@
         { label: "2030", value: rb.hardware, text: range(rb.hardware, usd), cls: "b-future" },
         { label: "Gotthard Base Tunnel" + cite("gotthard"), value: S.gotthardUSD, text: "about " + usd(S.gotthardUSD) + " (CHF 12.2B)", cls: "b-fix" }
       ], hMax, "short") +
-      '<p class="note">' + esc(sys.label) + " " + sys.unit + "s serving a " + esc(mod.label) + "-sized model at " + a.speed + ' tokens per second per user (change in <a href="#power">step 6</a>). Grey bars are Swiss reference values.</p></div>';
+      '<p class="note">' + esc(sys.label) + " " + sys.unit + "s serving a " + esc(mod.label) + "-sized model at " + a.speed + ' tokens per second per user (change in <a href="#power">step 5</a>). Grey bars are Swiss reference values.</p></div>';
   }
 
-  // The practical conclusion: follows the selected system and model from step 6.
+  // The practical conclusion: follows the selected system and model from step 5.
   function conclusionHtml(a, b) {
     var sys = M.SYSTEMS[ref.sys], mod = M.MODELS[ref.model];
     var ra = refRow(a), rb = refRow(b);
     var firstPara;
     if (!ra.totalMW || !rb.totalMW) {
       firstPara = "<p><strong>What it takes to serve Swiss demand.</strong> " + esc(sys.label) + " " + sys.unit + "s serving a " + esc(mod.label) + "-sized model" +
-        ' were not measured on InferenceX. Select another system or model in <a href="#power">step 6</a> to see the hardware and energy figures here.</p>';
+        ' were not measured on InferenceX. Select another system or model in <a href="#power">step 5</a> to see the hardware and energy figures here.</p>';
     } else {
       var cb = M.context(rb.totalMW[1]);
       function units(r) { return "about " + range(r.systems, sig3) + " " + sys.unit + (r.systems[1] === 1 ? "" : "s"); }
@@ -684,7 +684,7 @@
       h += '<tr><th scope="row">' + esc(s.label) + " " + s.unit + "</th><td>" + cell(s, "kimi") + "</td><td>" + cell(s, "flash") + "</td></tr>";
     });
     return h + "</tbody></table></div>" +
-      '<p class="note">Newest system first. Power of the systems only, without the overhead. Marks as in step 5: (estimate) is our own estimate, * does not reach the speed, ** was not measured.</p>';
+      '<p class="note">Newest system first. Power of the systems only, without the overhead. Marks as in step 4: (estimate) is our own estimate, * does not reach the speed, ** was not measured.</p>';
   }
 
   // Ballpark all-in price per 1M output tokens for the selected system and model

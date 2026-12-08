@@ -38,12 +38,11 @@ description: Une estimation du matériel, de l'énergie et du capital dont la Su
           <p>Pourquoi la Suisse ? Premièrement, c'est le cadre dans lequel j'évolue. Deuxièmement, la Suisse dispose de statistiques nationales complètes et accessibles que je connais. Un calcul similaire peut être appliqué à n'importe quel autre pays, ou à l'Europe dans son ensemble, mais probablement avec une plus grande incertitude.</p>
           <p>Ce calcul construit une estimation à partir de la base. Il part d'hypothèses configurables sur le nombre de tokens utilisés par la population active et ses entreprises. À partir de là, il détermine quel matériel permet de les servir à une vitesse utilisable, quelle quantité d'électricité ce matériel consomme et combien le tout coûte. Le résultat est une estimation du matériel, de l'énergie et du capital nécessaires à l'indépendance au niveau de l'infrastructure.</p>
           <p>Cette indépendance se limite à l'endroit où les modèles s'exécutent. Le calcul <u class="key">suppose que les puces peuvent être achetées et que des modèles performants sont disponibles</u> pour y fonctionner. Qui fabrique les puces et qui entraîne les modèles sort de son champ. Naturellement, un pays qui dépend d'autres pour l'un ou l'autre n'est pas totalement indépendant.</p>
-          <p>Le calcul se déroule en sept étapes :</p>
+          <p>Le calcul se déroule en six étapes :</p>
           <ol class="toc">
             <li><a href="#people">Les personnes augmentées par l'IA au travail</a> : combien de personnes actives utilisent l'IA et combien de tokens chacune consomme par jour.</li>
             <li><a href="#agents">Des agents qui ne débauchent jamais</a> : combien d'agents permanents les entreprises exploitent et combien de tokens ils produisent.</li>
-            <li><a href="#day">Une journée de tokens</a> : l'addition des deux pour obtenir la demande nationale par jour ouvré.</li>
-            <li><a href="#busy">Le pic de la journée</a> : le débit de pointe en tokens et le nombre de chats et d'agents actifs en même temps.</li>
+            <li><a href="#day">Demande quotidienne et pic</a> : la demande nationale par jour ouvré, le débit de pointe en tokens et le nombre de chats et d'agents actifs en même temps.</li>
             <li><a href="#machines">Les machines</a> : la quantité de matériel nécessaire, pour les produits actuels et deux modèles.</li>
             <li><a href="#power">Puissance et énergie</a> : la puissance et l'énergie consommées par le matériel, comparées à la consommation et à la production suisses d'énergie.</li>
             <li><a href="#cost">La facture</a> : le coût de l'ensemble.</li>
@@ -98,7 +97,7 @@ description: Une estimation du matériel, de l'énergie et du capital dont la Su
           <p id="why-future-agentParallel">Nous supposons que d'ici 2030, un utilisateur d'agents peut laisser plusieurs agents travailler de manière autonome, environ trois à la fois.</p>
           <p id="why-today-powerParallel">Notre estimation, assez incertaine : quatre agents à la fois. Sur huit heures, cela donne environ 1,6 million de tokens par jour, soit environ le double des 820 000 que Goldman Sachs modélise pour un agent de développement logiciel&nbsp;<a class="cite" href="#ref-9">[9]</a>.</p>
           <p id="why-future-powerParallel">Nous supposons que d'ici 2030, un utilisateur intensif dirige une petite équipe d'agents travaillant de manière autonome, environ huit à la fois.</p>
-          <p id="why-today-agentTokHour">À 100 tokens de sortie par seconde sans pause, la vitesse par défaut de l'étape 5, un agent produirait 360 000 tokens par heure. Un agent n'écrit que pendant une petite fraction du temps : il attend surtout les appels d'outils, lit leurs résultats et attend la personne. Nous supposons 50 000 tokens de sortie par heure, raisonnement inclus, soit environ un septième de ce maximum. Il s'agit d'une hypothèse de travail incertaine. Dans l'étude en production sur Copilot, le tableau par tour implique environ 36 000 tokens de sortie visibles par heure, tandis que le tableau agrégé implique environ 3 750 (un écart d'un facteur 10 non résolu dans l'article), tous deux hors raisonnement&nbsp;<a class="cite" href="#ref-11">[11]</a>. Les modèles de raisonnement en programmation agentique consacrent généralement 50 % à 90 % des tokens de sortie au raisonnement (2 à 10 fois les tokens visibles), tandis que les traces de code InferenceX tournent entre 80 000 et 140 000 tokens de sortie par heure. Vérifications croisées pour une journée complète d'utilisation : Anthropic indique environ 13 $ par développeur et par jour actif pour son agent de programmation&nbsp;<a class="cite" href="#ref-12">[12]</a>, ce qui, selon notre propre conversion (selon la répartition des modèles et le taux de succès du cache), représente 31 000 à 130 000 tokens de sortie ; Goldman Sachs modélise un agent de développement logiciel à environ 820 000 tokens de sortie par jour&nbsp;<a class="cite" href="#ref-9">[9]</a>.</p>
+          <p id="why-today-agentTokHour">À 100 tokens de sortie par seconde sans pause, la vitesse par défaut de l'étape 4, un agent produirait 360 000 tokens par heure. Un agent n'écrit que pendant une petite fraction du temps : il attend surtout les appels d'outils, lit leurs résultats et attend la personne. Nous supposons 50 000 tokens de sortie par heure, raisonnement inclus, soit environ un septième de ce maximum. Il s'agit d'une hypothèse de travail incertaine. Dans l'étude en production sur Copilot, le tableau par tour implique environ 36 000 tokens de sortie visibles par heure, tandis que le tableau agrégé implique environ 3 750 (un écart d'un facteur 10 non résolu dans l'article), tous deux hors raisonnement&nbsp;<a class="cite" href="#ref-11">[11]</a>. Les modèles de raisonnement en programmation agentique consacrent généralement 50 % à 90 % des tokens de sortie au raisonnement (2 à 10 fois les tokens visibles), tandis que les traces de code InferenceX tournent entre 80 000 et 140 000 tokens de sortie par heure. Vérifications croisées pour une journée complète d'utilisation : Anthropic indique environ 13 $ par développeur et par jour actif pour son agent de programmation&nbsp;<a class="cite" href="#ref-12">[12]</a>, ce qui, selon notre propre conversion (selon la répartition des modèles et le taux de succès du cache), représente 31 000 à 130 000 tokens de sortie ; Goldman Sachs modélise un agent de développement logiciel à environ 820 000 tokens de sortie par jour&nbsp;<a class="cite" href="#ref-9">[9]</a>.</p>
           <p id="why-future-agentTokHour">Même hypothèse qu'aujourd'hui.</p>
           <p id="why-future-shareChat">Notre estimation, assez incertaine : 70 % des personnes actives occupées utilisent l'IA d'ici 2030, et celles qui ne sont pas des utilisateurs d'agents sont des utilisateurs de chat.</p>
           <p id="why-future-sharePower">Notre estimation, assez incertaine : environ 60 % des personnes travaillant dans les technologies de l'information et de la communication&nbsp;<a class="cite" href="#ref-7">[7]</a>.</p>
@@ -131,7 +130,7 @@ description: Une estimation du matériel, de l'énergie et du capital dont la Su
           <p id="why-future-coShare">Les valeurs pour les petites, moyennes et grandes entreprises sont les parts d'entreprises de l'UE qui utilisaient une technologie d'IA quelconque en 2025&nbsp;<a class="cite" href="#ref-15">[15]</a> : nous supposons qu'exploiter un agent permanent en 2030 sera aussi répandu que l'est aujourd'hui l'usage de l'IA en général dans l'UE (les références suisses KOF/OFS sont plus basses, environ 8 % pour les petites et 34 % pour les grandes entreprises). La valeur pour les micro-entreprises ne repose sur aucune donnée.</p>
           <p id="why-today-agentsPer100">Notre estimation, assez incertaine : une poignée d'agents par département, environ deux pour 100 employés. Peu de chiffres existent. Un grand cabinet de conseil déclare environ 60 agents pour 100 collaborateurs, mais ce chiffre inclut des robots de recherche internes et des scripts de flux de travail plutôt que des agents autonomes tournant plusieurs heures par jour&nbsp;<a class="cite" href="#ref-16">[16]</a>.</p>
           <p id="why-today-alwaysOnHours">Notre estimation, assez incertaine : un agent permanent est toujours disponible mais travaille quand quelque chose arrive, environ quatre heures par jour au total. Les tokens par heure-agent sont ceux fixés à l'étape 1. À titre de comparaison, Goldman Sachs compte environ 23 000 tokens de sortie par jour pour un agent de messagerie et environ 820 000 pour un agent de développement logiciel&nbsp;<a class="cite" href="#ref-9">[9]</a>.</p>
-          <p id="why-future-alwaysOnHours">Notre estimation, assez incertaine : d'ici 2030, un agent permanent travaille deux fois plus longtemps qu'aujourd'hui, soit huit heures par jour au total. À l'étape 4, nous répartissons le travail permanent uniformément sur 24 heures ; s'il n'arrivait que pendant la journée de travail de huit heures, la capacité de pointe augmenterait d'environ 12 % aujourd'hui et 4 % en 2030.</p>
+          <p id="why-future-alwaysOnHours">Notre estimation, assez incertaine : d'ici 2030, un agent permanent travaille deux fois plus longtemps qu'aujourd'hui, soit huit heures par jour au total. À l'étape 3, nous répartissons le travail permanent uniformément sur 24 heures ; s'il n'arrivait que pendant la journée de travail de huit heures, la capacité de pointe augmenterait d'environ 12 % aujourd'hui et 4 % en 2030.</p>
           <p id="why-future-agentsPer100">Notre estimation, assez incertaine : d'ici 2030, il y a un agent permanent pour cinq travailleurs du savoir. Environ la moitié des actifs occupés sont des travailleurs du savoir, ce qui donne dix agents pour 100 employés.</p>
         </div>
       </div>
@@ -140,20 +139,14 @@ description: Une estimation du matériel, de l'énergie et du capital dont la Su
     <section class="step" id="day">
       <div class="wrap">
         <p class="step-n">Étape 3</p>
-        <h2>Une journée de tokens</h2>
+        <h2>Demande quotidienne et pic</h2>
         <div class="prose">
           <p>En additionnant les deux, on obtient la demande nationale par jour ouvré. Les deux totaux reposent sur les estimations faites aux étapes 1 et 2 et sont assez incertains, celui de 2030 plus encore que celui d'aujourd'hui. Avec les valeurs par défaut, les personnes produiraient la majeure partie des tokens dans les deux scénarios, et les agents permanents le reste.</p>
         </div>
         <div id="day-out" class="out"></div>
-      </div>
-    </section>
-
-    <section class="step" id="busy">
-      <div class="wrap">
-        <p class="step-n">Étape 4</p>
-        <h2>Le pic de la journée</h2>
+        <h3 class="sub-h" id="busy">Le pic de la journée</h3>
         <div class="prose">
-          <p>L'étape 3 donne des tokens par jour. Pour fixer une borne supérieure à la capacité de service immédiate, nous dimensionnons le matériel afin qu'il couvre le moment de plus forte demande sans mise en file d'attente. En pratique, le matériel n'a pas à le faire pour chaque tâche : les usages très sensibles à la latence, comme la saisie semi-automatique ou le chat en direct, doivent avoir la priorité, tandis que les boucles d'agents en arrière-plan peuvent être mises en file, dépriorisées ou décalées vers des heures plus calmes selon l'objectif de niveau de service (SLO). Sous cette réserve, cette étape convertit les totaux quotidiens en deux chiffres pour le pic de la journée de travail : le nombre de chats et d'agents qui tournent en même temps, et le nombre de tokens de sortie par seconde dont ils ont besoin ensemble.</p>
+          <p>Pour fixer une borne supérieure à la capacité de service immédiate, nous dimensionnons le matériel afin qu'il couvre le moment de plus forte demande sans mise en file d'attente. En pratique, le matériel n'a pas à le faire pour chaque tâche : les usages très sensibles à la latence, comme la saisie semi-automatique ou le chat en direct, doivent avoir la priorité, tandis que les boucles d'agents en arrière-plan peuvent être mises en file, dépriorisées ou décalées vers des heures plus calmes selon l'objectif de niveau de service (SLO). Sous cette réserve, cette étape convertit les totaux quotidiens en deux chiffres pour le pic de la journée de travail : le nombre de chats et d'agents qui tournent en même temps, et le nombre de tokens de sortie par seconde dont ils ont besoin ensemble.</p>
           <p>Nous faisons deux hypothèses. Les personnes utilisent l'IA pendant une journée de travail de huit heures, et leur usage est réparti uniformément sur cette durée. Les agents qui tournent plus de huit heures fonctionnent pendant toute la journée de travail et le reste en dehors. Les agents permanents répartissent leur travail uniformément sur 24 heures. Le pic correspond alors à n'importe quel instant de la journée de travail, lorsque les chats et agents des personnes tournent aux côtés des agents permanents. Le trafic réel de bureau comporte aussi des pointes intrajournalières (généralement de 1,3 à 2 fois la moyenne sur huit heures) et les parcs en production nécessitent 15 % à 25 % de marge pour la redondance et la maintenance ; aucun de ces facteurs n'est ajouté ici, de sorte que si tout le trafic de pointe était servi sans file d'attente, les pointes réelles et la redondance augmenteraient encore la capacité requise.</p>
           <p>Le matériel qui couvre la journée de travail n'est pas pleinement utilisé la nuit. L'utilisation moyenne de la capacité est égale aux tokens d'une journée divisés par les tokens que le matériel produirait au débit de pointe pendant 24 heures. La part inutilisée correspond à ce qu'un exportateur de tokens pourrait vendre, ou à ce que des agents pourraient exploiter si leur travail était décalé vers la nuit.</p>
         </div>
@@ -172,7 +165,7 @@ description: Une estimation du matériel, de l'énergie et du capital dont la Su
 
     <section class="step" id="machines">
       <div class="wrap">
-        <p class="step-n">Étape 5</p>
+        <p class="step-n">Étape 4</p>
         <h2>Les machines</h2>
         <div class="prose">
           <p>Dans cette étape, nous calculons la quantité de matériel nécessaire pour servir le débit de pointe en tokens.</p>
@@ -192,11 +185,11 @@ description: Une estimation du matériel, de l'énergie et du capital dont la Su
 
     <section class="step" id="power">
       <div class="wrap">
-        <p class="step-n">Étape 6</p>
+        <p class="step-n">Étape 5</p>
         <h2>Puissance et énergie</h2>
         <div class="prose">
-          <p>Dans cette étape, nous calculons la puissance électrique appelée par le matériel de l'étape 5. Nous multiplions le nombre de systèmes par la puissance d'un système, pour laquelle nous utilisons le milieu de sa fourchette publiée&nbsp;<a class="cite" href="#ref-20">[20]</a>. Un centre de données consomme davantage que ses seuls systèmes, en raison du refroidissement, de la conversion électrique et du bâtiment. Nous ajoutons cela sous forme d'un surcoût énergétique en pourcentage, que vous pouvez modifier ci-dessous.</p>
-          <p>Pour l'énergie, nous supposons que les systèmes fonctionnent à pleine puissance toute la journée et toute l'année. Au taux d'utilisation moyen de la capacité de l'étape 4, ils consommeraient moins.</p>
+          <p>Dans cette étape, nous calculons la puissance électrique appelée par le matériel de l'étape 4. Nous multiplions le nombre de systèmes par la puissance d'un système, pour laquelle nous utilisons le milieu de sa fourchette publiée&nbsp;<a class="cite" href="#ref-20">[20]</a>. Un centre de données consomme davantage que ses seuls systèmes, en raison du refroidissement, de la conversion électrique et du bâtiment. Nous ajoutons cela sous forme d'un surcoût énergétique en pourcentage, que vous pouvez modifier ci-dessous.</p>
+          <p>Pour l'énergie, nous supposons que les systèmes fonctionnent à pleine puissance toute la journée et toute l'année. Au taux d'utilisation moyen de la capacité de l'étape 3, ils consommeraient moins.</p>
         </div>
         <div class="pair">
           <div class="col"><h3 class="col-h">Aujourd'hui</h3><div id="over-today" class="controls"></div></div>
@@ -208,7 +201,7 @@ description: Une estimation du matériel, de l'énergie et du capital dont la Su
         </div>
         <h3 class="sub-h">Puissance et énergie pour tous les systèmes</h3>
         <div id="power-table" class="out"></div>
-        <p class="note">Chaque ligne est une manière de couvrir toute la demande : le nombre de systèmes de ce type, ainsi que la puissance et l'énergie qu'ils consomment avec le surcoût, aujourd'hui et en 2030. Les lignes marquées (estimation), * et ** portent les réserves indiquées à l'étape 5.</p>
+        <p class="note">Chaque ligne est une manière de couvrir toute la demande : le nombre de systèmes de ce type, ainsi que la puissance et l'énergie qu'ils consomment avec le surcoût, aujourd'hui et en 2030. Les lignes marquées (estimation), * et ** portent les réserves indiquées à l'étape 4.</p>
 
         <h3 class="sub-h">Un système à l'échelle suisse</h3>
         <div class="prose">
@@ -225,12 +218,12 @@ description: Une estimation du matériel, de l'énergie et du capital dont la Su
 
     <section class="step" id="cost">
       <div class="wrap">
-        <p class="step-n">Étape 7</p>
+        <p class="step-n">Étape 6</p>
         <h2>La facture</h2>
         <div class="prose">
           <p>Dans cette étape, nous calculons ce que coûtent le matériel et son électricité.</p>
           <p>Pour le matériel, nous multiplions le nombre de systèmes par le prix d'achat d'un système, en dollars américains. Les fabricants ne publient pas de tarifs publics. Nous utilisons des fourchettes de prix issues d'estimations d'analystes, d'articles de presse et de catalogues de revendeurs&nbsp;<a class="cite" href="#ref-25">[25]</a>. <u class="key">Nous utilisons les mêmes prix 2026 pour aujourd'hui et pour 2030. Les prix couvrent uniquement les racks ou nœuds de calcul, sans la construction du centre de données (généralement 10 à 15 millions de dollars par MW), le réseau du cluster, le stockage, le personnel ni l'amortissement du matériel sur 3 à 5 ans.</u></p>
-          <p>Pour l'électricité, nous multiplions l'énergie d'une année à pleine puissance, surcoût de l'étape 6 inclus, par le prix ci-dessous, en francs suisses.</p>
+          <p>Pour l'électricité, nous multiplions l'énergie d'une année à pleine puissance, surcoût de l'étape 5 inclus, par le prix ci-dessous, en francs suisses.</p>
         </div>
         <div class="pair">
           <div class="col"><h3 class="col-h">Aujourd'hui</h3><div id="cost-today" class="controls"></div></div>
@@ -238,7 +231,7 @@ description: Une estimation du matériel, de l'énergie et du capital dont la Su
         </div>
         <h3 class="sub-h" id="cost-table-h">Coût pour servir la demande nationale estimée, par système</h3>
         <div id="cost-table" class="out"></div>
-        <p class="note">Chaque ligne est une manière de couvrir toute la demande : le nombre de systèmes de ce type, leur coût d'achat et le coût annuel de leur électricité, aujourd'hui et en 2030. Les lignes marquées (estimation), * et ** portent les réserves indiquées à l'étape 5.</p>
+        <p class="note">Chaque ligne est une manière de couvrir toute la demande : le nombre de systèmes de ce type, leur coût d'achat et le coût annuel de leur électricité, aujourd'hui et en 2030. Les lignes marquées (estimation), * et ** portent les réserves indiquées à l'étape 4.</p>
         <div id="token-price-note" class="footnotes"></div>
         <div class="why-data" hidden>
           <p id="why-today-price">Le prix industriel 2025 pour les consommateurs suisses dépassant 20 GWh par an&nbsp;<a class="cite" href="#ref-26">[26]</a>, sans le supplément réseau pour les énergies renouvelables de 2,3 centimes (les centres de données électro-intensifs bénéficient généralement d'un remboursement intégral en vertu de l'art. 39 LEne ; avec le supplément, il est de 0,213 CHF). C'est une borne supérieure prudente : une installation de 500 MW raccordée au réseau de transport à très haute tension via des contrats de gros ou des PPA paierait probablement plutôt entre 0,10 et 0,14 CHF par kWh.</p>
@@ -308,7 +301,7 @@ description: Une estimation du matériel, de l'énergie et du capital dont la Su
 
         <h3 class="sub-h">Données système utilisées ici</h3>
         <div id="facts"></div>
-        <p class="note">Le nombre d'accélérateurs par système provient des fabricants&nbsp;<a class="cite" href="#ref-17">[17]</a>. La puissance par système provient des spécifications OEM et d'analystes&nbsp;<a class="cite" href="#ref-20">[20]</a> ; pour le nœud MI355X, il s'agit de notre propre fourchette, à partir des 1,4 kW par accélérateur indiqués par le fabricant plus l'hôte ; pour le rack Vera Rubin, nous utilisons le point médian de la TDP installation OEM de 210 kW (190 kW Max-Q à 230 kW Max-P), alors que le blog développeurs DSX MaxLPS de NVIDIA indique 136 kW comme enveloppe opérationnelle d'inférence gérée par logiciel (ce qui réduirait la puissance de Vera Rubin de 35 %). Le débit correspond aux tokens de sortie par seconde et par puce sur la charge "AgentX" d'InferenceX&nbsp;<a class="cite" href="#ref-18">[18]</a>, qui rejoue des sessions enregistrées d'agents de programmation (fort ratio entrée/sortie avec mise en cache KV intensive), à la vitesse par utilisateur choisie à l'étape 5 (90e centile). Toutes les puces d'un déploiement sont comptées, y compris celles utilisées pour le prefill.</p>
+        <p class="note">Le nombre d'accélérateurs par système provient des fabricants&nbsp;<a class="cite" href="#ref-17">[17]</a>. La puissance par système provient des spécifications OEM et d'analystes&nbsp;<a class="cite" href="#ref-20">[20]</a> ; pour le nœud MI355X, il s'agit de notre propre fourchette, à partir des 1,4 kW par accélérateur indiqués par le fabricant plus l'hôte ; pour le rack Vera Rubin, nous utilisons le point médian de la TDP installation OEM de 210 kW (190 kW Max-Q à 230 kW Max-P), alors que le blog développeurs DSX MaxLPS de NVIDIA indique 136 kW comme enveloppe opérationnelle d'inférence gérée par logiciel (ce qui réduirait la puissance de Vera Rubin de 35 %). Le débit correspond aux tokens de sortie par seconde et par puce sur la charge "AgentX" d'InferenceX&nbsp;<a class="cite" href="#ref-18">[18]</a>, qui rejoue des sessions enregistrées d'agents de programmation (fort ratio entrée/sortie avec mise en cache KV intensive), à la vitesse par utilisateur choisie à l'étape 4 (90e centile). Toutes les puces d'un déploiement sont comptées, y compris celles utilisées pour le prefill.</p>
 
       </div>
     </section>

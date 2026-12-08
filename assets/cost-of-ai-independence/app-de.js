@@ -671,17 +671,17 @@
         { label: "2030", value: rb.hardware, text: range(rb.hardware, usd), cls: "b-future" },
         { label: "Gotthard-Basistunnel" + cite("gotthard"), value: S.gotthardUSD, text: "rund " + usd(S.gotthardUSD) + " (CHF 12.2 Mrd.)", cls: "b-fix" }
       ], hMax, "short") +
-      '<p class="note">' + esc(sys.label) + " " + unitName(sys.unit, true) + " für ein Modell der Grösse von " + esc(mod.label) + " bei " + a.speed + ' Tokens pro Sekunde und Nutzendem (ändern in <a href="#power">Schritt 6</a>). Graue Balken sind Schweizer Vergleichswerte.</p></div>';
+      '<p class="note">' + esc(sys.label) + " " + unitName(sys.unit, true) + " für ein Modell der Grösse von " + esc(mod.label) + " bei " + a.speed + ' Tokens pro Sekunde und Nutzendem (ändern in <a href="#power">Schritt 5</a>). Graue Balken sind Schweizer Vergleichswerte.</p></div>';
   }
 
-  // The practical conclusion: follows the selected system and model from step 6.
+  // The practical conclusion: follows the selected system and model from step 5.
   function conclusionHtml(a, b) {
     var sys = M.SYSTEMS[ref.sys], mod = M.MODELS[ref.model];
     var ra = refRow(a), rb = refRow(b);
     var firstPara;
     if (!ra.totalMW || !rb.totalMW) {
       firstPara = "<p><strong>Was es braucht, um den Schweizer Bedarf zu decken.</strong> " + esc(sys.label) + " " + unitName(sys.unit, true) + " für ein Modell der Grösse von " + esc(mod.label) +
-        ' wurden auf InferenceX nicht gemessen. Wählen Sie in <a href="#power">Schritt 6</a> ein anderes System oder Modell, um hier die Hardware- und Energiezahlen zu sehen.</p>';
+        ' wurden auf InferenceX nicht gemessen. Wählen Sie in <a href="#power">Schritt 5</a> ein anderes System oder Modell, um hier die Hardware- und Energiezahlen zu sehen.</p>';
     } else {
       var cb = M.context(rb.totalMW[1]);
       function units(r) { return "rund " + range(r.systems, sig3) + " " + unitName(sys.unit, !(r.systems[1] === 1)); }
@@ -721,7 +721,7 @@
       h += '<tr><th scope="row">' + esc(s.label) + " " + unitName(s.unit, false) + "</th><td>" + cell(s, "kimi") + "</td><td>" + cell(s, "flash") + "</td></tr>";
     });
     return h + "</tbody></table></div>" +
-      '<p class="note">Neuestes System zuerst. Nur die Leistung der Systeme, ohne Zuschlag. Markierungen wie in Schritt 5: (Schätzung) ist unsere eigene Schätzung, * erreicht die Geschwindigkeit nicht, ** wurde nicht gemessen.</p>';
+      '<p class="note">Neuestes System zuerst. Nur die Leistung der Systeme, ohne Zuschlag. Markierungen wie in Schritt 4: (Schätzung) ist unsere eigene Schätzung, * erreicht die Geschwindigkeit nicht, ** wurde nicht gemessen.</p>';
   }
 
   // Ballpark all-in price per 1M output tokens for the selected system and model
