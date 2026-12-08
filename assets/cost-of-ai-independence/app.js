@@ -244,7 +244,7 @@
   var speed = M.DEFAULT_SPEED;
 
   function speedButtons() {
-    var h = '<p class="speed-l" id="speed-l">Speed for each chat or agent, in output tokens per second</p>' +
+    var h = '<p class="speed-l" id="speed-l">Choose target speed (tokens per second per user)</p>' +
       '<div class="speed-pick" role="group" aria-labelledby="speed-l">';
     M.SPEEDS.forEach(function (v) {
       h += '<button type="button" data-speed="' + v + '" aria-pressed="' + (v === speed ? "true" : "false") + '">' + v +
