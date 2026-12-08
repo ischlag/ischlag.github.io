@@ -290,7 +290,12 @@ summary { cursor: pointer; font-size: 0.86rem; font-weight: 600; color: var(--mu
 .speed { margin: 1.5rem 0 1rem; }
 .speed-l { font-size: 0.86rem; font-weight: 650; margin: 0 0 0.45rem; }
 .speed-pick { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.speed-pick button[aria-pressed="true"] { color: var(--bg); background: var(--text); border-color: var(--text); }
+#ti-article .speed-pick button[aria-pressed="true"],
+#ti-article .speed-pick button[aria-pressed="true"]:hover {
+  color: var(--bg);
+  background: var(--text);
+  border-color: var(--text);
+}
 
 .refcard {
   margin-top: 2rem;
