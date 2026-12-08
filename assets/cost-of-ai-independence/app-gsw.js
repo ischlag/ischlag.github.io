@@ -26,10 +26,10 @@
     large: "Grossunternäme (250 und meh Beschäftigti)"
   };
   var SIZE_CLASS_SHORT = {
-    micro: "Mikro",
-    small: "Chli",
-    medium: "Mittel",
-    large: "Gross"
+    micro: "Mikro (1 bis 9)",
+    small: "Chli (10 bis 49)",
+    medium: "Mittel (50 bis 249)",
+    large: "Gross (250 und meh)"
   };
   var MODEL_SIZE = {
     kimi: "2.8 Bio. Parameter",
@@ -378,7 +378,7 @@
       '<p class="viz-l">Agente, nach Firmegrössi</p>' +
       bars(r.classes.map(function (c) {
         return { label: esc(SIZE_CLASS_SHORT[c.key] || c.label), value: c.agents, text: int(c.agents), cls: "b-always" };
-      }), max, "short");
+      }), max);
   }
 
   function dayOut(a, b) {

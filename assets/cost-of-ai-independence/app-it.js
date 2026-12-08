@@ -28,10 +28,10 @@
   };
 
   var CO_SHORT = {
-    micro: "Micro",
-    small: "Piccole",
-    medium: "Medie",
-    large: "Grandi"
+    micro: "Micro (1 a 9)",
+    small: "Piccole (10 a 49)",
+    medium: "Medie (50 a 249)",
+    large: "Grandi (250 e oltre)"
   };
 
   var MODEL_SIZES = {
@@ -377,7 +377,7 @@
       '<p class="viz-l">Agenti, per dimensione aziendale</p>' +
       bars(r.classes.map(function (c) {
         return { label: esc(CO_SHORT[c.key] || c.label), value: c.agents, text: int(c.agents), cls: "b-always" };
-      }), max, "short");
+      }), max);
   }
 
   function dayOut(a, b) {

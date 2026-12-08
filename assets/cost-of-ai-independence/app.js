@@ -345,8 +345,8 @@
       '<p class="note">Across all 5.41 million employed people, that is ' + fixed(r.agents / M.EMPLOYED * 100, 1) + " always-on agents per 100 employed (market-economy enterprises only; public sector not counted).</p>" +
       '<p class="viz-l">Agents, by company size</p>' +
       bars(r.classes.map(function (c) {
-        return { label: esc(c.label.replace(/ \(.*/, "")), value: c.agents, text: int(c.agents), cls: "b-always" };
-      }), max, "short");
+        return { label: esc(c.label), value: c.agents, text: int(c.agents), cls: "b-always" };
+      }), max);
   }
 
   function dayOut(a, b) {

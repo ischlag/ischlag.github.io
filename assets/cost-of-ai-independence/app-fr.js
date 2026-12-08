@@ -22,10 +22,10 @@
     large: "Grandes entreprises (250 emplois et plus)"
   };
   var SIZE_SHORT = {
-    micro: "Micro",
-    small: "Petites",
-    medium: "Moyennes",
-    large: "Grandes"
+    micro: "Micro (1 à 9)",
+    small: "Petites (10 à 49)",
+    medium: "Moyennes (50 à 249)",
+    large: "Grandes (250 et plus)"
   };
   var TIER_LABELS = {
     none: "Aucune utilisation significative",
@@ -375,8 +375,8 @@
       '<p class="note">Sur l\'ensemble des 5,41 millions de personnes actives occupées, cela représente ' + fixed(r.agents / M.EMPLOYED * 100, 1) + " agents permanents pour 100 actifs (entreprises de l'économie marchande uniquement ; secteur public non compté).</p>" +
       '<p class="viz-l">Agents, par taille d\'entreprise</p>' +
       bars(r.classes.map(function (c) {
-        return { label: esc(SIZE_SHORT[c.key] || c.label.replace(/ \(.*/, "")), value: c.agents, text: int(c.agents), cls: "b-always" };
-      }), max, "short");
+        return { label: esc(SIZE_SHORT[c.key] || c.label), value: c.agents, text: int(c.agents), cls: "b-always" };
+      }), max);
   }
 
   function dayOut(a, b) {
