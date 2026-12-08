@@ -678,11 +678,11 @@ table.eff thead th:first-child { width: 46%; }
 .sys-legend { font-size: 0.8rem; color: var(--muted); display: inline-flex; flex-wrap: wrap; gap: 0.2rem 1rem; }
 
 #ti-article table.chart { table-layout: fixed; min-width: 46rem; }
-table.chart col.c-sys { width: 13.5rem; }
-table.chart col.c-gpu { width: 3.3rem; }
-table.chart col.c-yr { width: 3.6rem; }
-table.chart col.c-t { width: 7.4rem; }
-table.chart col.c-f { width: 7.4rem; }
+table.chart col.c-sys { width: 11.8rem; }
+table.chart col.c-gpu { width: 2.9rem; }
+table.chart col.c-yr { width: 3.2rem; }
+table.chart col.c-t { width: 6.4rem; }
+table.chart col.c-f { width: 6.4rem; }
 table.chart col.c-tps { width: auto; }
 table.chart thead th.grp-h { text-align: center; border-bottom: 1px solid var(--rule); padding-bottom: 0.25rem; }
 table.chart th:first-child { padding-left: 0.65rem; }
@@ -692,16 +692,14 @@ table.chart tbody tr.is-ref th:first-child { padding-left: 0.65rem; border-left:
 table.chart td.gpu { color: var(--muted); }
 table.chart tbody tr.pickable { cursor: pointer; }
 table.chart tbody tr.pickable:hover { background: var(--accent-soft); }
-table.chart th.tps-h { text-align: left; padding-left: 1.4rem; }
-table.chart td.tps-c { padding-left: 1.4rem; text-align: left; }
+table.chart th.tps-h { text-align: left; padding-left: 1rem; }
+table.chart td.tps-c { padding-left: 1rem; text-align: left; }
 .num-stack { display: flex; flex-direction: column; gap: 0.24rem; align-items: flex-end; }
 .num-row { display: flex; align-items: center; justify-content: flex-end; font-size: 0.8rem; line-height: 1.25; min-height: 1.15rem; color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
 .num-row.is-strong { color: var(--text); font-weight: 700; }
 .num-row.is-na { color: var(--faint); font-style: italic; font-size: 0.74rem; }
 .tps-stack { display: flex; flex-direction: column; gap: 0.24rem; }
 .tps-wrap { display: flex; align-items: center; gap: 0.55rem; line-height: 1.25; min-height: 1.15rem; }
-.m-h3 { min-height: 22px; }
-.m-h4 { min-height: 30px; }
 .tps-bar { flex: 1 1 auto; display: flex; align-items: center; height: 6px; background: var(--track); border-radius: 2px; overflow: hidden; }
 .tps-lines { flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; }
 .tps-sub { display: block; height: 6px; background: var(--track); border-radius: 2px; overflow: hidden; }

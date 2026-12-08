@@ -450,21 +450,21 @@
     M.SYSTEMS.forEach(function (sys, i) {
       a.systems[i].rows.forEach(function (r) { if (r.tps) maxTps = Math.max(maxTps, r.tps[1]); });
     });
-    var lineUnit = maxTps / 3.85;
+    var lineUnit = maxTps / 6.75;
 
-    function rowHeightCls(r) {
+    function rowStyle(r) {
       if (!r.tps || r.tps[1] <= lineUnit) return "";
       var full = Math.floor(r.tps[1] / lineUnit);
       var rem = (r.tps[1] - full * lineUnit) / lineUnit * 100;
       var n = full + (rem >= 0.5 ? 1 : 0);
-      return n >= 4 ? " m-h4" : (n === 3 ? " m-h3" : "");
+      return n >= 3 ? ' style="min-height:' + (n * 8 - 2) + 'px"' : "";
     }
 
     function numCell(rows, sel) {
       function one(r, isStrong) {
-        var hc = rowHeightCls(r);
-        if (!r.systems) return '<span class="num-row is-na' + hc + '">' + countText(r) + "</span>";
-        return '<span class="num-row' + (isStrong ? " is-strong" : "") + hc + '">' + countText(r) + "</span>";
+        var st = rowStyle(r);
+        if (!r.systems) return '<span class="num-row is-na"' + st + ">" + countText(r) + "</span>";
+        return '<span class="num-row' + (isStrong ? " is-strong" : "") + '"' + st + ">" + countText(r) + "</span>";
       }
       return '<div class="num-stack">' + one(rows[2], sel && ref.model === 2) + one(rows[1], sel && ref.model === 1) + one(rows[0], sel && ref.model === 0) + "</div>";
     }
@@ -474,7 +474,7 @@
       if (!r.tps) {
         return '<div class="tps-wrap"><span class="tps-bar" aria-hidden="true"></span><span class="tps-v tps-na">Non misurato**</span></div>';
       }
-      var v = r.tps[1], barHtml, hc = rowHeightCls(r);
+      var v = r.tps[1], barHtml, st = rowStyle(r);
       if (v <= lineUnit) {
         var w = Math.min(100, v / lineUnit * 100);
         barHtml = '<span class="tps-bar" aria-hidden="true"><span class="tps-fill ' + cls + '" style="width:' + w.toFixed(2) + '%"></span></span>';
@@ -486,7 +486,7 @@
         if (rem >= 0.5) subs += '<span class="tps-sub"><span class="tps-fill ' + cls + '" style="width:' + rem.toFixed(2) + '%"></span></span>';
         barHtml = '<span class="tps-lines" aria-hidden="true">' + subs + "</span>";
       }
-      return '<div class="tps-wrap' + (isStrong ? " is-strong" : "") + hc + '">' + barHtml + '<span class="tps-v">' + range(r.tps, int) + " tok/s</span></div>";
+      return '<div class="tps-wrap' + (isStrong ? " is-strong" : "") + '"' + st + ">" + barHtml + '<span class="tps-v">' + range(r.tps, int) + " tok/s</span></div>";
     }
 
     h += '<div class="sys-pick-head">' +
@@ -509,7 +509,7 @@
       var sel = i === ref.sys;
       var canPick = !!(ra.systems && rb.systems);
       var cls = (ra.kind === "measured" ? "" : "flagged") + (sel ? " is-ref" : "") + (canPick ? " pickable" : "");
-      var yr = sys.year || ({ vr: 2026, gb300: 2025, gb200: 2024, b300: 2025, b200: 2024, mi355x: 2025, h200: 2024, h100: 2022 })[sys.key] || "";
+      var yr = sys.year || ({ vr: 2026, gb300: 2025, gb200: 2024, b300: 2025, b200: 2024, mi355x: 2025, h200: 2024 })[sys.key] || "";
       var pickAttr = canPick ? ' data-pick-sys="' + i + '" data-pick-model="' + ref.model + '"' : "";
       h += "<tr" + (cls.trim() ? ' class="' + cls.trim() + '"' : "") + pickAttr + '><th scope="row">' + esc(sys.label) + " (" + unitPlur(sys) + ")</th>" +
         '<td class="gpu">' + sys.gpus + '</td><td class="n">' + yr + '</td><td>' + numCell(rowsA, sel) + '</td><td>' + numCell(rowsB, sel) + "</td>" +
@@ -537,7 +537,7 @@
         var ra = a.systems[i].rows[j], rb = b.systems[i].rows[j];
         var sel = markRef && i === ref.sys && j === ref.model;
         var cls = (ra.kind === "measured" ? "" : "flagged") + (sel ? " is-ref" : "");
-        var yr = sys.year || ({ vr: 2026, gb300: 2025, gb200: 2024, b300: 2025, b200: 2024, mi355x: 2025, h200: 2024, h100: 2022 })[sys.key] || "";
+        var yr = sys.year || ({ vr: 2026, gb300: 2025, gb200: 2024, b300: 2025, b200: 2024, mi355x: 2025, h200: 2024 })[sys.key] || "";
         h += "<tr" + (cls.trim() ? ' class="' + cls.trim() + '"' : "") + '><th scope="row">' + esc(sys.label) + " (" + unitPlur(sys) + ")" + MARK[ra.kind] +
           (sel ? ' <span class="tag">selezionato</span>' : "") + '</th><td class="n">' + yr + "</td>";
         [ra, rb].forEach(function (r) {
