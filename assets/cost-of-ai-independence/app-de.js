@@ -444,12 +444,11 @@
         "</div>";
     }
 
-    var maxTps = 1;
+    var maxAxis = 1;
     M.SYSTEMS.forEach(function (sys, i) {
-      for (var j = 0; j < 2; j++) {
-        var r = a.systems[i].rows[j];
-        if (r.tps) maxTps = Math.max(maxTps, r.tps[1]);
-      }
+      var rk0 = a.systems[i].rows[0], rf0 = a.systems[i].rows[1];
+      if (rk0.tps) maxAxis = Math.max(maxAxis, rk0.tps[1]);
+      if (rf0.tps) maxAxis = Math.max(maxAxis, rf0.tps[1] / 10);
     });
 
     function numCell(rkRow, rfRow, sel) {
@@ -465,9 +464,12 @@
       if (!r.tps) {
         return '<div class="tps-wrap"><span class="tps-bar" aria-hidden="true"></span><span class="tps-v tps-na">Nicht gemessen**</span></div>';
       }
-      var w = Math.min(100, r.tps[1] / maxTps * 100);
+      var sc = j === 1 ? r.tps[1] / 10 : r.tps[1];
+      var w = Math.min(84, sc / maxAxis * 84);
+      var brk = j === 1 && w >= 7 ? " has-break" : "";
+      var tag = j === 1 ? '<span class="tps-x10">×10</span>' : "";
       return '<div class="tps-wrap' + (isStrong ? " is-strong" : "") + '"><span class="tps-bar" aria-hidden="true"><span class="tps-fill ' +
-        cls + '" style="width:' + w.toFixed(2) + '%"></span></span><span class="tps-v">' + range(r.tps, int) + " tok/s</span></div>";
+        cls + brk + '" style="width:' + w.toFixed(2) + '%"></span>' + tag + '</span><span class="tps-v">' + range(r.tps, int) + " tok/s</span></div>";
     }
 
     h += '<div class="sys-pick-head">' +
