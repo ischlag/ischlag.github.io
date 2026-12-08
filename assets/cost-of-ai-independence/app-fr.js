@@ -452,10 +452,19 @@
     });
     var lineUnit = maxTps / 3.85;
 
+    function rowHeightCls(r) {
+      if (!r.tps || r.tps[1] <= lineUnit) return "";
+      var full = Math.floor(r.tps[1] / lineUnit);
+      var rem = (r.tps[1] - full * lineUnit) / lineUnit * 100;
+      var n = full + (rem >= 0.5 ? 1 : 0);
+      return n >= 4 ? " m-h4" : (n === 3 ? " m-h3" : "");
+    }
+
     function numCell(rows, sel) {
       function one(r, isStrong) {
-        if (!r.systems) return '<span class="num-row is-na">' + countText(r) + "</span>";
-        return '<span class="num-row' + (isStrong ? " is-strong" : "") + '">' + countText(r) + "</span>";
+        var hc = rowHeightCls(r);
+        if (!r.systems) return '<span class="num-row is-na' + hc + '">' + countText(r) + "</span>";
+        return '<span class="num-row' + (isStrong ? " is-strong" : "") + hc + '">' + countText(r) + "</span>";
       }
       return '<div class="num-stack">' + one(rows[2], sel && ref.model === 2) + one(rows[1], sel && ref.model === 1) + one(rows[0], sel && ref.model === 0) + "</div>";
     }
@@ -465,7 +474,7 @@
       if (!r.tps) {
         return '<div class="tps-wrap"><span class="tps-bar" aria-hidden="true"></span><span class="tps-v tps-na">Non mesuré**</span></div>';
       }
-      var v = r.tps[1], barHtml;
+      var v = r.tps[1], barHtml, hc = rowHeightCls(r);
       if (v <= lineUnit) {
         var w = Math.min(100, v / lineUnit * 100);
         barHtml = '<span class="tps-bar" aria-hidden="true"><span class="tps-fill ' + cls + '" style="width:' + w.toFixed(2) + '%"></span></span>';
@@ -477,15 +486,15 @@
         if (rem >= 0.5) subs += '<span class="tps-sub"><span class="tps-fill ' + cls + '" style="width:' + rem.toFixed(2) + '%"></span></span>';
         barHtml = '<span class="tps-lines" aria-hidden="true">' + subs + "</span>";
       }
-      return '<div class="tps-wrap' + (isStrong ? " is-strong" : "") + '">' + barHtml + '<span class="tps-v">' + range(r.tps, int) + " tok/s</span></div>";
+      return '<div class="tps-wrap' + (isStrong ? " is-strong" : "") + hc + '">' + barHtml + '<span class="tps-v">' + range(r.tps, int) + " tok/s</span></div>";
     }
 
     h += '<div class="sys-pick-head">' +
       '<p class="speed-l">Choisir le système (cliquer sur une ligne)</p>' +
       '<span class="sys-legend">' +
-      '<span><span class="sw m-small" aria-hidden="true"></span>DeepSeek V4.1 Flash (16 Md)</span>' +
-      '<span><span class="sw m-mid" aria-hidden="true"></span>Muse Spark Open (42 Md)</span>' +
-      '<span><span class="sw m-large" aria-hidden="true"></span>Kimi K3.1 Pro (104 Md)</span>' +
+      '<span><span class="sw m-small" aria-hidden="true"></span>DeepSeek V4.1 Flash</span>' +
+      '<span><span class="sw m-mid" aria-hidden="true"></span>Muse Spark Open</span>' +
+      '<span><span class="sw m-large" aria-hidden="true"></span>Kimi K3.1 Pro</span>' +
       "</span></div>" +
       '<div class="scroll"><table class="chart"><colgroup>' +
       '<col class="c-sys"><col class="c-gpu"><col class="c-yr"><col class="c-t"><col class="c-f"><col class="c-tps">' +

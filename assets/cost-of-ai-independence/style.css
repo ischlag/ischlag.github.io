@@ -694,15 +694,17 @@ table.chart tbody tr.pickable { cursor: pointer; }
 table.chart tbody tr.pickable:hover { background: var(--accent-soft); }
 table.chart th.tps-h { text-align: left; padding-left: 1.4rem; }
 table.chart td.tps-c { padding-left: 1.4rem; text-align: left; }
-.num-stack { display: flex; flex-direction: column; gap: 0.22rem; align-items: flex-end; }
-.num-row { font-size: 0.8rem; line-height: 1.3; min-height: 1.05rem; color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.num-stack { display: flex; flex-direction: column; gap: 0.24rem; align-items: flex-end; }
+.num-row { display: flex; align-items: center; justify-content: flex-end; font-size: 0.8rem; line-height: 1.25; min-height: 1.15rem; color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
 .num-row.is-strong { color: var(--text); font-weight: 700; }
 .num-row.is-na { color: var(--faint); font-style: italic; font-size: 0.74rem; }
-.tps-stack { display: flex; flex-direction: column; gap: 0.22rem; }
-.tps-wrap { display: flex; align-items: center; gap: 0.55rem; line-height: 1.3; min-height: 1.05rem; }
-.tps-bar { flex: 1 1 auto; display: flex; align-items: center; height: 8px; background: var(--track); border-radius: 3px; overflow: hidden; }
-.tps-lines { flex: 1 1 auto; display: flex; flex-direction: column; gap: 1.5px; }
-.tps-sub { display: block; height: 3px; background: var(--track); border-radius: 1.5px; overflow: hidden; }
+.tps-stack { display: flex; flex-direction: column; gap: 0.24rem; }
+.tps-wrap { display: flex; align-items: center; gap: 0.55rem; line-height: 1.25; min-height: 1.15rem; }
+.m-h3 { min-height: 22px; }
+.m-h4 { min-height: 30px; }
+.tps-bar { flex: 1 1 auto; display: flex; align-items: center; height: 6px; background: var(--track); border-radius: 2px; overflow: hidden; }
+.tps-lines { flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; }
+.tps-sub { display: block; height: 6px; background: var(--track); border-radius: 2px; overflow: hidden; }
 .tps-fill { display: block; height: 100%; min-width: 2px; border-radius: inherit; flex: 0 0 auto; }
 .tps-fill.m-large { background: var(--m-large-soft); }
 .tps-fill.m-mid { background: var(--m-mid-soft); }
