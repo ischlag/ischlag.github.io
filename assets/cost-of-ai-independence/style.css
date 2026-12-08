@@ -665,6 +665,8 @@ table.eff thead th:first-child { width: 46%; }
 .model-cmp-h { margin: 0 0 0.55rem; font-size: 0.9rem; color: var(--text); }
 .bars.model-bars { --lab: 17.5rem; margin: 0; }
 .bars.model-bars .bar-v { min-width: 6.5rem; font-weight: 600; }
+.bars.pow-bars { --lab: 15.5rem; margin-top: 0.45rem; }
+.bars.pow-bars .bar-v { min-width: 11.5rem; }
 
 .sys-pick-head {
   display: flex;

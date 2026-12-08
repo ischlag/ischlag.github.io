@@ -612,22 +612,16 @@
     });
     h += "</tbody></table></div>";
 
-    var pMax = Math.max(rb.totalMW[1], ra.totalMW[1], S.leibstadtMW);
     var eMax = Math.max(cb[1].twhYear, ca[1].twhYear, S.leibstadtTWh);
-    h += '<div class="pair charts"><div class="col"><p class="viz-l">Leischtig, i MW</p>' + bars([
-      { label: "Das Szenario, hüt", value: ra.totalMW, text: range(ra.totalMW, mw), cls: "b-today" },
-      { label: "Das Szenario, 2030", value: rb.totalMW, text: range(rb.totalMW, mw), cls: "b-future" },
-      { label: "En Chärnchraftwärchsblock Beznau" + cite("bfe"), value: S.beznauUnitMW, text: int(S.beznauUnitMW), cls: "b-fix" },
-      { label: "Chärnchraftwärch Leibstadt" + cite("bfe"), value: S.leibstadtMW, text: int(S.leibstadtMW), cls: "b-fix" }
-    ], pMax) + '</div><div class="col"><p class="viz-l">Energie, i TWh pro Jahr</p>' + bars([
-      { label: "Das Szenario, hüt", value: [ca[0].twhYear, ca[1].twhYear], text: ctxRange(ca, "twhYear", twh), cls: "b-today" },
-      { label: "Das Szenario, 2030", value: [cb[0].twhYear, cb[1].twhYear], text: ctxRange(cb, "twhYear", twh), cls: "b-future" },
-      { label: "Alli Schwiizer Rächezäntre, 2024" + cite("dc"), value: S.dataCentresTWh, text: twh(S.dataCentresTWh), cls: "b-fix" },
-      { label: "Stadt Züri, 2024" + cite("zurich"), value: S.zurichTWh, text: "rund " + twh(S.zurichTWh), cls: "b-fix" },
-      { label: "Alli Schwiizer Bahne, 2025" + cite("bfe"), value: S.railwaysTWh, text: twh(S.railwaysTWh), cls: "b-fix" },
-      { label: "Produktion Beznau Block 1, 2025" + cite("bfe"), value: S.beznauUnitTWh, text: twh(S.beznauUnitTWh), cls: "b-fix" },
-      { label: "Produktion Leibstadt, 2025" + cite("bfe"), value: S.leibstadtTWh, text: twh(S.leibstadtTWh), cls: "b-fix" }
-    ], eMax) + "</div></div>";
+    h += '<div class="charts"><p class="viz-l">Leischtig und Jahresenergie (bi 24/7-Volllascht)</p>' + bars([
+      { label: "Das Szenario, hüt", value: [ca[0].twhYear, ca[1].twhYear], text: range(ra.totalMW, mw) + " MW, " + ctxRange(ca, "twhYear", twh) + " TWh/Jahr", cls: "b-today" },
+      { label: "Das Szenario, 2030", value: [cb[0].twhYear, cb[1].twhYear], text: range(rb.totalMW, mw) + " MW, " + ctxRange(cb, "twhYear", twh) + " TWh/Jahr", cls: "b-future" },
+      { label: "Alli Schwiizer Rächezäntre, 2024" + cite("dc"), value: S.dataCentresTWh, text: twh(S.dataCentresTWh) + " TWh/Jahr", cls: "b-fix" },
+      { label: "Stadt Züri, 2024" + cite("zurich"), value: S.zurichTWh, text: "rund " + twh(S.zurichTWh) + " TWh/Jahr", cls: "b-fix" },
+      { label: "En Chärnchraftwärchsblock Beznau" + cite("bfe"), value: S.beznauUnitTWh, text: int(S.beznauUnitMW) + " MW, " + twh(S.beznauUnitTWh) + " TWh/Jahr", cls: "b-fix" },
+      { label: "Alli Schwiizer Bahne, 2025" + cite("bfe"), value: S.railwaysTWh, text: twh(S.railwaysTWh) + " TWh/Jahr", cls: "b-fix" },
+      { label: "Chärnchraftwärch Leibstadt" + cite("bfe"), value: S.leibstadtTWh, text: int(S.leibstadtMW) + " MW, " + twh(S.leibstadtTWh) + " TWh/Jahr", cls: "b-fix" }
+    ], eMax, "pow-bars") + "</div>";
     return h;
   }
 

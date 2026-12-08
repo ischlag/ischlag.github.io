@@ -608,22 +608,16 @@
     });
     h += "</tbody></table></div>";
 
-    var pMax = Math.max(rb.totalMW[1], ra.totalMW[1], S.leibstadtMW);
     var eMax = Math.max(cb[1].twhYear, ca[1].twhYear, S.leibstadtTWh);
-    h += '<div class="pair charts"><div class="col"><p class="viz-l">Potenza, in MW</p>' + bars([
-      { label: "Questo scenario, oggi", value: ra.totalMW, text: range(ra.totalMW, mw), cls: "b-today" },
-      { label: "Questo scenario, 2030", value: rb.totalMW, text: range(rb.totalMW, mw), cls: "b-future" },
-      { label: "Un blocco nucleare di Beznau" + cite("bfe"), value: S.beznauUnitMW, text: int(S.beznauUnitMW), cls: "b-fix" },
-      { label: "Centrale nucleare di Leibstadt" + cite("bfe"), value: S.leibstadtMW, text: int(S.leibstadtMW), cls: "b-fix" }
-    ], pMax) + '</div><div class="col"><p class="viz-l">Energia, in TWh all\'anno</p>' + bars([
-      { label: "Questo scenario, oggi", value: [ca[0].twhYear, ca[1].twhYear], text: ctxRange(ca, "twhYear", twh), cls: "b-today" },
-      { label: "Questo scenario, 2030", value: [cb[0].twhYear, cb[1].twhYear], text: ctxRange(cb, "twhYear", twh), cls: "b-future" },
-      { label: "Tutti i centri di calcolo svizzeri, 2024" + cite("dc"), value: S.dataCentresTWh, text: twh(S.dataCentresTWh), cls: "b-fix" },
-      { label: "Città di Zurigo, 2024" + cite("zurich"), value: S.zurichTWh, text: "circa " + twh(S.zurichTWh), cls: "b-fix" },
-      { label: "Tutte le ferrovie svizzere, 2025" + cite("bfe"), value: S.railwaysTWh, text: twh(S.railwaysTWh), cls: "b-fix" },
-      { label: "Produzione blocco 1 di Beznau, 2025" + cite("bfe"), value: S.beznauUnitTWh, text: twh(S.beznauUnitTWh), cls: "b-fix" },
-      { label: "Produzione di Leibstadt, 2025" + cite("bfe"), value: S.leibstadtTWh, text: twh(S.leibstadtTWh), cls: "b-fix" }
-    ], eMax) + "</div></div>";
+    h += '<div class="charts"><p class="viz-l">Potenza ed energia annuale (a piena potenza 24/7)</p>' + bars([
+      { label: "Questo scenario, oggi", value: [ca[0].twhYear, ca[1].twhYear], text: range(ra.totalMW, mw) + " MW, " + ctxRange(ca, "twhYear", twh) + " TWh/anno", cls: "b-today" },
+      { label: "Questo scenario, 2030", value: [cb[0].twhYear, cb[1].twhYear], text: range(rb.totalMW, mw) + " MW, " + ctxRange(cb, "twhYear", twh) + " TWh/anno", cls: "b-future" },
+      { label: "Tutti i centri di calcolo svizzeri, 2024" + cite("dc"), value: S.dataCentresTWh, text: twh(S.dataCentresTWh) + " TWh/anno", cls: "b-fix" },
+      { label: "Città di Zurigo, 2024" + cite("zurich"), value: S.zurichTWh, text: "circa " + twh(S.zurichTWh) + " TWh/anno", cls: "b-fix" },
+      { label: "Un blocco nucleare di Beznau" + cite("bfe"), value: S.beznauUnitTWh, text: int(S.beznauUnitMW) + " MW, " + twh(S.beznauUnitTWh) + " TWh/anno", cls: "b-fix" },
+      { label: "Tutte le ferrovie svizzere, 2025" + cite("bfe"), value: S.railwaysTWh, text: twh(S.railwaysTWh) + " TWh/anno", cls: "b-fix" },
+      { label: "Centrale nucleare di Leibstadt" + cite("bfe"), value: S.leibstadtTWh, text: int(S.leibstadtMW) + " MW, " + twh(S.leibstadtTWh) + " TWh/anno", cls: "b-fix" }
+    ], eMax, "pow-bars") + "</div>";
     return h;
   }
 

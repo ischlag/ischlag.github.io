@@ -580,22 +580,16 @@
     });
     h += "</tbody></table></div>";
 
-    var pMax = Math.max(rb.totalMW[1], ra.totalMW[1], S.leibstadtMW);
     var eMax = Math.max(cb[1].twhYear, ca[1].twhYear, S.leibstadtTWh);
-    h += '<div class="pair charts"><div class="col"><p class="viz-l">Power, in MW</p>' + bars([
-      { label: "This scenario, today", value: ra.totalMW, text: range(ra.totalMW, mw), cls: "b-today" },
-      { label: "This scenario, 2030", value: rb.totalMW, text: range(rb.totalMW, mw), cls: "b-future" },
-      { label: "One Beznau nuclear unit" + cite("bfe"), value: S.beznauUnitMW, text: int(S.beznauUnitMW), cls: "b-fix" },
-      { label: "Leibstadt nuclear plant" + cite("bfe"), value: S.leibstadtMW, text: int(S.leibstadtMW), cls: "b-fix" }
-    ], pMax) + '</div><div class="col"><p class="viz-l">Energy, in TWh per year</p>' + bars([
-      { label: "This scenario, today", value: [ca[0].twhYear, ca[1].twhYear], text: ctxRange(ca, "twhYear", twh), cls: "b-today" },
-      { label: "This scenario, 2030", value: [cb[0].twhYear, cb[1].twhYear], text: ctxRange(cb, "twhYear", twh), cls: "b-future" },
-      { label: "All Swiss data centres, 2024" + cite("dc"), value: S.dataCentresTWh, text: twh(S.dataCentresTWh), cls: "b-fix" },
-      { label: "City of Zurich, 2024" + cite("zurich"), value: S.zurichTWh, text: "about " + twh(S.zurichTWh), cls: "b-fix" },
-      { label: "All Swiss railways, 2025" + cite("bfe"), value: S.railwaysTWh, text: twh(S.railwaysTWh), cls: "b-fix" },
-      { label: "Output of Beznau unit 1, 2025" + cite("bfe"), value: S.beznauUnitTWh, text: twh(S.beznauUnitTWh), cls: "b-fix" },
-      { label: "Output of Leibstadt, 2025" + cite("bfe"), value: S.leibstadtTWh, text: twh(S.leibstadtTWh), cls: "b-fix" }
-    ], eMax) + "</div></div>";
+    h += '<div class="charts"><p class="viz-l">Power and annual energy (at 24/7 full power)</p>' + bars([
+      { label: "This scenario, today", value: [ca[0].twhYear, ca[1].twhYear], text: range(ra.totalMW, mw) + " MW, " + ctxRange(ca, "twhYear", twh) + " TWh/yr", cls: "b-today" },
+      { label: "This scenario, 2030", value: [cb[0].twhYear, cb[1].twhYear], text: range(rb.totalMW, mw) + " MW, " + ctxRange(cb, "twhYear", twh) + " TWh/yr", cls: "b-future" },
+      { label: "All Swiss data centres, 2024" + cite("dc"), value: S.dataCentresTWh, text: twh(S.dataCentresTWh) + " TWh/yr", cls: "b-fix" },
+      { label: "City of Zurich, 2024" + cite("zurich"), value: S.zurichTWh, text: "about " + twh(S.zurichTWh) + " TWh/yr", cls: "b-fix" },
+      { label: "One Beznau nuclear unit" + cite("bfe"), value: S.beznauUnitTWh, text: int(S.beznauUnitMW) + " MW, " + twh(S.beznauUnitTWh) + " TWh/yr", cls: "b-fix" },
+      { label: "All Swiss railways, 2025" + cite("bfe"), value: S.railwaysTWh, text: twh(S.railwaysTWh) + " TWh/yr", cls: "b-fix" },
+      { label: "Leibstadt nuclear plant" + cite("bfe"), value: S.leibstadtTWh, text: int(S.leibstadtMW) + " MW, " + twh(S.leibstadtTWh) + " TWh/yr", cls: "b-fix" }
+    ], eMax, "pow-bars") + "</div>";
     return h;
   }
 
