@@ -118,6 +118,12 @@
   function plain(v) { return String(Math.round(v * 10) / 10).replace(".", ","); }
   // Valore mostrato nei campi input: usa il punto decimale per <input type="number">.
   function val(v) { return String(v >= 100 ? Math.round(v * 10) / 10 : Math.round(v * 1000) / 1000); }
+  function fmtVal(v, fmt) { return fmt ? commas(val(v)) : val(v); }
+  function parseInput(t) {
+    var raw = String(t.value);
+    if (t.dataset && t.dataset.fmt) raw = raw.replace(/[\s\u00a0\u202f'_,.]/g, "");
+    return parseFloat(raw);
+  }
   function esc(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
@@ -174,6 +180,9 @@
   function ctl(sc, field, label, value, o) {
     var id = sc + "-" + field;
     var common = ' data-scenario="' + sc + '" data-field="' + field + '"';
+    var fmt = !!o.wide;
+    var disp = fmtVal(value, fmt);
+    var defDisp = fmtVal(defaultField(sc, field), fmt);
     var h = '<div class="ctl' + (o.strong ? " ctl-strong" : "") + '"><label for="' + id + '">' + label + "</label>" +
       why(sc, field) + '<div class="ctl-in">';
     if (o.smax !== undefined) {
@@ -181,13 +190,16 @@
         '" step="' + (o.sstep || o.step) + '" value="' + val(value) + '" aria-label="' + esc(label) + ', cursore">';
     }
     h += '<span class="num">' + (o.pre ? '<span class="unit">' + o.pre + "</span>" : "") +
-      '<input type="number" inputmode="decimal" id="' + id + '"' + common +
-      ' min="' + (o.min || 0) + '"' + (o.max !== undefined ? ' max="' + o.max + '"' : "") +
-      ' step="' + o.step + '" value="' + val(value) + '"' + (o.wide ? ' class="wide"' : "") + ">" +
+      (fmt
+        ? '<input type="text" inputmode="numeric" id="' + id + '"' + common + ' data-fmt="1" data-step="' + o.step +
+          '" value="' + disp + '" class="wide num-fmt">'
+        : '<input type="number" inputmode="decimal" id="' + id + '"' + common +
+          ' min="' + (o.min || 0) + '"' + (o.max !== undefined ? ' max="' + o.max + '"' : "") +
+          ' step="' + o.step + '" value="' + disp + '">') +
       (o.unit ? '<span class="unit">' + o.unit + "</span>" : "") + "</span>" +
       '<button type="button" class="ctl-reset" data-scenario="' + sc + '" data-reset-field="' + field +
-      '" title="Ripristina predefinito (' + val(defaultField(sc, field)) + (o.unit ? " " + o.unit : "") +
-      ')" aria-label="Ripristina predefinito (' + val(defaultField(sc, field)) + ')" hidden>&#8634;</button></div></div>';
+      '" title="Ripristina predefinito (' + defDisp + (o.unit ? " " + o.unit : "") +
+      ')" aria-label="Ripristina predefinito (' + defDisp + ')" hidden>&#8634;</button></div></div>';
     return h;
   }
   function derived(sc, name) {
@@ -821,7 +833,7 @@
     if (!t.dataset || !t.dataset.field) return;
     var sc = t.dataset.scenario, field = t.dataset.field, s = state[sc];
     if (!s) return;
-    var v = parseFloat(t.value);
+    var v = parseInput(t);
     if (!isFinite(v) || v < 0) v = 0;
     if (SHARES.indexOf(field) >= 0) {
       var others = 0;
@@ -836,10 +848,11 @@
     var twin = twinOf(t);
     if (e.type === "change") {
       state[sc] = M.sanitise(s);
-      t.value = val(readField(sc, field));
-      if (twin) twin.value = t.value;
+      var nv = readField(sc, field);
+      t.value = fmtVal(nv, !!(t.dataset && t.dataset.fmt));
+      if (twin) twin.value = fmtVal(nv, !!(twin.dataset && twin.dataset.fmt));
     } else if (twin) {
-      twin.value = val(readField(sc, field));
+      twin.value = fmtVal(readField(sc, field), !!(twin.dataset && twin.dataset.fmt));
     }
     update();
   }
@@ -867,9 +880,10 @@
         state[rsc] = M.sanitise(state[rsc]);
         var inp = document.getElementById(rsc + "-" + rfield);
         if (inp) {
-          inp.value = val(readField(rsc, rfield));
+          var rv = readField(rsc, rfield);
+          inp.value = fmtVal(rv, !!(inp.dataset && inp.dataset.fmt));
           var tw = twinOf(inp);
-          if (tw) tw.value = inp.value;
+          if (tw) tw.value = fmtVal(rv, !!(tw.dataset && tw.dataset.fmt));
         }
         update();
       }
@@ -967,6 +981,18 @@
     var app = document.getElementById("app");
     app.addEventListener("input", onInput);
     app.addEventListener("change", onInput);
+    app.addEventListener("keydown", function (e) {
+      var t = e.target;
+      if (!t || !t.dataset || !t.dataset.fmt) return;
+      if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+      var step = parseFloat(t.dataset.step) || 1;
+      var cur = parseInput(t);
+      if (!isFinite(cur)) cur = 0;
+      var next = Math.max(0, cur + (e.key === "ArrowUp" ? step : -step));
+      t.value = fmtVal(next, true);
+      e.preventDefault();
+      onInput({ target: t, type: "input" });
+    });
     app.addEventListener("click", onClick);
     app.addEventListener("toggle", alignPairs, true);
     initCitePopover(app);

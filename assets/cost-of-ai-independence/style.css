@@ -252,7 +252,7 @@ ul.plain li { margin: 0.5rem 0; }
 .num { display: inline-flex; align-items: baseline; gap: 0.4rem; flex: 0 0 auto; }
 .unit { font-size: 0.84rem; color: var(--muted); white-space: nowrap; }
 
-#ti-article input[type="number"], select {
+#ti-article input[type="number"], #ti-article input.num-fmt, select {
   font: inherit;
   font-size: 0.92rem;
   font-variant-numeric: tabular-nums;
@@ -262,8 +262,8 @@ ul.plain li { margin: 0.5rem 0; }
   border-radius: 6px;
   padding: 0.3rem 0.45rem;
 }
-#ti-article input[type="number"] { width: 4.9rem; text-align: right; }
-input[type="number"].wide { width: 7.2rem; }
+#ti-article input[type="number"], #ti-article input.num-fmt { width: 4.9rem; text-align: right; }
+#ti-article input[type="number"].wide, #ti-article input.num-fmt.wide { width: 7.2rem; }
 #ti-article select { padding-right: 1.6rem; max-width: 100%; }
 input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible, a:focus-visible {
   outline: 2px solid var(--accent);
