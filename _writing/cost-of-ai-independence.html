@@ -139,7 +139,7 @@ sitemap: false
         <h2>The machines</h2>
         <div class="prose">
           <p>To size the hardware, we divide the peak token rate from step 3 by each system's measured throughput on InferenceX&nbsp;<a class="cite" href="#ref-18">[18]</a> (a public benchmark for agentic workloads&nbsp;<a class="cite" href="#ref-17">[17]</a>&nbsp;<a class="cite" href="#ref-19">[19]</a>). Each row assumes Switzerland's entire demand runs on that one system.</p>
-          <p>Throughput depends heavily on both the model and how fast it responds. We show two open-weight models: a frontier large model (<strong>Kimi K3.1 Pro</strong>, 2.8T parameters) and an efficient medium model (<strong>DeepSeek V4.1 Flash</strong>, 552B parameters). Faster per-user generation lowers total tokens per chip; pick a target speed below (default: 100 tok/s per chat or agent).</p>
+          <p>Throughput depends heavily on how many parameters a model activates per token and how fast it responds. Both models below are Mixture-of-Experts models: a large frontier model (<strong>Kimi K3.1 Pro</strong>, 2.8T total, 104B active) and a much smaller fast model (<strong>DeepSeek V4.1 Flash</strong>, 552B total, 8B to 16B active). Because the smaller model activates far fewer parameters per token, it needs a tiny fraction of the hardware. Faster per-user generation lowers total tokens per GPU; pick a target speed below.</p>
         </div>
         <div id="speed-box" class="speed"></div>
         <div id="systems" class="out"></div>

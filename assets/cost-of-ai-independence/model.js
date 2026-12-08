@@ -27,8 +27,8 @@
   ];
 
   var MODELS = [
-    { key: "kimi", label: "Kimi K3.1 Pro", size: "2.8T parameters" },
-    { key: "flash", label: "DeepSeek V4.1 Flash", size: "552B parameters" }
+    { key: "kimi", label: "Kimi K3.1 Pro", size: "2.8T total, 104B active" },
+    { key: "flash", label: "DeepSeek V4.1 Flash", size: "552B total, 8B to 16B active" }
   ];
 
   /*
