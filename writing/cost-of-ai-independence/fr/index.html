@@ -138,7 +138,7 @@ description: Une estimation du matériel, de l'énergie et du capital dont la Su
         <p class="step-n">Étape 4</p>
         <h2>Les machines</h2>
         <div class="prose">
-          <p>Pour dimensionner le matériel, nous divisons le débit de pointe de l'étape 3 par le débit mesuré de chaque système sur InferenceX&nbsp;<a class="cite" href="#ref-18">[18]</a> (un benchmark public pour les charges agentiques ; les puces exclusivement cloud comme les TPU et Trainium sont exclues&nbsp;<a class="cite" href="#ref-17">[17]</a>&nbsp;<a class="cite" href="#ref-19">[19]</a>). Chaque ligne suppose que toute la demande suisse tourne sur ce seul système.</p>
+          <p>Pour dimensionner le matériel, nous divisons le débit de pointe de l'étape 3 par le débit mesuré de chaque système sur InferenceX&nbsp;<a class="cite" href="#ref-18">[18]</a> (un benchmark public pour les charges agentiques&nbsp;<a class="cite" href="#ref-17">[17]</a>&nbsp;<a class="cite" href="#ref-19">[19]</a>). Chaque ligne suppose que toute la demande suisse tourne sur ce seul système.</p>
           <p>Le débit dépend fortement du modèle et de sa vitesse de réponse. Nous présentons deux modèles à poids ouverts : un grand modèle de pointe (<strong>Kimi K3.1 Pro</strong>, 2 800 milliards de paramètres) et un modèle moyen efficace (<strong>DeepSeek V4.1 Flash</strong>, 552 milliards de paramètres). Une génération plus rapide par utilisateur réduit le total de tokens par puce ; choisissez une vitesse cible ci-dessous (par défaut : 100 tok/s par chat ou agent).</p>
         </div>
         <div id="speed-box" class="speed"></div>

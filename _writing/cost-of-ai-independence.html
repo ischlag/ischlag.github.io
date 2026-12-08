@@ -138,7 +138,7 @@ sitemap: false
         <p class="step-n">Step 4</p>
         <h2>The machines</h2>
         <div class="prose">
-          <p>To size the hardware, we divide the peak token rate from step 3 by each system's measured throughput on InferenceX&nbsp;<a class="cite" href="#ref-18">[18]</a> (a public benchmark for agentic workloads; cloud-only chips such as TPUs and Trainium are excluded&nbsp;<a class="cite" href="#ref-17">[17]</a>&nbsp;<a class="cite" href="#ref-19">[19]</a>). Each row assumes Switzerland's entire demand runs on that one system.</p>
+          <p>To size the hardware, we divide the peak token rate from step 3 by each system's measured throughput on InferenceX&nbsp;<a class="cite" href="#ref-18">[18]</a> (a public benchmark for agentic workloads&nbsp;<a class="cite" href="#ref-17">[17]</a>&nbsp;<a class="cite" href="#ref-19">[19]</a>). Each row assumes Switzerland's entire demand runs on that one system.</p>
           <p>Throughput depends heavily on both the model and how fast it responds. We show two open-weight models: a frontier large model (<strong>Kimi K3.1 Pro</strong>, 2.8T parameters) and an efficient medium model (<strong>DeepSeek V4.1 Flash</strong>, 552B parameters). Faster per-user generation lowers total tokens per chip; pick a target speed below (default: 100 tok/s per chat or agent).</p>
         </div>
         <div id="speed-box" class="speed"></div>
