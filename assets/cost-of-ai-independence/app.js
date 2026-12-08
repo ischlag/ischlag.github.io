@@ -413,22 +413,30 @@
         "</div>";
     }
 
-    var maxTps = [1, 1];
+    var maxTps = 1;
     M.SYSTEMS.forEach(function (sys, i) {
       for (var j = 0; j < 2; j++) {
         var r = a.systems[i].rows[j];
-        if (r.tps) maxTps[j] = Math.max(maxTps[j], r.tps[1]);
+        if (r.tps) maxTps = Math.max(maxTps, r.tps[1]);
       }
     });
+
+    function numCell(rkRow, rfRow, sel) {
+      function one(r, isStrong) {
+        if (!r.systems) return '<span class="num-row is-na">' + countText(r) + "</span>";
+        return '<span class="num-row' + (isStrong ? " is-strong" : "") + '">' + countText(r) + "</span>";
+      }
+      return '<div class="num-stack">' + one(rkRow, sel && ref.model === 0) + one(rfRow, sel && ref.model === 1) + "</div>";
+    }
 
     function tpsRow(r, j, isStrong) {
       var cls = j === 0 ? "m-large" : "m-small";
       if (!r.tps) {
         return '<div class="tps-wrap"><span class="tps-bar" aria-hidden="true"></span><span class="tps-v tps-na">Not measured**</span></div>';
       }
-      var w = Math.min(100, r.tps[1] / maxTps[j] * 100);
+      var w = Math.min(100, r.tps[1] / maxTps * 100);
       return '<div class="tps-wrap' + (isStrong ? " is-strong" : "") + '"><span class="tps-bar" aria-hidden="true"><span class="tps-fill ' +
-        cls + '" style="width:' + w.toFixed(1) + '%"></span></span><span class="tps-v">' + range(r.tps, int) + " tok/s</span></div>";
+        cls + '" style="width:' + w.toFixed(2) + '%"></span></span><span class="tps-v">' + range(r.tps, int) + " tok/s</span></div>";
     }
 
     h += '<div class="sys-pick-head">' +
@@ -439,23 +447,25 @@
       "</span></div>" +
       '<div class="scroll"><table class="chart"><colgroup>' +
       '<col class="c-sys"><col class="c-gpu"><col class="c-yr"><col class="c-t"><col class="c-f"><col class="c-tps">' +
-      '</colgroup><thead><tr><th scope="col">System</th><th scope="col">GPUs</th><th scope="col">Year</th><th scope="col">Today</th><th scope="col">2030</th>' +
-      '<th scope="col" class="tps-h">Throughput per GPU</th></tr></thead><tbody>';
+      '</colgroup><thead><tr><th scope="col" rowspan="2">System</th><th scope="col" rowspan="2">GPUs</th><th scope="col" rowspan="2">Year</th>' +
+      '<th scope="colgroup" colspan="2" class="grp-h">Systems needed</th>' +
+      '<th scope="col" rowspan="2" class="tps-h">Throughput per GPU</th></tr>' +
+      '<tr><th scope="col">Today</th><th scope="col">2030</th></tr></thead><tbody>';
 
     M.SYSTEMS.forEach(function (sys, i) {
       var ra = a.systems[i].rows[ref.model], rb = b.systems[i].rows[ref.model];
-      var rkRow = a.systems[i].rows[0], rfRow = a.systems[i].rows[1];
+      var rkA = a.systems[i].rows[0], rfA = a.systems[i].rows[1];
+      var rkB = b.systems[i].rows[0], rfB = b.systems[i].rows[1];
       var sel = i === ref.sys;
       var canPick = !!(ra.systems && rb.systems);
       var cls = (ra.kind === "measured" ? "" : "flagged") + (sel ? " is-ref" : "") + (canPick ? " pickable" : "");
       var yr = sys.year || ({ vr: 2026, gb300: 2025, gb200: 2024, b300: 2025, b200: 2024, mi355x: 2025, h200: 2024, h100: 2022 })[sys.key] || "";
       var pickAttr = canPick ? ' data-pick-sys="' + i + '" data-pick-model="' + ref.model + '"' : "";
-      h += "<tr" + (cls.trim() ? ' class="' + cls.trim() + '"' : "") + pickAttr + '><th scope="row">' + esc(sys.label) + " " + sys.unit + "s" +
-        (sel ? ' <span class="tag">selected</span>' : "") + "</th>" +
-        '<td class="gpu">' + sys.gpus + '</td><td class="n">' + yr + '</td><td class="n">' + countText(ra) + '</td><td class="n">' + countText(rb) + "</td>" +
+      h += "<tr" + (cls.trim() ? ' class="' + cls.trim() + '"' : "") + pickAttr + '><th scope="row">' + esc(sys.label) + " " + sys.unit + "s</th>" +
+        '<td class="gpu">' + sys.gpus + '</td><td class="n">' + yr + '</td><td>' + numCell(rkA, rfA, sel) + '</td><td>' + numCell(rkB, rfB, sel) + "</td>" +
         '<td class="tps-c"><div class="tps-stack">' +
-        tpsRow(rkRow, 0, sel && ref.model === 0) +
-        tpsRow(rfRow, 1, sel && ref.model === 1) +
+        tpsRow(rkA, 0, sel && ref.model === 0) +
+        tpsRow(rfA, 1, sel && ref.model === 1) +
         "</div></td></tr>";
     });
     return h + "</tbody></table></div>";
