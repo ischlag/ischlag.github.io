@@ -204,18 +204,10 @@
 
   function agentControls(sc) {
     var s = state[sc];
-    var h = '<div class="tier"><h4 class="tier-h">Share of companies running always-on agents</h4>' + why(sc, "coShare");
-    M.SIZE_CLASSES.forEach(function (c) {
-      h += ctl(sc, "co-" + c.key, esc(c.label) + " employed", s.coShare[c.key], { max: 100, step: 1, unit: "%", smax: 100, sstep: 1 }) +
-        derived(sc, "co-" + c.key);
-    });
-    h += "</div>";
-    h += '<div class="tier"><h4 class="tier-h">How many always-on agents, and how much do they work?</h4>' +
-      ctl(sc, "agentsPer100", "Always-on agents per 100 employees", s.agentsPer100, { step: 1, unit: "agents", smax: 100, sstep: 1 }) +
-      '<p class="derived">At least one agent per company that runs them.</p>' +
+    return '<div class="tier"><h4 class="tier-h">How many always-on agents, and how much do they work?</h4>' +
+      ctl(sc, "agentsPer100", "Always-on agents per 100 employed", s.agentsPer100, { step: 0.1, unit: "agents", smax: 20, sstep: 0.1 }) +
       ctl(sc, "alwaysOnHours", "Hours a day an always-on agent works", s.alwaysOnHours, { max: 24, step: 0.5, unit: "hours a day", smax: 24, sstep: 0.5 }) +
       derived(sc, "agent-equiv") + "</div>";
-    return h;
   }
 
   function overheadControls(sc) {
@@ -315,11 +307,6 @@
       }
       setText(sc + "-d-" + k, how + " = " + sig3(x.perPerson) + " output tokens a day per person");
     });
-    r.classes.forEach(function (c) {
-      var per = plain(c.perCompany);
-      setText(sc + "-d-co-" + c.key, int(c.companiesRunning) + " of " + int(c.companies) + " companies, " +
-        per + (per === "1" ? " agent" : " agents") + " each on average: " + int(c.agents) + " agents");
-    });
     setText(sc + "-d-agent-equiv", plain(r.input.alwaysOnHours) + " hours × " + int(r.input.agentTokHour) + " tokens per agent-hour = " + sig3(r.input.tokensPerAgent) + " output tokens a day per agent");
     var maxPerHour = r.speed * 3600;
     setText(sc + "-d-agent-hour", plain(r.agentHourTokens / maxPerHour * 100) + "% of the " + int(maxPerHour) + " tokens an agent would produce in an hour at " + r.speed + " tokens per second without pause");
@@ -343,14 +330,9 @@
     return h + "</tbody></table></div>";
   }
 
-  function agentsOut(r, max) {
+  function agentsOut(r) {
     return '<div class="figs">' + figure("Always-on agents", sig3(r.agents)) +
-      figure("Their output tokens per day", tokens(r.alwaysOn)) + "</div>" +
-      '<p class="note">Across all 5.41 million employed people, that is ' + fixed(r.agents / M.EMPLOYED * 100, 1) + " always-on agents per 100 employed (market-economy enterprises only; public sector not counted).</p>" +
-      '<p class="viz-l">Agents, by company size</p>' +
-      bars(r.classes.map(function (c) {
-        return { label: esc(c.label), value: c.agents, text: int(c.agents), cls: "b-always" };
-      }), max);
+      figure("Their output tokens per day", tokens(r.alwaysOn)) + "</div>";
   }
 
   function dayOut(a, b) {
@@ -724,10 +706,8 @@
     updateDerived("future", b);
     setHtml("people-out-today", peopleOut(a));
     setHtml("people-out-future", peopleOut(b));
-    var maxAgents = 0;
-    a.classes.concat(b.classes).forEach(function (c) { maxAgents = Math.max(maxAgents, c.agents); });
-    setHtml("agents-out-today", agentsOut(a, maxAgents));
-    setHtml("agents-out-future", agentsOut(b, maxAgents));
+    setHtml("agents-out-today", agentsOut(a));
+    setHtml("agents-out-future", agentsOut(b));
     setHtml("day-out", dayOut(a, b));
     setHtml("busy-out-today", busyOut(a));
     setHtml("busy-out-future", busyOut(b));

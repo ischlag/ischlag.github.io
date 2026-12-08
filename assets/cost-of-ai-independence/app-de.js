@@ -236,18 +236,10 @@
 
   function agentControls(sc) {
     var s = state[sc];
-    var h = '<div class="tier"><h4 class="tier-h">Anteil der Unternehmen mit Always-on-Agenten</h4>' + why(sc, "coShare");
-    M.SIZE_CLASSES.forEach(function (c) {
-      h += ctl(sc, "co-" + c.key, esc(SIZE_CLASS_LABEL[c.key] || c.label), s.coShare[c.key], { max: 100, step: 1, unit: "%", smax: 100, sstep: 1 }) +
-        derived(sc, "co-" + c.key);
-    });
-    h += "</div>";
-    h += '<div class="tier"><h4 class="tier-h">Wie viele Always-on-Agenten, und wie viel arbeiten sie?</h4>' +
-      ctl(sc, "agentsPer100", "Always-on-Agenten pro 100 Beschäftigte", s.agentsPer100, { step: 1, unit: "Agenten", smax: 100, sstep: 1 }) +
-      '<p class="derived">Mindestens ein Agent pro Unternehmen, das solche betreibt.</p>' +
-      ctl(sc, "alwaysOnHours", "Stunden pro Tag, die ein Always-on-Agent arbeitet", s.alwaysOnHours, { max: 24, step: 0.5, unit: "Std./Tag", smax: 24, sstep: 0.5 }) +
+    return '<div class="tier"><h4 class="tier-h">Wie viele Always-on-Agenten, und wie viel arbeiten sie?</h4>' +
+      ctl(sc, "agentsPer100", "Always-on-Agenten pro 100 Erwerbstätige", s.agentsPer100, { step: 0.1, unit: "Agenten", smax: 20, sstep: 0.1 }) +
+      ctl(sc, "alwaysOnHours", "Stunden pro Tag, die ein Always-on-Agent arbeitet", s.alwaysOnHours, { max: 24, step: 0.5, unit: "Stunden pro Tag", smax: 24, sstep: 0.5 }) +
       derived(sc, "agent-equiv") + "</div>";
-    return h;
   }
 
   function overheadControls(sc) {
@@ -347,11 +339,6 @@
       }
       setText(sc + "-d-" + k, how + " = " + sig3(x.perPerson) + " Ausgabe-Tokens pro Tag und Person");
     });
-    r.classes.forEach(function (c) {
-      var per = plain(c.perCompany);
-      setText(sc + "-d-co-" + c.key, int(c.companiesRunning) + " von " + int(c.companies) + " Unternehmen, im Schnitt je " +
-        per + (per === "1" ? " Agent" : " Agenten") + ": " + int(c.agents) + " Agenten");
-    });
     setText(sc + "-d-agent-equiv", plain(r.input.alwaysOnHours) + " Stunden × " + int(r.input.agentTokHour) + " Tokens pro Agentenstunde = " + sig3(r.input.tokensPerAgent) + " Ausgabe-Tokens pro Tag und Agent");
     var maxPerHour = r.speed * 3600;
     setText(sc + "-d-agent-hour", plain(r.agentHourTokens / maxPerHour * 100) + "% der " + int(maxPerHour) + " Tokens, die ein Agent bei " + r.speed + " Tokens pro Sekunde ohne Pause in einer Stunde erzeugen würde");
@@ -375,14 +362,9 @@
     return h + "</tbody></table></div>";
   }
 
-  function agentsOut(r, max) {
+  function agentsOut(r) {
     return '<div class="figs">' + figure("Always-on-Agenten", sig3(r.agents)) +
-      figure("Deren Ausgabe-Tokens pro Tag", tokens(r.alwaysOn)) + "</div>" +
-      '<p class="note">Über alle 5.41 Millionen Erwerbstätigen sind das ' + fixed(r.agents / M.EMPLOYED * 100, 1) + " Always-on-Agenten pro 100 Erwerbstätige (nur marktwirtschaftliche Unternehmen; öffentlicher Sektor nicht gezählt).</p>" +
-      '<p class="viz-l">Agenten, nach Unternehmensgrösse</p>' +
-      bars(r.classes.map(function (c) {
-        return { label: esc(SIZE_CLASS_SHORT[c.key] || c.label), value: c.agents, text: int(c.agents), cls: "b-always" };
-      }), max);
+      figure("Deren Ausgabe-Tokens pro Tag", tokens(r.alwaysOn)) + "</div>";
   }
 
   function dayOut(a, b) {
@@ -761,10 +743,8 @@
     updateDerived("future", b);
     setHtml("people-out-today", peopleOut(a));
     setHtml("people-out-future", peopleOut(b));
-    var maxAgents = 0;
-    a.classes.concat(b.classes).forEach(function (c) { maxAgents = Math.max(maxAgents, c.agents); });
-    setHtml("agents-out-today", agentsOut(a, maxAgents));
-    setHtml("agents-out-future", agentsOut(b, maxAgents));
+    setHtml("agents-out-today", agentsOut(a));
+    setHtml("agents-out-future", agentsOut(b));
     setHtml("day-out", dayOut(a, b));
     setHtml("busy-out-today", busyOut(a));
     setHtml("busy-out-future", busyOut(b));

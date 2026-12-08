@@ -184,8 +184,7 @@
       powerHours: 8,          // hours a day the agents run, power tier (today)
       powerParallel: 4,       // agents running at once, power tier (today)
       agentTokHour: 50000,    // output tokens one agent produces per hour of work, waiting included
-      coShare: { micro: 2, small: 5, medium: 15, large: 40 }, // % of companies
-      agentsPer100: 2,        // always-on agents per 100 employees, in companies that run them (today)
+      agentsPer100: 0.6,      // always-on agents per 100 employed people (today)
       alwaysOnHours: 4,       // hours a day an always-on agent actually works (today)
       windowHours: 8,         // length of the working day over which people's use is spread
       overhead: 20,           // % on top of the power of the systems, for cooling and the building
@@ -207,8 +206,7 @@
     s.powerHours = 12;
     s.agentParallel = 3;
     s.powerParallel = 8;
-    s.coShare = { micro: 10, small: 17, medium: 30, large: 55 };
-    s.agentsPer100 = 10;
+    s.agentsPer100 = 3.6;
     s.alwaysOnHours = 8;
     s.price = 0.24;         // 2025 price plus one centime a year, the pace of 2015 to 2025
     return s;
@@ -244,11 +242,6 @@
     o.agentParallel = Math.max(0, num(s.agentParallel, d.agentParallel));
     o.powerParallel = Math.max(0, num(s.powerParallel, d.powerParallel));
     o.agentTokHour = Math.max(0, num(s.agentTokHour, d.agentTokHour));
-    o.coShare = {};
-    SIZE_CLASSES.forEach(function (c) {
-      var v = s.coShare ? s.coShare[c.key] : undefined;
-      o.coShare[c.key] = clamp(num(v, d.coShare[c.key]), 0, 100);
-    });
     o.agentsPer100 = Math.max(0, num(s.agentsPer100, d.agentsPer100));
     o.alwaysOnHours = clamp(num(s.alwaysOnHours, d.alwaysOnHours), 0, 24);
     o.tokensPerAgent = o.alwaysOnHours * o.agentTokHour;
@@ -311,21 +304,7 @@
       return { key: t.key, label: t.label, share: t.share, people: people, perPerson: t.perPerson, tokens: tokens };
     });
 
-    var agents = 0;
-    var classes = SIZE_CLASSES.map(function (c) {
-      var share = s.coShare[c.key] / 100;
-      var potential = Math.max(c.companies, c.employed * s.agentsPer100 / 100);
-      var n = share * potential;
-      agents += n;
-      return {
-        key: c.key, label: c.label, companies: c.companies, employed: c.employed,
-        share: s.coShare[c.key],
-        companiesRunning: share * c.companies,
-        perCompany: potential / c.companies,
-        agents: n,
-        tokens: n * s.tokensPerAgent
-      };
-    });
+    var agents = EMPLOYED * s.agentsPer100 / 100;
     var alwaysOn = agents * s.tokensPerAgent;
 
     // Busy hours. People's use is spread evenly over the working day, so the
@@ -362,7 +341,6 @@
       agentEquivHours: agentHourTokens > 0 ? s.tokensPerAgent / agentHourTokens : 0,
       tiers: tiers,
       human: human,
-      classes: classes,
       agents: agents,
       alwaysOn: alwaysOn,
       total: human + alwaysOn,
