@@ -6,7 +6,7 @@ noindex: true
 sitemap: false
 description: Une estimation du matériel, de l'énergie et du capital dont la Suisse a besoin pour répondre à sa propre demande en IA, aujourd'hui et en 2030.
 ---
-<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=16" | relative_url }}">
+<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=17" | relative_url }}">
 <div id="ti-article">
 
   <header class="hero">
@@ -159,31 +159,19 @@ description: Une estimation du matériel, de l'énergie et du capital dont la Su
         <p class="step-n">Étape 5</p>
         <h2>Puissance et énergie</h2>
         <div class="prose">
-          <p>Dans cette étape, nous calculons la puissance électrique appelée par le matériel de l'étape 4. Nous multiplions le nombre de systèmes par la puissance d'un système, pour laquelle nous utilisons le milieu de sa fourchette publiée&nbsp;<a class="cite" href="#ref-20">[20]</a>. Un centre de données consomme davantage que ses seuls systèmes, en raison du refroidissement, de la conversion électrique et du bâtiment. Nous ajoutons cela sous forme d'un surcoût énergétique en pourcentage, que vous pouvez modifier ci-dessous.</p>
-          <p>Pour l'énergie, nous supposons que les systèmes fonctionnent à pleine puissance toute la journée et toute l'année.</p>
+          <p>Dans cette étape, nous traduisons les systèmes de l'étape 4 en puissance électrique et en électricité annuelle. Nous multiplions le nombre de systèmes par le milieu de la fourchette publiée de chaque système&nbsp;<a class="cite" href="#ref-20">[20]</a>, ajoutons le surcoût énergétique du centre de données (refroidissement, conversion et bâtiment) et supposons un fonctionnement à pleine puissance toute l'année.</p>
+          <div class="why-data" hidden>
+            <p id="why-today-overhead">Les nouveaux centres de données suisses sont planifiés avec un surcoût énergétique d'environ 15 % : c'est la valeur de planification du site de 36 MW en construction à Beringen&nbsp;<a class="cite" href="#ref-21">[21]</a>. Les sites plus anciens ont besoin de davantage. Nous retenons 20 % pour aujourd'hui et pour 2030.</p>
+            <span id="cite-bfe">&nbsp;<a class="cite" href="#ref-22">[22]</a></span><span id="cite-dc">&nbsp;<a class="cite" href="#ref-23">[23]</a></span><span id="cite-zurich">&nbsp;<a class="cite" href="#ref-24">[24]</a></span><span id="cite-gotthard">&nbsp;<a class="cite" href="#ref-28">[28]</a></span><span id="cite-speech">&nbsp;<a class="cite" href="#ref-29">[29]</a></span>
+          </div>
         </div>
-        <div class="pair">
-          <div class="col"><h3 class="col-h">Aujourd'hui</h3><div id="over-today" class="controls"></div></div>
-          <div class="col"><h3 class="col-h">2030</h3><div id="over-future" class="controls"></div></div>
-        </div>
-        <div class="why-data" hidden>
-          <p id="why-today-overhead">Les nouveaux centres de données suisses sont planifiés avec un surcoût énergétique d'environ 15 % : c'est la valeur de planification du site de 36 MW en construction à Beringen&nbsp;<a class="cite" href="#ref-21">[21]</a>. Les sites plus anciens ont besoin de davantage. Nous retenons 20 %.</p>
-          <p id="why-future-overhead">Même hypothèse qu'aujourd'hui.</p>
-        </div>
-        <h3 class="sub-h">Puissance et énergie pour tous les systèmes</h3>
-        <div id="power-table" class="out"></div>
-        <p class="note">Chaque ligne est une manière de couvrir toute la demande : le nombre de systèmes de ce type, ainsi que la puissance et l'énergie qu'ils consomment avec le surcoût, aujourd'hui et en 2030. Les lignes marquées (estimation), * et ** portent les réserves indiquées à l'étape 4.</p>
-
-        <h3 class="sub-h">Un système à l'échelle suisse</h3>
-        <div class="prose">
-          <p>Pour donner un sens à ces chiffres, nous comparons un système et un modèle à des ordres de grandeur suisses. Nos chiffres ici incluent le surcoût énergétique.</p>
-          <div class="why-data" hidden><span id="cite-bfe">&nbsp;<a class="cite" href="#ref-22">[22]</a></span><span id="cite-dc">&nbsp;<a class="cite" href="#ref-23">[23]</a></span><span id="cite-zurich">&nbsp;<a class="cite" href="#ref-24">[24]</a></span><span id="cite-gotthard">&nbsp;<a class="cite" href="#ref-28">[28]</a></span><span id="cite-speech">&nbsp;<a class="cite" href="#ref-29">[29]</a></span></div>
-        </div>
-        <div class="refcard">
-          <p>Sélectionnez le système et le modèle pour cette comparaison. Par défaut, il s'agit du rack Vera Rubin avec le grand modèle : c'est le système le plus récent, et le grand modèle est le plus exigeant des deux.</p>
-          <div id="ref-box"></div>
-        </div>
+        <div id="over-today" class="controls single-ctl"></div>
         <div id="power-out" class="out"></div>
+        <details class="bench-notes all-sys-details">
+          <summary>Comparer la puissance et l'énergie pour tous les systèmes</summary>
+          <div id="power-table" class="out"></div>
+          <p class="note">Chaque ligne est une manière de couvrir toute la demande : le nombre de systèmes de ce type, ainsi que la puissance et l'énergie annuelle qu'ils consomment avec le surcoût, aujourd'hui et en 2030. Les lignes marquées (estimation), * et ** portent les réserves indiquées à l'étape 4.</p>
+        </details>
       </div>
     </section>
 
@@ -317,5 +305,5 @@ description: Une estimation du matériel, de l'énergie et du capital dont la Su
     <div class="wrap"><p>Tous les chiffres sont des estimations. Décembre 2026. <a href="{{ "/writing/" | relative_url }}">&larr; Tous les articles</a></p></div>
   </footer>
 </div>
-<script src="{{ "/assets/cost-of-ai-independence/model.js?v=16" | relative_url }}"></script>
-<script src="{{ "/assets/cost-of-ai-independence/app-fr.js?v=16" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/model.js?v=17" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/app-fr.js?v=17" | relative_url }}"></script>

@@ -6,7 +6,7 @@ noindex: true
 sitemap: false
 description: Eine Schätzung von Hardware, Energie und Kapital, die die Schweiz braucht, um ihren eigenen Bedarf an KI zu decken, heute und 2030.
 ---
-<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=16" | relative_url }}">
+<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=17" | relative_url }}">
 <div id="ti-article">
 
   <header class="hero">
@@ -159,31 +159,19 @@ description: Eine Schätzung von Hardware, Energie und Kapital, die die Schweiz 
         <p class="step-n">Schritt 5</p>
         <h2>Leistung und Energie</h2>
         <div class="prose">
-          <p>In diesem Schritt berechnen wir, wie viel Leistung die Hardware aus Schritt 4 zieht. Wir multiplizieren die Anzahl Systeme mit der Leistung eines Systems, wofür wir die Mitte der veröffentlichten Spanne verwenden&nbsp;<a class="cite" href="#ref-20">[20]</a>. Ein Rechenzentrum zieht mehr Leistung als seine Systeme, wegen Kühlung, Stromwandlung und Gebäude. Wir schlagen dies als prozentualen Zuschlag drauf, den Sie unten anpassen können.</p>
-          <p>Für die Energie nehmen wir an, dass die Systeme rund um die Uhr und das ganze Jahr über unter Volllast laufen.</p>
+          <p>In diesem Schritt rechnen wir die Systeme aus Schritt 4 in Leistung und Jahresstrombedarf um. Wir multiplizieren die Anzahl Systeme mit der Mitte der veröffentlichten Leistungsspanne&nbsp;<a class="cite" href="#ref-20">[20]</a>, schlagen den Rechenzentrums-Zuschlag für Kühlung, Stromwandlung und Gebäude drauf und nehmen ganzjährigen Volllastbetrieb an.</p>
+          <div class="why-data" hidden>
+            <p id="why-today-overhead">Neue Schweizer Rechenzentren werden mit einem Zuschlag von rund 15% geplant: Das ist der Planungswert der im Bau befindlichen 36-MW-Anlage in Beringen&nbsp;<a class="cite" href="#ref-21">[21]</a>. Ältere Anlagen brauchen mehr. Wir setzen 20% für heute und 2030 an.</p>
+            <span id="cite-bfe">&nbsp;<a class="cite" href="#ref-22">[22]</a></span><span id="cite-dc">&nbsp;<a class="cite" href="#ref-23">[23]</a></span><span id="cite-zurich">&nbsp;<a class="cite" href="#ref-24">[24]</a></span><span id="cite-gotthard">&nbsp;<a class="cite" href="#ref-28">[28]</a></span><span id="cite-speech">&nbsp;<a class="cite" href="#ref-29">[29]</a></span>
+          </div>
         </div>
-        <div class="pair">
-          <div class="col"><h3 class="col-h">Heute</h3><div id="over-today" class="controls"></div></div>
-          <div class="col"><h3 class="col-h">2030</h3><div id="over-future" class="controls"></div></div>
-        </div>
-        <div class="why-data" hidden>
-          <p id="why-today-overhead">Neue Schweizer Rechenzentren werden mit einem Zuschlag von rund 15% geplant: Das ist der Planungswert der im Bau befindlichen 36-MW-Anlage in Beringen&nbsp;<a class="cite" href="#ref-21">[21]</a>. Ältere Anlagen brauchen mehr. Wir setzen 20% an.</p>
-          <p id="why-future-overhead">Gleiche Annahme wie heute.</p>
-        </div>
-        <h3 class="sub-h">Leistung und Energie für alle Systeme</h3>
-        <div id="power-table" class="out"></div>
-        <p class="note">Jede Zeile ist eine Möglichkeit, den gesamten Bedarf zu decken: die Anzahl Systeme dieses Typs sowie die Leistung und Energie, die sie einschliesslich Zuschlag ziehen, heute und 2030. Mit (Schätzung), * und ** markierte Zeilen unterliegen den in Schritt 4 genannten Einschränkungen.</p>
-
-        <h3 class="sub-h">Ein System in Schweizer Massstäben</h3>
-        <div class="prose">
-          <p>Um diese Zahlen greifbar zu machen, vergleichen wir ein System und Modell mit Schweizer Vergleichsgrössen. Unsere Zahlen hier enthalten den Zuschlag.</p>
-          <div class="why-data" hidden><span id="cite-bfe">&nbsp;<a class="cite" href="#ref-22">[22]</a></span><span id="cite-dc">&nbsp;<a class="cite" href="#ref-23">[23]</a></span><span id="cite-zurich">&nbsp;<a class="cite" href="#ref-24">[24]</a></span><span id="cite-gotthard">&nbsp;<a class="cite" href="#ref-28">[28]</a></span><span id="cite-speech">&nbsp;<a class="cite" href="#ref-29">[29]</a></span></div>
-        </div>
-        <div class="refcard">
-          <p>Wählen Sie System und Modell für diesen Vergleich. Standard ist das Vera-Rubin-Rack mit dem grossen Modell: Es ist das neueste System, und das grosse Modell ist das anspruchsvollere der beiden.</p>
-          <div id="ref-box"></div>
-        </div>
+        <div id="over-today" class="controls single-ctl"></div>
         <div id="power-out" class="out"></div>
+        <details class="bench-notes all-sys-details">
+          <summary>Leistung und Energie über alle Systeme vergleichen</summary>
+          <div id="power-table" class="out"></div>
+          <p class="note">Jede Zeile ist eine Möglichkeit, den gesamten Bedarf zu decken: die Anzahl Systeme dieses Typs sowie die Leistung und Jahresenergie, die sie einschliesslich Zuschlag ziehen, heute und 2030. Mit (Schätzung), * und ** markierte Zeilen unterliegen den in Schritt 4 genannten Einschränkungen.</p>
+        </details>
       </div>
     </section>
 
@@ -317,5 +305,5 @@ description: Eine Schätzung von Hardware, Energie und Kapital, die die Schweiz 
     <div class="wrap"><p>Alle Zahlen sind Schätzungen. Dezember 2026. <a href="{{ "/writing/" | relative_url }}">&larr; Alle Beiträge</a></p></div>
   </footer>
 </div>
-<script src="{{ "/assets/cost-of-ai-independence/model.js?v=16" | relative_url }}"></script>
-<script src="{{ "/assets/cost-of-ai-independence/app-de.js?v=16" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/model.js?v=17" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/app-de.js?v=17" | relative_url }}"></script>

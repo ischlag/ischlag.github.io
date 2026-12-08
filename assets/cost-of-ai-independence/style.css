@@ -686,8 +686,8 @@ table.chart col.c-f { width: 6.4rem; }
 table.chart col.c-tps { width: auto; }
 table.chart thead th.grp-h { text-align: center; border-bottom: 1px solid var(--rule); padding-bottom: 0.25rem; }
 table.chart th:first-child { padding-left: 0.65rem; }
-table.chart tbody th { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
-table.chart tbody td { vertical-align: middle; }
+#ti-article table.chart tbody th { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
+#ti-article table.chart tbody td { vertical-align: middle; }
 table.chart tbody tr.is-ref th:first-child { padding-left: 0.65rem; border-left: none; box-shadow: inset 3px 0 0 var(--accent); }
 table.chart td.gpu { color: var(--muted); }
 table.chart tbody tr.pickable { cursor: pointer; }
@@ -713,6 +713,11 @@ table.chart td.tps-c { padding-left: 1rem; text-align: left; }
 .tps-v { flex: 0 0 auto; min-width: 5.8rem; text-align: right; font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .tps-wrap.is-strong .tps-v { color: var(--text); font-weight: 700; }
 .tps-na { color: var(--faint); font-style: italic; font-size: 0.74rem; }
+
+.single-ctl { max-width: 28rem; margin: 0.75rem 0 1.4rem; }
+.all-sys-details { margin-top: 1.5rem; }
+.all-sys-details > summary { font-size: 0.88rem; }
+.all-sys-details[open] > summary { margin-bottom: 0.75rem; }
 
 .bench-notes { margin-top: 0.75rem; }
 .bench-notes > summary {

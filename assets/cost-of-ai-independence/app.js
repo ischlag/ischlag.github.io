@@ -469,7 +469,7 @@
       '<div class="scroll"><table class="chart"><colgroup>' +
       '<col class="c-sys"><col class="c-gpu"><col class="c-yr"><col class="c-t"><col class="c-f"><col class="c-tps">' +
       '</colgroup><thead><tr><th scope="col" rowspan="2">System</th><th scope="col" rowspan="2">GPUs</th><th scope="col" rowspan="2">Year</th>' +
-      '<th scope="colgroup" colspan="2" class="grp-h">Systems needed</th>' +
+      '<th scope="colgroup" colspan="2" class="grp-h">Systems needed to serve peak tokens</th>' +
       '<th scope="col" rowspan="2" class="tps-h">Throughput per GPU</th></tr>' +
       '<tr><th scope="col">Today</th><th scope="col">2030</th></tr></thead><tbody>';
 
@@ -551,17 +551,17 @@
     var S = M.SWISS;
     var ra = refRow(a), rb = refRow(b);
     if (!ra.totalMW || !rb.totalMW) {
-      return '<p class="ref-line">For ' + refName() + ': not measured on InferenceX, so no power or energy estimate is shown.</p>';
+      return '<p class="ref-line">For ' + refName() + ' (<a href="#machines">change in step 4</a>): not measured on InferenceX, so no power or energy estimate is shown.</p>';
     }
     var ca = ctxPair(ra), cb = ctxPair(rb);
     var mark = MARK[ra.kind];
     function col(label, r, c) {
       return '<div class="col"><h3 class="col-h">' + label + "</h3>" + '<div class="figs">' +
         figure("Power, with overhead", range(r.totalMW, mw) + " MW" + mark) +
-        figure("Energy per year", ctxRange(c, "twhYear", twh) + " TWh" + mark, range(r.energyMWh, mwh) + " MWh per day") +
+        figure("Energy per year", ctxRange(c, "twhYear", twh) + " TWh" + mark, ctxRange(c, "ofFinalConsumption", pct) + " of Swiss electricity") +
         "</div></div>";
     }
-    var h = '<p class="ref-line">For ' + refName() + ":</p>" +
+    var h = '<p class="ref-line">For <strong>' + refName() + '</strong> (<a href="#machines">change in step 4</a>):</p>' +
       '<div class="pair">' + col("Today", ra, ca) + col("2030", rb, cb) + "</div>";
 
     var rows = [
@@ -668,17 +668,17 @@
         { label: "2030", value: rb.hardware, text: range(rb.hardware, usd), cls: "b-future" },
         { label: "Gotthard Base Tunnel" + cite("gotthard"), value: S.gotthardUSD, text: "about " + usd(S.gotthardUSD) + " (CHF 12.2B)", cls: "b-fix" }
       ], hMax, "short") +
-      '<p class="note">' + esc(sys.label) + " " + sys.unit + "s serving a " + esc(mod.label) + "-sized model at " + a.speed + ' tokens per second per user (change in <a href="#power">step 5</a>). Grey bars are Swiss reference values.</p></div>';
+      '<p class="note">' + esc(sys.label) + " " + sys.unit + "s serving a " + esc(mod.label) + "-sized model at " + a.speed + ' tokens per second per user (change in <a href="#machines">step 4</a>). Grey bars are Swiss reference values.</p></div>';
   }
 
-  // The practical conclusion: follows the selected system and model from step 5.
+  // The practical conclusion: follows the selected system and model from step 4.
   function conclusionHtml(a, b) {
     var sys = M.SYSTEMS[ref.sys], mod = M.MODELS[ref.model];
     var ra = refRow(a), rb = refRow(b);
     var firstPara;
     if (!ra.totalMW || !rb.totalMW) {
       firstPara = "<p><strong>What it takes to serve Swiss demand.</strong> " + esc(sys.label) + " " + sys.unit + "s serving a " + esc(mod.label) + "-sized model" +
-        ' were not measured on InferenceX. Select another system or model in <a href="#power">step 5</a> to see the hardware and energy figures here.</p>';
+        ' were not measured on InferenceX. Select another system or model in <a href="#machines">step 4</a> to see the hardware and energy figures here.</p>';
     } else {
       var cb = M.context(rb.totalMW[1]);
       function units(r) { return "about " + range(r.systems, sig3) + " " + sys.unit + (r.systems[1] === 1 ? "" : "s"); }
@@ -762,7 +762,7 @@
     setHtml("power-out", powerOut(a, b));
     setHtml("power-table", fullTable(a, b, [COL_SYSTEMS,
       { title: "Power, with overhead", f: function (r) { return r.totalMW ? range(r.totalMW, mw) + " MW" : "Not measured"; } },
-      { title: "Energy per day", f: function (r) { return r.energyMWh ? range(r.energyMWh, mwh) + " MWh" : "Not measured"; } }
+      { title: "Energy per year", f: function (r) { return r.totalMW ? ctxRange(ctxPair(r), "twhYear", function (v) { return v > 0 && v < 0.005 ? "<0.01" : twh(v); }) + " TWh" : "Not measured"; } }
     ], false));
     setText("cost-table-h", "Cost to serve the estimated national demand (" + tokens(a.total) + " tokens/day today, " + tokens(b.total) + " in 2030), by system");
     setHtml("cost-table", fullTable(a, b, [COL_SYSTEMS,
@@ -855,11 +855,13 @@
       s.coShare[field.slice(3)] = Math.min(v, 100);
     } else {
       s[field] = v;
+      if (field === "overhead") state.future.overhead = v;
     }
     var twin = twinOf(t);
     if (e.type === "change") {
       // On leaving the field, show the value the model actually uses.
       state[sc] = M.sanitise(s);
+      if (field === "overhead") state.future.overhead = state[sc].overhead;
       var nv = readField(sc, field);
       t.value = fmtVal(nv, !!(t.dataset && t.dataset.fmt));
       if (twin) twin.value = fmtVal(nv, !!(twin.dataset && twin.dataset.fmt));
@@ -908,8 +910,10 @@
           state[rsc].coShare[rfield.slice(3)] = dv;
         } else {
           state[rsc][rfield] = dv;
+          if (rfield === "overhead") state.future.overhead = dv;
         }
         state[rsc] = M.sanitise(state[rsc]);
+        if (rfield === "overhead") state.future.overhead = state[rsc].overhead;
         var inp = document.getElementById(rsc + "-" + rfield);
         if (inp) {
           var rv = readField(rsc, rfield);
@@ -1008,7 +1012,6 @@
 
   function init() {
     SCENARIOS.forEach(function (sc) { renderControls(sc.key); });
-    setHtml("ref-box", refSelects());
     setHtml("facts", factsHtml());
     var app = document.getElementById("app");
     app.addEventListener("input", onInput);

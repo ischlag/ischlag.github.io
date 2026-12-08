@@ -501,7 +501,7 @@
       '<div class="scroll"><table class="chart"><colgroup>' +
       '<col class="c-sys"><col class="c-gpu"><col class="c-yr"><col class="c-t"><col class="c-f"><col class="c-tps">' +
       '</colgroup><thead><tr><th scope="col" rowspan="2">System</th><th scope="col" rowspan="2">GPUs</th><th scope="col" rowspan="2">Jahr</th>' +
-      '<th scope="colgroup" colspan="2" class="grp-h">Benötigte Systeme</th>' +
+      '<th scope="colgroup" colspan="2" class="grp-h">Benötigte Systeme für Spitzenrate</th>' +
       '<th scope="col" rowspan="2" class="tps-h">Durchsatz pro GPU</th></tr>' +
       '<tr><th scope="col">Heute</th><th scope="col">2030</th></tr></thead><tbody>';
 
@@ -583,17 +583,17 @@
     var S = M.SWISS;
     var ra = refRow(a), rb = refRow(b);
     if (!ra.totalMW || !rb.totalMW) {
-      return '<p class="ref-line">Für ' + refName() + ": auf InferenceX nicht gemessen, daher wird keine Leistungs- oder Energieschätzung angezeigt.</p>";
+      return '<p class="ref-line">Für ' + refName() + ' (<a href="#machines">in Schritt 4 ändern</a>): auf InferenceX nicht gemessen, daher wird keine Leistungs- oder Energieschätzung angezeigt.</p>';
     }
     var ca = ctxPair(ra), cb = ctxPair(rb);
     var mark = MARK[ra.kind];
     function col(label, r, c) {
       return '<div class="col"><h3 class="col-h">' + label + "</h3>" + '<div class="figs">' +
         figure("Leistung, mit Zuschlag", range(r.totalMW, mw) + " MW" + mark) +
-        figure("Energie pro Jahr", ctxRange(c, "twhYear", twh) + " TWh" + mark, range(r.energyMWh, mwh) + " MWh pro Tag") +
+        figure("Energie pro Jahr", ctxRange(c, "twhYear", twh) + " TWh" + mark, ctxRange(c, "ofFinalConsumption", pct) + " des Schweizer Stromverbrauchs") +
         "</div></div>";
     }
-    var h = '<p class="ref-line">Für ' + refName() + ":</p>" +
+    var h = '<p class="ref-line">Für <strong>' + refName() + '</strong> (<a href="#machines">in Schritt 4 ändern</a>):</p>' +
       '<div class="pair">' + col("Heute", ra, ca) + col("2030", rb, cb) + "</div>";
 
     var rows = [
@@ -700,17 +700,17 @@
         { label: "2030", value: rb.hardware, text: range(rb.hardware, usd), cls: "b-future" },
         { label: "Gotthard-Basistunnel" + cite("gotthard"), value: S.gotthardUSD, text: "rund " + usd(S.gotthardUSD) + " (CHF 12.2 Mrd.)", cls: "b-fix" }
       ], hMax, "short") +
-      '<p class="note">' + esc(sys.label) + " " + unitName(sys.unit, true) + " für ein Modell der Grösse von " + esc(mod.label) + " bei " + a.speed + ' Tokens pro Sekunde und Nutzendem (ändern in <a href="#power">Schritt 5</a>). Graue Balken sind Schweizer Vergleichswerte.</p></div>';
+      '<p class="note">' + esc(sys.label) + " " + unitName(sys.unit, true) + " für ein Modell der Grösse von " + esc(mod.label) + " bei " + a.speed + ' Tokens pro Sekunde und Nutzendem (ändern in <a href="#machines">Schritt 4</a>). Graue Balken sind Schweizer Vergleichswerte.</p></div>';
   }
 
-  // The practical conclusion: follows the selected system and model from step 5.
+  // The practical conclusion: follows the selected system and model from step 4.
   function conclusionHtml(a, b) {
     var sys = M.SYSTEMS[ref.sys], mod = M.MODELS[ref.model];
     var ra = refRow(a), rb = refRow(b);
     var firstPara;
     if (!ra.totalMW || !rb.totalMW) {
       firstPara = "<p><strong>Was es braucht, um den Schweizer Bedarf zu decken.</strong> " + esc(sys.label) + " " + unitName(sys.unit, true) + " für ein Modell der Grösse von " + esc(mod.label) +
-        ' wurden auf InferenceX nicht gemessen. Wählen Sie in <a href="#power">Schritt 5</a> ein anderes System oder Modell, um hier die Hardware- und Energiezahlen zu sehen.</p>';
+        ' wurden auf InferenceX nicht gemessen. Wählen Sie in <a href="#machines">Schritt 4</a> ein anderes System oder Modell, um hier die Hardware- und Energiezahlen zu sehen.</p>';
     } else {
       var cb = M.context(rb.totalMW[1]);
       function units(r) { return "rund " + range(r.systems, sig3) + " " + unitName(sys.unit, !(r.systems[1] === 1)); }
@@ -799,7 +799,7 @@
     setHtml("power-out", powerOut(a, b));
     setHtml("power-table", fullTable(a, b, [COL_SYSTEMS,
       { title: "Leistung, mit Zuschlag", f: function (r) { return r.totalMW ? range(r.totalMW, mw) + " MW" : "Nicht gemessen"; } },
-      { title: "Energie pro Tag", f: function (r) { return r.energyMWh ? range(r.energyMWh, mwh) + " MWh" : "Nicht gemessen"; } }
+      { title: "Energie pro Jahr", f: function (r) { return r.totalMW ? ctxRange(ctxPair(r), "twhYear", function (v) { return v > 0 && v < 0.005 ? "<0.01" : twh(v); }) + " TWh" : "Nicht gemessen"; } }
     ], false));
     setText("cost-table-h", "Kosten zur Deckung des geschätzten nationalen Bedarfs (" + tokens(a.total) + " Tokens/Tag heute, " + tokens(b.total) + " im Jahr 2030), nach System");
     setHtml("cost-table", fullTable(a, b, [COL_SYSTEMS,
@@ -892,11 +892,13 @@
       s.coShare[field.slice(3)] = Math.min(v, 100);
     } else {
       s[field] = v;
+      if (field === "overhead") state.future.overhead = v;
     }
     var twin = twinOf(t);
     if (e.type === "change") {
       // On leaving the field, show the value the model actually uses.
       state[sc] = M.sanitise(s);
+      if (field === "overhead") state.future.overhead = state[sc].overhead;
       var nv = readField(sc, field);
       t.value = fmtVal(nv, !!(t.dataset && t.dataset.fmt));
       if (twin) twin.value = fmtVal(nv, !!(twin.dataset && twin.dataset.fmt));
@@ -945,8 +947,10 @@
           state[rsc].coShare[rfield.slice(3)] = dv;
         } else {
           state[rsc][rfield] = dv;
+          if (rfield === "overhead") state.future.overhead = dv;
         }
         state[rsc] = M.sanitise(state[rsc]);
+        if (rfield === "overhead") state.future.overhead = state[rsc].overhead;
         var inp = document.getElementById(rsc + "-" + rfield);
         if (inp) {
           var rv = readField(rsc, rfield);
@@ -1045,7 +1049,6 @@
 
   function init() {
     SCENARIOS.forEach(function (sc) { renderControls(sc.key); });
-    setHtml("ref-box", refSelects());
     setHtml("facts", factsHtml());
     var app = document.getElementById("app");
     app.addEventListener("input", onInput);

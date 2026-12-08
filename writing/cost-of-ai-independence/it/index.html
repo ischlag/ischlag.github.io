@@ -6,7 +6,7 @@ noindex: true
 sitemap: false
 description: Una stima dell'hardware, dell'energia e del capitale di cui la Svizzera ha bisogno per soddisfare la propria domanda di IA, oggi e nel 2030.
 ---
-<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=16" | relative_url }}">
+<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=17" | relative_url }}">
 <div id="ti-article">
 
   <header class="hero">
@@ -159,31 +159,19 @@ description: Una stima dell'hardware, dell'energia e del capitale di cui la Sviz
         <p class="step-n">Passo 5</p>
         <h2>Potenza ed energia</h2>
         <div class="prose">
-          <p>In questo passo calcoliamo quanta potenza assorbe l'hardware del passo 4. Moltiplichiamo il numero di sistemi per la potenza di un singolo sistema, usando il valore centrale del suo intervallo pubblicato&nbsp;<a class="cite" href="#ref-20">[20]</a>. Un centro di calcolo assorbe più potenza dei suoi sistemi, a causa del raffreddamento, della conversione elettrica e dell'edificio. Aggiungiamo questo valore come sovraccarico percentuale, modificabile qui sotto.</p>
-          <p>Per l'energia assumiamo che i sistemi funzionino a piena potenza tutto il giorno e tutto l'anno.</p>
+          <p>In questo passo convertiamo i sistemi del passo 4 in potenza ed elettricità annuale. Moltiplichiamo il numero di sistemi per il valore centrale dell'intervallo di potenza pubblicato&nbsp;<a class="cite" href="#ref-20">[20]</a>, aggiungiamo il sovraccarico del centro di calcolo per raffreddamento, conversione elettrica ed edificio e assumiamo piena potenza tutto l'anno.</p>
+          <div class="why-data" hidden>
+            <p id="why-today-overhead">I nuovi centri di calcolo svizzeri sono progettati con un sovraccarico di circa il 15%: è il valore di progetto del sito da 36 MW in costruzione a Beringen&nbsp;<a class="cite" href="#ref-21">[21]</a>. I siti più vecchi richiedono di più. Assumiamo il 20% sia per oggi sia per il 2030.</p>
+            <span id="cite-bfe">&nbsp;<a class="cite" href="#ref-22">[22]</a></span><span id="cite-dc">&nbsp;<a class="cite" href="#ref-23">[23]</a></span><span id="cite-zurich">&nbsp;<a class="cite" href="#ref-24">[24]</a></span><span id="cite-gotthard">&nbsp;<a class="cite" href="#ref-28">[28]</a></span><span id="cite-speech">&nbsp;<a class="cite" href="#ref-29">[29]</a></span>
+          </div>
         </div>
-        <div class="pair">
-          <div class="col"><h3 class="col-h">Oggi</h3><div id="over-today" class="controls"></div></div>
-          <div class="col"><h3 class="col-h">2030</h3><div id="over-future" class="controls"></div></div>
-        </div>
-        <div class="why-data" hidden>
-          <p id="why-today-overhead">I nuovi centri di calcolo svizzeri sono progettati con un sovraccarico di circa il 15%: è il valore di progetto del sito da 36 MW in costruzione a Beringen&nbsp;<a class="cite" href="#ref-21">[21]</a>. I siti più vecchi richiedono di più. Assumiamo il 20%.</p>
-          <p id="why-future-overhead">Stessa ipotesi di oggi.</p>
-        </div>
-        <h3 class="sub-h">Potenza ed energia per tutti i sistemi</h3>
-        <div id="power-table" class="out"></div>
-        <p class="note">Ogni riga rappresenta un modo per soddisfare l'intera domanda: il numero di sistemi di quel tipo e la potenza ed energia assorbite incluso il sovraccarico, oggi e nel 2030. Le righe contrassegnate con (stima), * e ** riportano le avvertenze indicate nel passo 4.</p>
-
-        <h3 class="sub-h">Un sistema in termini svizzeri</h3>
-        <div class="prose">
-          <p>Per dare significato a questi numeri, confrontiamo un sistema e un modello con cifre svizzere. I nostri valori qui includono il sovraccarico.</p>
-          <div class="why-data" hidden><span id="cite-bfe">&nbsp;<a class="cite" href="#ref-22">[22]</a></span><span id="cite-dc">&nbsp;<a class="cite" href="#ref-23">[23]</a></span><span id="cite-zurich">&nbsp;<a class="cite" href="#ref-24">[24]</a></span><span id="cite-gotthard">&nbsp;<a class="cite" href="#ref-28">[28]</a></span><span id="cite-speech">&nbsp;<a class="cite" href="#ref-29">[29]</a></span></div>
-        </div>
-        <div class="refcard">
-          <p>Seleziona il sistema e il modello per questo confronto. Il valore predefinito è il rack Vera Rubin con il modello grande: è il sistema più recente e il modello grande è il più esigente dei due.</p>
-          <div id="ref-box"></div>
-        </div>
+        <div id="over-today" class="controls single-ctl"></div>
         <div id="power-out" class="out"></div>
+        <details class="bench-notes all-sys-details">
+          <summary>Confrontare potenza ed energia per tutti i sistemi</summary>
+          <div id="power-table" class="out"></div>
+          <p class="note">Ogni riga rappresenta un modo per soddisfare l'intera domanda: il numero di sistemi di quel tipo e la potenza ed energia annuale assorbite incluso il sovraccarico, oggi e nel 2030. Le righe contrassegnate con (stima), * e ** riportano le avvertenze indicate nel passo 4.</p>
+        </details>
       </div>
     </section>
 
@@ -317,5 +305,5 @@ description: Una stima dell'hardware, dell'energia e del capitale di cui la Sviz
     <div class="wrap"><p>Tutte le cifre sono stime. Dicembre 2026. <a href="{{ "/writing/" | relative_url }}">&larr; Tutti gli articoli</a></p></div>
   </footer>
 </div>
-<script src="{{ "/assets/cost-of-ai-independence/model.js?v=16" | relative_url }}"></script>
-<script src="{{ "/assets/cost-of-ai-independence/app-it.js?v=16" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/model.js?v=17" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/app-it.js?v=17" | relative_url }}"></script>
