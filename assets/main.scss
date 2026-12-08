@@ -529,6 +529,19 @@ h1, h2, h3 {
         text-decoration: underline;
       }
     }
+
+    .paper-badge {
+      display: inline-block;
+      margin-left: 0.4rem;
+      padding: 0.05rem 0.45rem;
+      font-size: 0.78rem;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-weight: 600;
+      color: #1a56b0;
+      background: #e8f0fe;
+      border-radius: 3px;
+      vertical-align: baseline;
+    }
   }
 }
 

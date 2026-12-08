@@ -1,5 +1,176 @@
 [
   {
+    "key": "doan2026personafactory",
+    "title": "PersonaFactory: Stylistic User Prompt Augmentation with Synthetic Persona Bank",
+    "authors": "Bich Ngoc Doan, Hanna Yukhymenko, <strong>Imanol Schlag</strong>",
+    "year": 2026,
+    "venue": "Preprint",
+    "venueType": "preprint",
+    "abstract": "",
+    "keywords": [],
+    "links": [
+      {
+        "url": "https://arxiv.org/abs/2611.34785",
+        "text": "arXiv"
+      }
+    ],
+    "note": null,
+    "pages": null,
+    "volume": null
+  },
+  {
+    "key": "neuwinger2026aligned",
+    "title": "How I Aligned Your Model: Scaling Up Multilingual Safety Training with Templates",
+    "authors": "Max Neuwinger, Hanna Yukhymenko, <strong>Imanol Schlag</strong>",
+    "year": 2026,
+    "venue": "Preprint",
+    "venueType": "preprint",
+    "abstract": "",
+    "keywords": [],
+    "links": [
+      {
+        "url": "https://arxiv.org/abs/2610.40516",
+        "text": "arXiv"
+      }
+    ],
+    "note": null,
+    "pages": null,
+    "volume": null
+  },
+  {
+    "key": "apertus2026v15",
+    "title": "Apertus 1.5: From Open Text Models to Open Multimodal Reasoners",
+    "authors": "Project Apertus (incl. <strong>Imanol Schlag</strong>)",
+    "year": 2026,
+    "venue": "Technical Report",
+    "venueType": "preprint",
+    "abstract": "",
+    "keywords": [],
+    "links": [
+      {
+        "url": "https://arxiv.org/abs/2610.15542",
+        "text": "arXiv"
+      }
+    ],
+    "note": null,
+    "pages": null,
+    "volume": null
+  },
+  {
+    "key": "khandelwal2026scaling",
+    "title": "Scaling Laws for Multimodal Data Mixtures",
+    "authors": "Aditi Khandelwal, Ayush K. Tarun, Yixuan Xu, <strong>Imanol Schlag</strong>, Golnoosh Farnadi, Siva Reddy, Luke Zettlemoyer, Antoine Bosselut",
+    "year": 2026,
+    "venue": "NeurIPS",
+    "venueType": "conference",
+    "abstract": "",
+    "keywords": [],
+    "links": [
+      {
+        "url": "https://arxiv.org/abs/2610.14423",
+        "text": "arXiv"
+      }
+    ],
+    "note": "Spotlight",
+    "pages": null,
+    "volume": null
+  },
+  {
+    "key": "garciagiraldo2026learning",
+    "title": "Learning What to Imitate: Entropy-Aware Distribution Mixing",
+    "authors": "Juan Garcia Giraldo, Matteo Santelmo, Eduard Ďurech, <strong>Imanol Schlag</strong>, Valentina Pyatkin, et al.",
+    "year": 2026,
+    "venue": "Preprint",
+    "venueType": "preprint",
+    "abstract": "",
+    "keywords": [],
+    "links": [
+      {
+        "url": "https://arxiv.org/abs/2610.06671",
+        "text": "arXiv"
+      }
+    ],
+    "note": null,
+    "pages": null,
+    "volume": null
+  },
+  {
+    "key": "schnurr2026adapting",
+    "title": "Adapting Linear-Time Architectures for Tabular In-Context Learning",
+    "authors": "David Schnurr, Felix Sarnthein, Thomas Hofmann, <strong>Imanol Schlag</strong>",
+    "year": 2026,
+    "venue": "Preprint",
+    "venueType": "preprint",
+    "abstract": "",
+    "keywords": [],
+    "links": [
+      {
+        "url": "https://arxiv.org/abs/2609.36337",
+        "text": "arXiv"
+      }
+    ],
+    "note": null,
+    "pages": null,
+    "volume": null
+  },
+  {
+    "key": "coles2026engineering",
+    "title": "An Engineering Journey Training Large Language Models at Scale on Alps: The Apertus Experience",
+    "authors": "Jonathan Coles, Stefano Schuppli, Lukas Drescher, ..., <strong>Imanol Schlag</strong>, et al.",
+    "year": 2026,
+    "venue": "Preprint",
+    "venueType": "preprint",
+    "abstract": "",
+    "keywords": [],
+    "links": [
+      {
+        "url": "https://arxiv.org/abs/2604.12973",
+        "text": "arXiv"
+      }
+    ],
+    "note": null,
+    "pages": null,
+    "volume": null
+  },
+  {
+    "key": "irmiger2026vision",
+    "title": "Learning Vision-Language Alignment in Unified LLMs with 24 Text Tokens per Image",
+    "authors": "Nicola Irmiger, Yixuan Xu, Raphael Kreft, ..., <strong>Imanol Schlag</strong>",
+    "year": 2026,
+    "venue": "ETH Research Collection",
+    "venueType": "conference",
+    "abstract": "",
+    "keywords": [],
+    "links": [
+      {
+        "url": "http://hdl.handle.net/20.500.11850/801257",
+        "text": "ETH Research Collection"
+      }
+    ],
+    "note": null,
+    "pages": null,
+    "volume": null
+  },
+  {
+    "key": "badanin2026concept",
+    "title": "Benchmarking Concept-Spilling Across Languages in LLMs",
+    "authors": "Ilia Badanin, Daniil Dzenhaliou, <strong>Imanol Schlag</strong>",
+    "year": 2026,
+    "venue": "Preprint",
+    "venueType": "preprint",
+    "abstract": "",
+    "keywords": [],
+    "links": [
+      {
+        "url": "https://arxiv.org/abs/2601.12549",
+        "text": "arXiv"
+      }
+    ],
+    "note": null,
+    "pages": null,
+    "volume": null
+  },
+  {
     "key": "cerruti2026linear",
     "title": "Linear Attention Architectures: Mechanisms, Trade-offs, and Cross-Layer Routing",
     "authors": "Tommaso Cerruti, Tim Rieder, George Rowlands, Lingfeng Jin, <strong>Imanol Schlag</strong>",
@@ -23,8 +194,8 @@
     "title": "SFT-then-RL Outperforms Mixed-Policy Methods for LLM Reasoning",
     "authors": "Alexis Limozin, Eduard Ďurech, Torsten Hoefler, <strong>Imanol Schlag</strong>, Valentina Pyatkin",
     "year": 2026,
-    "venue": "Preprint",
-    "venueType": "preprint",
+    "venue": "NeurIPS (Evaluations & Datasets Track)",
+    "venueType": "conference",
     "abstract": "",
     "keywords": [],
     "links": [
@@ -42,8 +213,8 @@
     "title": "POLAR-Bench: A Diagnostic Benchmark for Privacy-Utility Trade-offs in LLM Agents",
     "authors": "Qiaoyuan Zheng, Yiqu Yang, Qi Gao, <strong>Imanol Schlag</strong>",
     "year": 2026,
-    "venue": "Preprint",
-    "venueType": "preprint",
+    "venue": "NeurIPS (Evaluations & Datasets Track)",
+    "venueType": "conference",
     "abstract": "",
     "keywords": [],
     "links": [
@@ -113,7 +284,7 @@
         "text": "arXiv"
       }
     ],
-    "note": null,
+    "note": "Oral",
     "pages": null,
     "volume": null
   },
@@ -160,7 +331,7 @@
     "title": "On the Effect of (Near) Duplicate Subwords in Language Modelling",
     "authors": "Anton Schäfer, Thomas Hofmann, <strong>Imanol Schlag</strong>*, Tiago Pimentel*",
     "year": 2024,
-    "venue": "ACL",
+    "venue": "ACL Findings",
     "venueType": "conference",
     "abstract": "",
     "keywords": [],
@@ -436,7 +607,7 @@
         "text": "ICML"
       }
     ],
-    "note": null,
+    "note": "Introduced DeltaNet",
     "pages": "9355--9366",
     "volume": null
   },
@@ -531,7 +702,7 @@
         "text": "NeurIPS"
       }
     ],
-    "note": null,
+    "note": "NVAIL Pioneering Research Award",
     "pages": "9981--9993",
     "volume": "31"
   },
