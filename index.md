@@ -81,7 +81,6 @@ title: Imanol Schlag
     <p><span class="news-date">Jun 2026</span> &mdash; 🎉 Released <a href="https://apertus-ai.org/articles/2026-06-apertus-mini/" target="_blank">Apertus Mini</a>: 0.5B, 1.5B, and 4B models distilled from Apertus 8B (<a href="https://huggingface.co/collections/swiss-ai/apertus-mini-6a1ed4b1b7983e243a7e6e5a" target="_blank">Hugging Face</a>)</p>
     <p><span class="news-date">Jun 2026</span> &mdash; Received the <a href="https://www.swissnlp.org/" target="_blank">SwissNLP Award 2026</a> for Apertus at SwissText</p>
     <p><span class="news-date">Jun 2026</span> &mdash; Invited talk at the <a href="https://santafe.edu/info/epistemic-institutions-in-the-age-of-ai/abstract" target="_blank">Santa Fe Institute</a> in New Mexico, USA 🇺🇸, on epistemic institutions in the age of AI</p>
-    <p><span class="news-date">Mar 2026</span> &mdash; <a href="https://allenai.org/blog/olmohybrid" target="_blank">OLMo Hybrid</a> by the Allen Institute for AI uses a close variant of <a href="https://proceedings.mlr.press/v139/schlag21a" target="_blank">DeltaNet</a></p>
     <p><span class="news-date">Jan 2026</span> &mdash; Received the Global Swiss AI Award 2025 from the Mindfire Foundation for Apertus (<a href="https://www.bilanz.ch/unternehmen/global-swiss-ai-award-geht-an-bjoern-ommer-und-apertus/m1z6hqv" target="_blank">Bilanz</a>)</p>
   </div>
   <details class="news-older">
@@ -113,6 +112,7 @@ title: Imanol Schlag
       <p><span class="news-date">Mar 2026</span> &mdash; Keynote at the <a href="https://www.ey.com/en_ch/events/2026/03/ey-national-ai-conference-2026" target="_blank">EY National AI Conference</a></p>
       <p><span class="news-date">Mar 2026</span> &mdash; Panel discussion on <a href="https://www.m4music.ch/events/de/2026/m4music-festival/conference/ki-im-musikschaffen-zwischen-recht-kreativitat-und-zukunftsperspektiven/" target="_blank">KI im Musikschaffen - zwischen Recht, Kreativität und Zukunftsperspektiven</a> at the m4music Festival</p>
       <p><span class="news-date">Mar 2026</span> &mdash; Presentation on Apertus and the Swiss AI Initiative to the AI@EC Network, the European Commission's internal AI community led by the Directorate-General for Translation</p>
+      <p><span class="news-date">Mar 2026</span> &mdash; <a href="https://allenai.org/blog/olmohybrid" target="_blank">OLMo Hybrid</a> by the Allen Institute for AI uses a close variant of <a href="https://proceedings.mlr.press/v139/schlag21a" target="_blank">DeltaNet</a></p>
       <p><span class="news-date">Feb 2026</span> &mdash; Lecture at the <a href="https://www.ivz.ch/index.html" target="_blank">Industrieverband Zürich (IVZ)</a></p>
       <p><span class="news-date">Feb 2026</span> &mdash; Presentation on Apertus at the <a href="https://agenda-ch-sap-public-services-forum-2026.cfapps.eu10-004.hana.ondemand.com/#/event/components/1244/agenda_items/3048/show" target="_blank">SAP Public Services Forum</a></p>
       <p><span class="news-date">Dec 2025</span> &mdash; Invited talk at the <a href="https://www.meetup.com/language-ai-meetup/" target="_blank">Language AI Meetup</a></p>
