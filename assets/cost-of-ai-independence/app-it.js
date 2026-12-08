@@ -248,9 +248,9 @@
 
   function agentControls(sc) {
     var s = state[sc];
-    return '<div class="tier"><h4 class="tier-h">Quanti agenti sempre attivi, e quanto lavorano?</h4>' +
-      ctl(sc, "agentsPer100", "Agenti sempre attivi ogni 100 occupati", s.agentsPer100, { step: 0.1, unit: "agenti", smax: 20, sstep: 0.1 }) +
-      ctl(sc, "alwaysOnHours", "Ore al giorno in cui un agente sempre attivo lavora", s.alwaysOnHours, { max: 24, step: 0.5, unit: "ore al giorno", smax: 24, sstep: 0.5 }) +
+    return '<div class="tier"><h4 class="tier-h">Quanti agenti autonomi, e quanto lavorano?</h4>' +
+      ctl(sc, "agentsPer100", "Agenti autonomi ogni 100 occupati", s.agentsPer100, { step: 0.1, unit: "agenti", smax: 20, sstep: 0.1 }) +
+      ctl(sc, "alwaysOnHours", "Ore al giorno in cui un agente autonomo lavora", s.alwaysOnHours, { max: 24, step: 0.5, unit: "ore al giorno", smax: 24, sstep: 0.5 }) +
       derived(sc, "agent-equiv") + "</div>";
   }
 
@@ -374,7 +374,7 @@
   }
 
   function agentsOut(r) {
-    return '<div class="figs">' + figure("Agenti sempre attivi", sig3(r.agents)) +
+    return '<div class="figs">' + figure("Agenti autonomi", sig3(r.agents)) +
       figure("Loro token in uscita al giorno", tokens(r.alwaysOn)) + "</div>";
   }
 
@@ -383,7 +383,7 @@
     function col(label, r) {
       return '<div class="col"><h3 class="col-h">' + label + "</h3>" +
         '<div class="figs">' + figure("Token in uscita per giorno lavorativo", tokens(r.total)) +
-        figure("Token in uscita al mese", tokens(r.monthDemand), "circa 21,7 giorni lavorativi + 30 giorni sempre attivi") +
+        figure("Token in uscita al mese", tokens(r.monthDemand), "circa 21,7 giorni lavorativi + 30 giorni autonomi") +
         figure("Per persona occupata, al giorno", sig3(r.perEmployed)) + "</div></div>";
     }
     function row(label, r) {
@@ -394,7 +394,7 @@
           return '<span class="seg t-' + k + '" style="width:' + (r.total > 0 ? r.tiers[i + 1].tokens / r.total * 100 : 0).toFixed(3) + '%"></span>';
         }).join("") +
         '<span class="seg k-always" style="width:' + (r.total > 0 ? r.alwaysOn / r.total * 100 : 0).toFixed(3) + '%"></span>' +
-        '</span></span><span class="bar-v">' + tokens(r.human) + " da persone, " + tokens(r.alwaysOn) + " sempre attivi</span></div>";
+        '</span></span><span class="bar-v">' + tokens(r.human) + " da persone, " + tokens(r.alwaysOn) + " autonomi</span></div>";
     }
     var times = a.total > 0 ? b.total / a.total : 0;
     return '<div class="pair">' + col("Oggi", a) + col("2030", b) + "</div>" +
@@ -402,7 +402,7 @@
       '<p class="note"><span class="sw t-chat" aria-hidden="true"></span>Utenti chat ' +
       '<span class="sw t-agent" aria-hidden="true"></span>Utenti agenti ' +
       '<span class="sw t-power" aria-hidden="true"></span>Utenti agenti avanzati ' +
-      '<span class="sw k-always" aria-hidden="true"></span>Agenti sempre attivi. ' +
+      '<span class="sw k-always" aria-hidden="true"></span>Agenti autonomi. ' +
       "Il totale del 2030 è " + (times < 9.95 ? fixed(times, 1) : int(times)) + " volte quello di oggi.</p>";
   }
 
@@ -412,7 +412,7 @@
       { cls: "t-chat", label: "Utenti chat", v: r.humanRate - (r.running.agent + r.running.power) * per },
       { cls: "t-agent", label: "Utenti agenti", v: r.running.agent * per },
       { cls: "t-power", label: "Utenti agenti avanzati", v: r.running.power * per },
-      { cls: "k-always", label: "Agenti sempre attivi", v: r.alwaysOnRate }
+      { cls: "k-always", label: "Agenti autonomi", v: r.alwaysOnRate }
     ];
     parts.forEach(function (p) { p.frac = r.rate > 0 ? Math.max(0, p.v) / r.rate : 0; });
     return '<div class="figs">' + figure("Chat e agenti attivi contemporaneamente", sig3(r.sessions)) +
@@ -420,7 +420,7 @@
       figure("Utilizzo medio della capacità", pct(r.utilisation)) + "</div>" +
       '<p class="note">Attivi contemporaneamente durante la giornata lavorativa: ' + sig3(r.running.chat) + " chat, " +
       sig3(r.running.agent + r.running.power) + " agenti di utenti agenti e utenti agenti avanzati, e " +
-      sig3(r.running.alwaysOn) + " agenti sempre attivi.</p>" +
+      sig3(r.running.alwaysOn) + " agenti autonomi.</p>" +
       '<p class="viz-l">Da dove proviene il tasso di picco</p>' +
       stack(parts) +
       '<p class="note">' + parts.map(function (p) {

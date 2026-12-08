@@ -246,9 +246,9 @@
 
   function agentControls(sc) {
     var s = state[sc];
-    return '<div class="tier"><h4 class="tier-h">Combien d\'agents permanents, et combien travaillent-ils ?</h4>' +
-      ctl(sc, "agentsPer100", "Agents permanents pour 100 actifs", s.agentsPer100, { step: 0.1, unit: "agents", smax: 20, sstep: 0.1 }) +
-      ctl(sc, "alwaysOnHours", "Heures par jour durant lesquelles un agent permanent travaille", s.alwaysOnHours, { max: 24, step: 0.5, unit: "heures par jour", smax: 24, sstep: 0.5 }) +
+    return '<div class="tier"><h4 class="tier-h">Combien d\'agents autonomes, et combien travaillent-ils ?</h4>' +
+      ctl(sc, "agentsPer100", "Agents autonomes pour 100 actifs", s.agentsPer100, { step: 0.1, unit: "agents", smax: 20, sstep: 0.1 }) +
+      ctl(sc, "alwaysOnHours", "Heures par jour durant lesquelles un agent autonome travaille", s.alwaysOnHours, { max: 24, step: 0.5, unit: "heures par jour", smax: 24, sstep: 0.5 }) +
       derived(sc, "agent-equiv") + "</div>";
   }
 
@@ -373,7 +373,7 @@
   }
 
   function agentsOut(r) {
-    return '<div class="figs">' + figure("Agents permanents", sig3(r.agents)) +
+    return '<div class="figs">' + figure("Agents autonomes", sig3(r.agents)) +
       figure("Leurs tokens de sortie par jour", tokens(r.alwaysOn)) + "</div>";
   }
 
@@ -382,7 +382,7 @@
     function col(label, r) {
       return '<div class="col"><h3 class="col-h">' + label + "</h3>" +
         '<div class="figs">' + figure("Tokens de sortie par jour ouvré", tokens(r.total)) +
-        figure("Tokens de sortie par mois", tokens(r.monthDemand), "environ 21,7 jours ouvrés + 30 jours en continu") +
+        figure("Tokens de sortie par mois", tokens(r.monthDemand), "environ 21,7 jours ouvrés + 30 jours autonomes") +
         figure("Par personne active, par jour", sig3(r.perEmployed)) + "</div></div>";
     }
     function row(label, r) {
@@ -393,7 +393,7 @@
           return '<span class="seg t-' + k + '" style="width:' + (r.total > 0 ? r.tiers[i + 1].tokens / r.total * 100 : 0).toFixed(3) + '%"></span>';
         }).join("") +
         '<span class="seg k-always" style="width:' + (r.total > 0 ? r.alwaysOn / r.total * 100 : 0).toFixed(3) + '%"></span>' +
-        '</span></span><span class="bar-v">' + tokens(r.human) + " par les personnes, " + tokens(r.alwaysOn) + " permanents</span></div>";
+        '</span></span><span class="bar-v">' + tokens(r.human) + " par les personnes, " + tokens(r.alwaysOn) + " autonomes</span></div>";
     }
     var times = a.total > 0 ? b.total / a.total : 0;
     return '<div class="pair">' + col("Aujourd'hui", a) + col("2030", b) + "</div>" +
@@ -401,7 +401,7 @@
       '<p class="note"><span class="sw t-chat" aria-hidden="true"></span>Utilisateurs de chat ' +
       '<span class="sw t-agent" aria-hidden="true"></span>Utilisateurs d\'agents ' +
       '<span class="sw t-power" aria-hidden="true"></span>Utilisateurs intensifs d\'agents ' +
-      '<span class="sw k-always" aria-hidden="true"></span>Agents permanents. ' +
+      '<span class="sw k-always" aria-hidden="true"></span>Agents autonomes. ' +
       "Le total de 2030 est " + (times < 9.95 ? fixed(times, 1) : int(times)) + " fois celui d'aujourd'hui.</p>";
   }
 
@@ -411,7 +411,7 @@
       { cls: "t-chat", label: "Utilisateurs de chat", v: r.humanRate - (r.running.agent + r.running.power) * per },
       { cls: "t-agent", label: "Utilisateurs d'agents", v: r.running.agent * per },
       { cls: "t-power", label: "Utilisateurs intensifs d'agents", v: r.running.power * per },
-      { cls: "k-always", label: "Agents permanents", v: r.alwaysOnRate }
+      { cls: "k-always", label: "Agents autonomes", v: r.alwaysOnRate }
     ];
     parts.forEach(function (p) { p.frac = r.rate > 0 ? Math.max(0, p.v) / r.rate : 0; });
     return '<div class="figs">' + figure("Chats et agents actifs en même temps", sig3(r.sessions)) +
@@ -419,7 +419,7 @@
       figure("Utilisation moyenne de la capacité", pct(r.utilisation)) + "</div>" +
       '<p class="note">Actifs simultanément pendant la journée de travail : ' + sig3(r.running.chat) + " chats, " +
       sig3(r.running.agent + r.running.power) + " agents des utilisateurs d'agents et des utilisateurs intensifs, et " +
-      sig3(r.running.alwaysOn) + " agents permanents.</p>" +
+      sig3(r.running.alwaysOn) + " agents autonomes.</p>" +
       '<p class="viz-l">D\'où provient le débit de pointe</p>' +
       stack(parts) +
       '<p class="note">' + parts.map(function (p) {

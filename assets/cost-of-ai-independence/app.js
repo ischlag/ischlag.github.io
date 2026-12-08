@@ -216,9 +216,9 @@
 
   function agentControls(sc) {
     var s = state[sc];
-    return '<div class="tier"><h4 class="tier-h">How many always-on agents, and how much do they work?</h4>' +
-      ctl(sc, "agentsPer100", "Always-on agents per 100 employed", s.agentsPer100, { step: 0.1, unit: "agents", smax: 20, sstep: 0.1 }) +
-      ctl(sc, "alwaysOnHours", "Hours a day an always-on agent works", s.alwaysOnHours, { max: 24, step: 0.5, unit: "hours a day", smax: 24, sstep: 0.5 }) +
+    return '<div class="tier"><h4 class="tier-h">How many autonomous agents, and how much do they work?</h4>' +
+      ctl(sc, "agentsPer100", "Autonomous agents per 100 employed", s.agentsPer100, { step: 0.1, unit: "agents", smax: 20, sstep: 0.1 }) +
+      ctl(sc, "alwaysOnHours", "Hours a day an autonomous agent works", s.alwaysOnHours, { max: 24, step: 0.5, unit: "hours a day", smax: 24, sstep: 0.5 }) +
       derived(sc, "agent-equiv") + "</div>";
   }
 
@@ -343,7 +343,7 @@
   }
 
   function agentsOut(r) {
-    return '<div class="figs">' + figure("Always-on agents", sig3(r.agents)) +
+    return '<div class="figs">' + figure("Autonomous agents", sig3(r.agents)) +
       figure("Their output tokens per day", tokens(r.alwaysOn)) + "</div>";
   }
 
@@ -352,7 +352,7 @@
     function col(label, r) {
       return '<div class="col"><h3 class="col-h">' + label + "</h3>" +
         '<div class="figs">' + figure("Output tokens per working day", tokens(r.total)) +
-        figure("Output tokens per month", tokens(r.monthDemand), "about 21.7 working days + 30 days always-on") +
+        figure("Output tokens per month", tokens(r.monthDemand), "about 21.7 working days + 30 days autonomous") +
         figure("Per employed person, per day", sig3(r.perEmployed)) + "</div></div>";
     }
     function row(label, r) {
@@ -363,7 +363,7 @@
           return '<span class="seg t-' + k + '" style="width:' + (r.total > 0 ? r.tiers[i + 1].tokens / r.total * 100 : 0).toFixed(3) + '%"></span>';
         }).join("") +
         '<span class="seg k-always" style="width:' + (r.total > 0 ? r.alwaysOn / r.total * 100 : 0).toFixed(3) + '%"></span>' +
-        '</span></span><span class="bar-v">' + tokens(r.human) + " human-driven, " + tokens(r.alwaysOn) + " always-on</span></div>";
+        '</span></span><span class="bar-v">' + tokens(r.human) + " human-driven, " + tokens(r.alwaysOn) + " autonomous</span></div>";
     }
     var times = a.total > 0 ? b.total / a.total : 0;
     return '<div class="pair">' + col("Today", a) + col("2030", b) + "</div>" +
@@ -371,7 +371,7 @@
       '<p class="note"><span class="sw t-chat" aria-hidden="true"></span>Chat users ' +
       '<span class="sw t-agent" aria-hidden="true"></span>Agent users ' +
       '<span class="sw t-power" aria-hidden="true"></span>Power agent users ' +
-      '<span class="sw k-always" aria-hidden="true"></span>Always-on agents. ' +
+      '<span class="sw k-always" aria-hidden="true"></span>Autonomous agents. ' +
       "The 2030 total is " + (times < 9.95 ? fixed(times, 1) : int(times)) + " times today's.</p>";
   }
 
@@ -381,7 +381,7 @@
       { cls: "t-chat", label: "Chat users", v: r.humanRate - (r.running.agent + r.running.power) * per },
       { cls: "t-agent", label: "Agent users", v: r.running.agent * per },
       { cls: "t-power", label: "Power agent users", v: r.running.power * per },
-      { cls: "k-always", label: "Always-on agents", v: r.alwaysOnRate }
+      { cls: "k-always", label: "Autonomous agents", v: r.alwaysOnRate }
     ];
     parts.forEach(function (p) { p.frac = r.rate > 0 ? Math.max(0, p.v) / r.rate : 0; });
     return '<div class="figs">' + figure("Chats and agents running at once", sig3(r.sessions)) +
@@ -389,7 +389,7 @@
       figure("Average use of the capacity", pct(r.utilisation)) + "</div>" +
       '<p class="note">Running at once during the working day: ' + sig3(r.running.chat) + " chats, " +
       sig3(r.running.agent + r.running.power) + " agents of agent users and power agent users, and " +
-      sig3(r.running.alwaysOn) + " always-on agents.</p>" +
+      sig3(r.running.alwaysOn) + " autonomous agents.</p>" +
       '<p class="viz-l">Where the peak rate comes from</p>' +
       stack(parts) +
       '<p class="note">' + parts.map(function (p) {

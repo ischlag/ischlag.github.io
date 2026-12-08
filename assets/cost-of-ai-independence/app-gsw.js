@@ -248,9 +248,9 @@
 
   function agentControls(sc) {
     var s = state[sc];
-    return '<div class="tier"><h4 class="tier-h">Wie vil Always-on-Agente, und wie vil schaffed si?</h4>' +
-      ctl(sc, "agentsPer100", "Always-on-Agente pro 100 Erwerbstätigi", s.agentsPer100, { step: 0.1, unit: "Agente", smax: 20, sstep: 0.1 }) +
-      ctl(sc, "alwaysOnHours", "Stunde pro Tag, wo en Always-on-Agent schaffet", s.alwaysOnHours, { max: 24, step: 0.5, unit: "Stunde pro Tag", smax: 24, sstep: 0.5 }) +
+    return '<div class="tier"><h4 class="tier-h">Wie vil autonomi Agente, und wie vil schaffed si?</h4>' +
+      ctl(sc, "agentsPer100", "Autonomi Agente pro 100 Erwerbstätigi", s.agentsPer100, { step: 0.1, unit: "Agente", smax: 20, sstep: 0.1 }) +
+      ctl(sc, "alwaysOnHours", "Stunde pro Tag, wo en autonome Agent schaffet", s.alwaysOnHours, { max: 24, step: 0.5, unit: "Stunde pro Tag", smax: 24, sstep: 0.5 }) +
       derived(sc, "agent-equiv") + "</div>";
   }
 
@@ -375,7 +375,7 @@
   }
 
   function agentsOut(r) {
-    return '<div class="figs">' + figure("Always-on-Agente", sig3(r.agents)) +
+    return '<div class="figs">' + figure("Autonomi Agente", sig3(r.agents)) +
       figure("Dere Usgab-Tokens pro Tag", tokens(r.alwaysOn)) + "</div>";
   }
 
@@ -384,7 +384,7 @@
     function col(label, r) {
       return '<div class="col"><h3 class="col-h">' + label + "</h3>" +
         '<div class="figs">' + figure("Usgab-Tokens pro Arbetstag", tokens(r.total)) +
-        figure("Usgab-Tokens pro Monet", tokens(r.monthDemand), "rund 21.7 Arbetstäg + 30 Täg Always-on") +
+        figure("Usgab-Tokens pro Monet", tokens(r.monthDemand), "rund 21.7 Arbetstäg + 30 Täg autonom") +
         figure("Pro erwerbstätigi Person und Tag", sig3(r.perEmployed)) + "</div></div>";
     }
     function row(label, r) {
@@ -395,7 +395,7 @@
           return '<span class="seg t-' + k + '" style="width:' + (r.total > 0 ? r.tiers[i + 1].tokens / r.total * 100 : 0).toFixed(3) + '%"></span>';
         }).join("") +
         '<span class="seg k-always" style="width:' + (r.total > 0 ? r.alwaysOn / r.total * 100 : 0).toFixed(3) + '%"></span>' +
-        '</span></span><span class="bar-v">' + tokens(r.human) + " dur Mänsche, " + tokens(r.alwaysOn) + " Always-on</span></div>";
+        '</span></span><span class="bar-v">' + tokens(r.human) + " dur Mänsche, " + tokens(r.alwaysOn) + " autonom</span></div>";
     }
     var times = a.total > 0 ? b.total / a.total : 0;
     return '<div class="pair">' + col("Hüt", a) + col("2030", b) + "</div>" +
@@ -403,7 +403,7 @@
       '<p class="note"><span class="sw t-chat" aria-hidden="true"></span>Chat-Nutzendi ' +
       '<span class="sw t-agent" aria-hidden="true"></span>Agente-Nutzendi ' +
       '<span class="sw t-power" aria-hidden="true"></span>Power-Agente-Nutzendi ' +
-      '<span class="sw k-always" aria-hidden="true"></span>Always-on-Agente. ' +
+      '<span class="sw k-always" aria-hidden="true"></span>Autonomi Agente. ' +
       "De Gsamtwärt für 2030 isch " + (times < 9.95 ? fixed(times, 1) : int(times)) + "-mal so höch wie hüt.</p>";
   }
 
@@ -413,7 +413,7 @@
       { cls: "t-chat", label: "Chat-Nutzendi", v: r.humanRate - (r.running.agent + r.running.power) * per },
       { cls: "t-agent", label: "Agente-Nutzendi", v: r.running.agent * per },
       { cls: "t-power", label: "Power-Agente-Nutzendi", v: r.running.power * per },
-      { cls: "k-always", label: "Always-on-Agente", v: r.alwaysOnRate }
+      { cls: "k-always", label: "Autonomi Agente", v: r.alwaysOnRate }
     ];
     parts.forEach(function (p) { p.frac = r.rate > 0 ? Math.max(0, p.v) / r.rate : 0; });
     return '<div class="figs">' + figure("Gliichziitig laufendi Chats und Agente", sig3(r.sessions)) +
@@ -421,7 +421,7 @@
       figure("Durchschnittlichi Usglaschtig vo de Kapazität", pct(r.utilisation)) + "</div>" +
       '<p class="note">Während em Arbetstag gliichziitig aktiv: ' + sig3(r.running.chat) + " Chats, " +
       sig3(r.running.agent + r.running.power) + " Agente vo Agente- und Power-Agente-Nutzende sowie " +
-      sig3(r.running.alwaysOn) + " Always-on-Agente.</p>" +
+      sig3(r.running.alwaysOn) + " autonomi Agente.</p>" +
       '<p class="viz-l">Woher d Spitzerate stammt</p>' +
       stack(parts) +
       '<p class="note">' + parts.map(function (p) {
