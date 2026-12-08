@@ -564,22 +564,6 @@
     var h = '<p class="ref-line">For <strong>' + refName() + '</strong> (<a href="#machines">change in step 4</a>):</p>' +
       '<div class="pair">' + col("Today", ra, ca) + col("2030", rb, cb) + "</div>";
 
-    var rows = [
-      ["Share of Swiss final electricity consumption (58.0 TWh, 2025)" + cite("bfe"), "ofFinalConsumption", pct],
-      ["Relative to all Swiss data centres (2.1 TWh, 2024)" + cite("dc"), "ofDataCentres", mult],
-      ["Relative to the city of Zurich (about 2.7 TWh, 2024)" + cite("zurich"), "ofZurich", mult],
-      ["Relative to all Swiss railways (3.1 TWh, 2025)" + cite("bfe"), "ofRailways", mult],
-      ["Power, relative to one Beznau nuclear unit (365 MW, to be shut down in 2032 and 2033)" + cite("bfe"), "ofBeznauUnit", mult],
-      ["Energy, relative to the output of Beznau unit 1 (2.9 TWh, 2025)" + cite("bfe"), "ofBeznauUnitOutput", mult],
-      ["Power, relative to Leibstadt, the newest and largest nuclear plant (1,233 MW, 1984)" + cite("bfe"), "ofLeibstadt", mult],
-      ["Energy, relative to the output of Leibstadt (9.6 TWh, 2025)" + cite("bfe"), "ofLeibstadtOutput", mult]
-    ];
-    h += '<div class="scroll"><table class="ctx"><thead><tr><th scope="col">In Swiss terms</th><th scope="col">Today</th><th scope="col">2030</th></tr></thead><tbody>';
-    rows.forEach(function (r) {
-      h += '<tr><th scope="row">' + r[0] + "</th><td>" + ctxRange(ca, r[1], r[2]) + mark + "</td><td>" + ctxRange(cb, r[1], r[2]) + mark + "</td></tr>";
-    });
-    h += "</tbody></table></div>";
-
     var eMax = Math.max(cb[1].twhYear, ca[1].twhYear, S.leibstadtTWh);
     h += '<div class="charts"><p class="viz-l">Power and annual energy (at 24/7 full power)</p>' + bars([
       { label: "This scenario, today", value: [ca[0].twhYear, ca[1].twhYear], text: range(ra.totalMW, mw) + " MW, " + ctxRange(ca, "twhYear", twh) + " TWh/yr", cls: "b-today" },

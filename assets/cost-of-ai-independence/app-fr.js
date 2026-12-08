@@ -595,22 +595,6 @@
     var h = '<p class="ref-line">Pour <strong>' + refName() + '</strong> (<a href="#machines">modifier à l\'étape 4</a>) :</p>' +
       '<div class="pair">' + col("Aujourd'hui", ra, ca) + col("2030", rb, cb) + "</div>";
 
-    var rows = [
-      ["Part de la consommation finale d'électricité en Suisse (58,0 TWh, 2025)" + cite("bfe"), "ofFinalConsumption", pct],
-      ["Par rapport à tous les centres de données suisses (2,1 TWh, 2024)" + cite("dc"), "ofDataCentres", mult],
-      ["Par rapport à la ville de Zurich (environ 2,7 TWh, 2024)" + cite("zurich"), "ofZurich", mult],
-      ["Par rapport à tous les chemins de fer suisses (3,1 TWh, 2025)" + cite("bfe"), "ofRailways", mult],
-      ["Puissance, par rapport à un réacteur nucléaire de Beznau (365 MW, arrêt prévu en 2032 et 2033)" + cite("bfe"), "ofBeznauUnit", mult],
-      ["Énergie, par rapport à la production du réacteur 1 de Beznau (2,9 TWh, 2025)" + cite("bfe"), "ofBeznauUnitOutput", mult],
-      ["Puissance, par rapport à Leibstadt, la centrale nucléaire la plus récente et la plus puissante (1 233 MW, 1984)" + cite("bfe"), "ofLeibstadt", mult],
-      ["Énergie, par rapport à la production de Leibstadt (9,6 TWh, 2025)" + cite("bfe"), "ofLeibstadtOutput", mult]
-    ];
-    h += '<div class="scroll"><table class="ctx"><thead><tr><th scope="col">À l\'échelle suisse</th><th scope="col">Aujourd\'hui</th><th scope="col">2030</th></tr></thead><tbody>';
-    rows.forEach(function (r) {
-      h += '<tr><th scope="row">' + r[0] + "</th><td>" + ctxRange(ca, r[1], r[2]) + mark + "</td><td>" + ctxRange(cb, r[1], r[2]) + mark + "</td></tr>";
-    });
-    h += "</tbody></table></div>";
-
     var eMax = Math.max(cb[1].twhYear, ca[1].twhYear, S.leibstadtTWh);
     h += '<div class="charts"><p class="viz-l">Puissance et énergie annuelle (à pleine puissance 24/7)</p>' + bars([
       { label: "Ce scénario, aujourd'hui", value: [ca[0].twhYear, ca[1].twhYear], text: range(ra.totalMW, mw) + " MW, " + ctxRange(ca, "twhYear", twh) + " TWh/an", cls: "b-today" },

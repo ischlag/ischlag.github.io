@@ -592,22 +592,6 @@
     var h = '<p class="ref-line">Per <strong>' + refName() + '</strong> (<a href="#machines">modificabile nel passo 4</a>):</p>' +
       '<div class="pair">' + col("Oggi", ra, ca) + col("2030", rb, cb) + "</div>";
 
-    var rows = [
-      ["Quota del consumo finale di elettricità in Svizzera (58,0 TWh, 2025)" + cite("bfe"), "ofFinalConsumption", pct],
-      ["Rispetto a tutti i centri di calcolo svizzeri (2,1 TWh, 2024)" + cite("dc"), "ofDataCentres", mult],
-      ["Rispetto alla città di Zurigo (circa 2,7 TWh, 2024)" + cite("zurich"), "ofZurich", mult],
-      ["Rispetto a tutte le ferrovie svizzere (3,1 TWh, 2025)" + cite("bfe"), "ofRailways", mult],
-      ["Potenza, rispetto a un blocco nucleare di Beznau (365 MW, spegnimento nel 2032 e 2033)" + cite("bfe"), "ofBeznauUnit", mult],
-      ["Energia, rispetto alla produzione del blocco 1 di Beznau (2,9 TWh, 2025)" + cite("bfe"), "ofBeznauUnitOutput", mult],
-      ["Potenza, rispetto a Leibstadt, la centrale nucleare più recente e più grande (1.233 MW, 1984)" + cite("bfe"), "ofLeibstadt", mult],
-      ["Energia, rispetto alla produzione di Leibstadt (9,6 TWh, 2025)" + cite("bfe"), "ofLeibstadtOutput", mult]
-    ];
-    h += '<div class="scroll"><table class="ctx"><thead><tr><th scope="col">In termini svizzeri</th><th scope="col">Oggi</th><th scope="col">2030</th></tr></thead><tbody>';
-    rows.forEach(function (r) {
-      h += '<tr><th scope="row">' + r[0] + "</th><td>" + ctxRange(ca, r[1], r[2]) + mark + "</td><td>" + ctxRange(cb, r[1], r[2]) + mark + "</td></tr>";
-    });
-    h += "</tbody></table></div>";
-
     var eMax = Math.max(cb[1].twhYear, ca[1].twhYear, S.leibstadtTWh);
     h += '<div class="charts"><p class="viz-l">Potenza ed energia annuale (a piena potenza 24/7)</p>' + bars([
       { label: "Questo scenario, oggi", value: [ca[0].twhYear, ca[1].twhYear], text: range(ra.totalMW, mw) + " MW, " + ctxRange(ca, "twhYear", twh) + " TWh/anno", cls: "b-today" },

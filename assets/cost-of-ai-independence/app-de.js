@@ -596,22 +596,6 @@
     var h = '<p class="ref-line">Für <strong>' + refName() + '</strong> (<a href="#machines">in Schritt 4 ändern</a>):</p>' +
       '<div class="pair">' + col("Heute", ra, ca) + col("2030", rb, cb) + "</div>";
 
-    var rows = [
-      ["Anteil am Schweizer Elektrizitätsendverbrauch (58.0 TWh, 2025)" + cite("bfe"), "ofFinalConsumption", pct],
-      ["Im Verhältnis zu allen Schweizer Rechenzentren (2.1 TWh, 2024)" + cite("dc"), "ofDataCentres", mult],
-      ["Im Verhältnis zur Stadt Zürich (rund 2.7 TWh, 2024)" + cite("zurich"), "ofZurich", mult],
-      ["Im Verhältnis zu allen Schweizer Bahnen (3.1 TWh, 2025)" + cite("bfe"), "ofRailways", mult],
-      ["Leistung, im Verhältnis zu einem Kernkraftwerksblock Beznau (365 MW, Abschaltung 2032 und 2033)" + cite("bfe"), "ofBeznauUnit", mult],
-      ["Energie, im Verhältnis zur Produktion von Beznau Block 1 (2.9 TWh, 2025)" + cite("bfe"), "ofBeznauUnitOutput", mult],
-      ["Leistung, im Verhältnis zu Leibstadt, dem neuesten und grössten Kernkraftwerk (1'233 MW, 1984)" + cite("bfe"), "ofLeibstadt", mult],
-      ["Energie, im Verhältnis zur Produktion von Leibstadt (9.6 TWh, 2025)" + cite("bfe"), "ofLeibstadtOutput", mult]
-    ];
-    h += '<div class="scroll"><table class="ctx"><thead><tr><th scope="col">In Schweizer Massstäben</th><th scope="col">Heute</th><th scope="col">2030</th></tr></thead><tbody>';
-    rows.forEach(function (r) {
-      h += '<tr><th scope="row">' + r[0] + "</th><td>" + ctxRange(ca, r[1], r[2]) + mark + "</td><td>" + ctxRange(cb, r[1], r[2]) + mark + "</td></tr>";
-    });
-    h += "</tbody></table></div>";
-
     var eMax = Math.max(cb[1].twhYear, ca[1].twhYear, S.leibstadtTWh);
     h += '<div class="charts"><p class="viz-l">Leistung und Jahresenergie (bei 24/7-Volllast)</p>' + bars([
       { label: "Dieses Szenario, heute", value: [ca[0].twhYear, ca[1].twhYear], text: range(ra.totalMW, mw) + " MW, " + ctxRange(ca, "twhYear", twh) + " TWh/Jahr", cls: "b-today" },

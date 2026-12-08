@@ -596,22 +596,6 @@
     var h = '<p class="ref-line">Für <strong>' + refName() + '</strong> (<a href="#machines">i Schritt 4 ändere</a>):</p>' +
       '<div class="pair">' + col("Hüt", ra, ca) + col("2030", rb, cb) + "</div>";
 
-    var rows = [
-      ["Aateil am Schwiizer Elektrizitätsändverbruuch (58.0 TWh, 2025)" + cite("bfe"), "ofFinalConsumption", pct],
-      ["Im Verhältnis zu allne Schwiizer Rächezäntre (2.1 TWh, 2024)" + cite("dc"), "ofDataCentres", mult],
-      ["Im Verhältnis zur Stadt Züri (rund 2.7 TWh, 2024)" + cite("zurich"), "ofZurich", mult],
-      ["Im Verhältnis zu allne Schwiizer Bahne (3.1 TWh, 2025)" + cite("bfe"), "ofRailways", mult],
-      ["Leischtig, im Verhältnis zum ene Chärnchraftwärchsblock Beznau (365 MW, Abschaltig 2032 und 2033)" + cite("bfe"), "ofBeznauUnit", mult],
-      ["Energie, im Verhältnis zur Produktion vo Beznau Block 1 (2.9 TWh, 2025)" + cite("bfe"), "ofBeznauUnitOutput", mult],
-      ["Leischtig, im Verhältnis zu Leibstadt, em nöischte und gröschte Chärnchraftwärch (1'233 MW, 1984)" + cite("bfe"), "ofLeibstadt", mult],
-      ["Energie, im Verhältnis zur Produktion vo Leibstadt (9.6 TWh, 2025)" + cite("bfe"), "ofLeibstadtOutput", mult]
-    ];
-    h += '<div class="scroll"><table class="ctx"><thead><tr><th scope="col">I Schwiizer Massstäb</th><th scope="col">Hüt</th><th scope="col">2030</th></tr></thead><tbody>';
-    rows.forEach(function (r) {
-      h += '<tr><th scope="row">' + r[0] + "</th><td>" + ctxRange(ca, r[1], r[2]) + mark + "</td><td>" + ctxRange(cb, r[1], r[2]) + mark + "</td></tr>";
-    });
-    h += "</tbody></table></div>";
-
     var eMax = Math.max(cb[1].twhYear, ca[1].twhYear, S.leibstadtTWh);
     h += '<div class="charts"><p class="viz-l">Leischtig und Jahresenergie (bi 24/7-Volllascht)</p>' + bars([
       { label: "Das Szenario, hüt", value: [ca[0].twhYear, ca[1].twhYear], text: range(ra.totalMW, mw) + " MW, " + ctxRange(ca, "twhYear", twh) + " TWh/Jahr", cls: "b-today" },
