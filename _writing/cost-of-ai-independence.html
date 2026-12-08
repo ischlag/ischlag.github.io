@@ -124,27 +124,12 @@ sitemap: false
     <section class="step" id="day">
       <div class="wrap">
         <p class="step-n">Step 3</p>
-        <h2>Daily and peak demand</h2>
+        <h2>National demand</h2>
         <div class="prose">
-          <p>Adding the two together gives the national demand per working day. Both totals rest on the guesses made in steps 1 and 2 and are quite uncertain, the 2030 total more so than today's. With the defaults, people would produce most of the tokens in both scenarios, and autonomous agents the rest.</p>
+          <p>Adding steps 1 and 2 together gives Switzerland's total demand on a working day. Under the defaults, people drive most of that demand in both scenarios, and autonomous agents the rest.</p>
+          <p>Hardware has to cover the busiest hours, not the 24-hour average. Spreading human use across an eight-hour working day and autonomous agents across 24 hours gives the <strong>peak token rate</strong> during working hours and the <strong>average use</strong> of that capacity over the full day (leaving the rest free at night). This treats peak demand as an unqueued upper bound: in practice, latency-sensitive tasks need priority while background agent loops can be queued or shifted to quieter hours, and intra-day bursts or redundancy headroom are not added here.</p>
         </div>
         <div id="day-out" class="out"></div>
-        <h3 class="sub-h" id="busy">The peak of the day</h3>
-        <div class="prose">
-          <p>As an upper bound on immediate serving capacity, we size the hardware to cover the moment of highest demand without queueing. In practice, hardware does not have to do that for every task: latency-sensitive uses such as typing autocomplete or live chat need priority, whereas background agent loops can be queued, deprioritised, or shifted into quieter hours depending on the service level objective. With that caveat, this step turns the daily totals into two numbers for the working-day peak: how many chats and agents run at the same time, and how many output tokens per second they need together.</p>
-          <p>We make two assumptions. People use AI during a working day of eight hours, and their use is spread evenly over it. Agents that run longer than eight hours run through the whole working day and the rest outside it. Autonomous agents spread their work evenly over 24 hours. The peak is then any moment of the working day, when the chats and agents of people run next to the autonomous agents. Real office traffic also has intra-day bursts (typically 1.3 to 2 times the eight-hour average) and production fleets need 15% to 25% headroom for redundancy and maintenance, neither of which is added here, so if all peak traffic were served unqueued, real bursts and redundancy would push capacity higher.</p>
-          <p>Hardware that covers the working day is not fully used at night. The average use of the capacity is the tokens of one day divided by the tokens the hardware would produce at the peak rate for 24 hours. The unused part is what a token exporter could sell, or what agents could use if their work were moved to the night.</p>
-        </div>
-        <div class="pair">
-          <div class="col">
-            <h3 class="col-h">Today</h3>
-            <div id="busy-out-today" class="out"></div>
-          </div>
-          <div class="col">
-            <h3 class="col-h">2030</h3>
-            <div id="busy-out-future" class="out"></div>
-          </div>
-        </div>
       </div>
     </section>
 

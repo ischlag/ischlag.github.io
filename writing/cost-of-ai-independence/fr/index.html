@@ -124,27 +124,12 @@ description: Une estimation du matériel, de l'énergie et du capital dont la Su
     <section class="step" id="day">
       <div class="wrap">
         <p class="step-n">Étape 3</p>
-        <h2>Demande quotidienne et pic</h2>
+        <h2>Demande nationale</h2>
         <div class="prose">
-          <p>En additionnant les deux, on obtient la demande nationale par jour ouvré. Les deux totaux reposent sur les estimations faites aux étapes 1 et 2 et sont assez incertains, celui de 2030 plus encore que celui d'aujourd'hui. Avec les valeurs par défaut, les personnes produiraient la majeure partie des tokens dans les deux scénarios, et les agents autonomes le reste.</p>
+          <p>En additionnant les étapes 1 et 2, on obtient la demande totale de la Suisse lors d'un jour ouvré. Avec les valeurs par défaut, les personnes représentent l'essentiel de cette demande dans les deux scénarios, et les agents autonomes le reste.</p>
+          <p>Le matériel doit couvrir les heures les plus chargées, pas la moyenne sur 24 heures. Répartir l'usage humain sur une journée de travail de huit heures et les agents autonomes sur 24 heures donne le <strong>débit de pointe en tokens</strong> pendant les heures de travail et l'<strong>utilisation moyenne</strong> de cette capacité sur la journée complète (le reste demeure libre la nuit). Ce calcul traite le pic comme une borne supérieure sans file d'attente : en pratique, les tâches sensibles à la latence ont besoin de priorité tandis que les boucles d'agents en arrière-plan peuvent être mises en file ou décalées aux heures creuses, et les pointes intrajournalières ou marges de redondance ne sont pas ajoutées ici.</p>
         </div>
         <div id="day-out" class="out"></div>
-        <h3 class="sub-h" id="busy">Le pic de la journée</h3>
-        <div class="prose">
-          <p>Pour fixer une borne supérieure à la capacité de service immédiate, nous dimensionnons le matériel afin qu'il couvre le moment de plus forte demande sans mise en file d'attente. En pratique, le matériel n'a pas à le faire pour chaque tâche : les usages très sensibles à la latence, comme la saisie semi-automatique ou le chat en direct, doivent avoir la priorité, tandis que les boucles d'agents en arrière-plan peuvent être mises en file, dépriorisées ou décalées vers des heures plus calmes selon l'objectif de niveau de service (SLO). Sous cette réserve, cette étape convertit les totaux quotidiens en deux chiffres pour le pic de la journée de travail : le nombre de chats et d'agents qui tournent en même temps, et le nombre de tokens de sortie par seconde dont ils ont besoin ensemble.</p>
-          <p>Nous faisons deux hypothèses. Les personnes utilisent l'IA pendant une journée de travail de huit heures, et leur usage est réparti uniformément sur cette durée. Les agents qui tournent plus de huit heures fonctionnent pendant toute la journée de travail et le reste en dehors. Les agents autonomes répartissent leur travail uniformément sur 24 heures. Le pic correspond alors à n'importe quel instant de la journée de travail, lorsque les chats et agents des personnes tournent aux côtés des agents autonomes. Le trafic réel de bureau comporte aussi des pointes intrajournalières (généralement de 1,3 à 2 fois la moyenne sur huit heures) et les parcs en production nécessitent 15 % à 25 % de marge pour la redondance et la maintenance ; aucun de ces facteurs n'est ajouté ici, de sorte que si tout le trafic de pointe était servi sans file d'attente, les pointes réelles et la redondance augmenteraient encore la capacité requise.</p>
-          <p>Le matériel qui couvre la journée de travail n'est pas pleinement utilisé la nuit. L'utilisation moyenne de la capacité est égale aux tokens d'une journée divisés par les tokens que le matériel produirait au débit de pointe pendant 24 heures. La part inutilisée correspond à ce qu'un exportateur de tokens pourrait vendre, ou à ce que des agents pourraient exploiter si leur travail était décalé vers la nuit.</p>
-        </div>
-        <div class="pair">
-          <div class="col">
-            <h3 class="col-h">Aujourd'hui</h3>
-            <div id="busy-out-today" class="out"></div>
-          </div>
-          <div class="col">
-            <h3 class="col-h">2030</h3>
-            <div id="busy-out-future" class="out"></div>
-          </div>
-        </div>
       </div>
     </section>
 

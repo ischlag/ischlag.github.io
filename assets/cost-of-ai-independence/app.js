@@ -351,9 +351,11 @@
     var max = Math.max(a.total, b.total);
     function col(label, r) {
       return '<div class="col"><h3 class="col-h">' + label + "</h3>" +
-        '<div class="figs">' + figure("Output tokens per working day", tokens(r.total)) +
-        figure("Output tokens per month", tokens(r.monthDemand), "about 21.7 working days + 30 days autonomous") +
-        figure("Per employed person, per day", sig3(r.perEmployed)) + "</div></div>";
+        '<div class="figs">' +
+        figure("Output tokens per working day", tokens(r.total), sig3(r.perEmployed) + " per employed person") +
+        figure("Peak token rate", rate(r.rate), sig3(r.sessions) + " chats and agents at once") +
+        figure("Average capacity use", pct(r.utilisation), pct(Math.max(0, 1 - r.utilisation)) + " free at night") +
+        "</div></div>";
     }
     function row(label, r) {
       var w = max > 0 ? r.total / max : 0;
@@ -373,28 +375,6 @@
       '<span class="sw t-power" aria-hidden="true"></span>Power agent users ' +
       '<span class="sw k-always" aria-hidden="true"></span>Autonomous agents. ' +
       "The 2030 total is " + (times < 9.95 ? fixed(times, 1) : int(times)) + " times today's.</p>";
-  }
-
-  function busyOut(r) {
-    var per = r.agentHourTokens / 3600;
-    var parts = [
-      { cls: "t-chat", label: "Chat users", v: r.humanRate - (r.running.agent + r.running.power) * per },
-      { cls: "t-agent", label: "Agent users", v: r.running.agent * per },
-      { cls: "t-power", label: "Power agent users", v: r.running.power * per },
-      { cls: "k-always", label: "Autonomous agents", v: r.alwaysOnRate }
-    ];
-    parts.forEach(function (p) { p.frac = r.rate > 0 ? Math.max(0, p.v) / r.rate : 0; });
-    return '<div class="figs">' + figure("Chats and agents running at once", sig3(r.sessions)) +
-      figure("Peak token rate", rate(r.rate)) +
-      figure("Average use of the capacity", pct(r.utilisation)) + "</div>" +
-      '<p class="note">Running at once during the working day: ' + sig3(r.running.chat) + " chats, " +
-      sig3(r.running.agent + r.running.power) + " agents of agent users and power agent users, and " +
-      sig3(r.running.alwaysOn) + " autonomous agents.</p>" +
-      '<p class="viz-l">Where the peak rate comes from</p>' +
-      stack(parts) +
-      '<p class="note">' + parts.map(function (p) {
-        return '<span class="sw ' + p.cls + '" aria-hidden="true"></span>' + p.label + " " + pct(p.frac);
-      }).join(" ") + "</p>";
   }
 
   // ---- Systems -----------------------------------------------------------
@@ -721,8 +701,6 @@
     setHtml("agents-out-today", agentsOut(a));
     setHtml("agents-out-future", agentsOut(b));
     setHtml("day-out", dayOut(a, b));
-    setHtml("busy-out-today", busyOut(a));
-    setHtml("busy-out-future", busyOut(b));
     setHtml("systems", systemsChart(a, b));
     setHtml("speed-box", speedButtons());
     setHtml("system-notes", systemNotes(a));

@@ -381,9 +381,11 @@
     var max = Math.max(a.total, b.total);
     function col(label, r) {
       return '<div class="col"><h3 class="col-h">' + label + "</h3>" +
-        '<div class="figs">' + figure("Tokens de sortie par jour ouvré", tokens(r.total)) +
-        figure("Tokens de sortie par mois", tokens(r.monthDemand), "environ 21,7 jours ouvrés + 30 jours autonomes") +
-        figure("Par personne active, par jour", sig3(r.perEmployed)) + "</div></div>";
+        '<div class="figs">' +
+        figure("Tokens de sortie par jour ouvré", tokens(r.total), sig3(r.perEmployed) + " par personne active") +
+        figure("Débit de pointe en tokens", rate(r.rate), sig3(r.sessions) + " chats et agents en même temps") +
+        figure("Utilisation moyenne de la capacité", pct(r.utilisation), pct(Math.max(0, 1 - r.utilisation)) + " libre la nuit") +
+        "</div></div>";
     }
     function row(label, r) {
       var w = max > 0 ? r.total / max : 0;
@@ -403,28 +405,6 @@
       '<span class="sw t-power" aria-hidden="true"></span>Utilisateurs intensifs d\'agents ' +
       '<span class="sw k-always" aria-hidden="true"></span>Agents autonomes. ' +
       "Le total de 2030 est " + (times < 9.95 ? fixed(times, 1) : int(times)) + " fois celui d'aujourd'hui.</p>";
-  }
-
-  function busyOut(r) {
-    var per = r.agentHourTokens / 3600;
-    var parts = [
-      { cls: "t-chat", label: "Utilisateurs de chat", v: r.humanRate - (r.running.agent + r.running.power) * per },
-      { cls: "t-agent", label: "Utilisateurs d'agents", v: r.running.agent * per },
-      { cls: "t-power", label: "Utilisateurs intensifs d'agents", v: r.running.power * per },
-      { cls: "k-always", label: "Agents autonomes", v: r.alwaysOnRate }
-    ];
-    parts.forEach(function (p) { p.frac = r.rate > 0 ? Math.max(0, p.v) / r.rate : 0; });
-    return '<div class="figs">' + figure("Chats et agents actifs en même temps", sig3(r.sessions)) +
-      figure("Débit de pointe en tokens", rate(r.rate)) +
-      figure("Utilisation moyenne de la capacité", pct(r.utilisation)) + "</div>" +
-      '<p class="note">Actifs simultanément pendant la journée de travail : ' + sig3(r.running.chat) + " chats, " +
-      sig3(r.running.agent + r.running.power) + " agents des utilisateurs d'agents et des utilisateurs intensifs, et " +
-      sig3(r.running.alwaysOn) + " agents autonomes.</p>" +
-      '<p class="viz-l">D\'où provient le débit de pointe</p>' +
-      stack(parts) +
-      '<p class="note">' + parts.map(function (p) {
-        return '<span class="sw ' + p.cls + '" aria-hidden="true"></span>' + p.label + " " + pct(p.frac);
-      }).join(" ") + "</p>";
   }
 
   // ---- Systems -----------------------------------------------------------
@@ -752,8 +732,6 @@
     setHtml("agents-out-today", agentsOut(a));
     setHtml("agents-out-future", agentsOut(b));
     setHtml("day-out", dayOut(a, b));
-    setHtml("busy-out-today", busyOut(a));
-    setHtml("busy-out-future", busyOut(b));
     setHtml("systems", systemsChart(a, b));
     setHtml("speed-box", speedButtons());
     setHtml("system-notes", systemNotes(a));

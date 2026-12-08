@@ -124,27 +124,12 @@ description: E Schätzig vo Hardware, Energie und Kapital, wo d Schwiiz bruucht,
     <section class="step" id="day">
       <div class="wrap">
         <p class="step-n">Schritt 3</p>
-        <h2>Tages- und Spitzebedarf</h2>
+        <h2>Nationale Bedarf</h2>
         <div class="prose">
-          <p>Beides zämezält ergit de nationali Bedarf pro Arbetstag. Beidi Gsamtwärt beruehed uf de Schätzige us de Schritt 1 und 2 und sind rächt unsicher, de Wärt für 2030 na meh als de hütig. Mit de Standardwärt erzüged Mänsche i beidne Szenarie de Grossteil vo de Tokens und autonomi Agente de Räscht.</p>
+          <p>Zält mer d Schritt 1 und 2 zäme, ergit sich de gsamti Bedarf vo de Schwiiz am ene Arbetstag. Mit de Standardwärt triibed Mänsche i beidne Szenarie de Grossteil vo däm Bedarf, und autonomi Agente de Räscht.</p>
+          <p>D Hardware muess di gschäftigschte Stunde abdecke, nöd de 24-Stunde-Durchschnitt. Verteilt mer di mänschlich Nutzig uf en achtstündige Arbetstag und autonomi Agente uf 24 Stunde, ergäbed sich d <strong>Spitze-Token-Rate</strong> während de Arbetsziit und di <strong>durchschnittlich Usglaschtig</strong> vo dere Kapazität über de ganz Tag (de Räscht bliibt z Nacht frei). Das behandlet de Spitzebedarf als Obergränze ohni Warteschlange: I de Praxis bruuched latänzkritischi Ufgabe Priorität, während Agente-Schlaufe im Hindergrund iigreiht oder i ruehigeri Stunde verschobe wärde chönd; Laschtspitze innerhalb vom Tag oder Redundanzresärve sind da nöd dezuegrächnet.</p>
         </div>
         <div id="day-out" class="out"></div>
-        <h3 class="sub-h" id="busy">D Spitze vom Tag</h3>
-        <div class="prose">
-          <p>Als Obergränze für di unmittelbar Bereitstelligskapazität dimensioniered mir d Hardware so, dass si de Momänt vo de höchschte Nachfrag ohni Warteschlange abdeckt. I de Praxis muess Hardware das nöd für jedi Ufgab leischte: Latänzkritischi Aawändige wie Autovervollständigung bim Tippe oder Live-Chat bruuched Priorität, während Agente-Schlaufe im Hindergrund je nach Service-Level-Ziil (SLO) iigreiht, zruggstellt oder i ruehigeri Stunde verschobe wärde chönd. Under däm Vorbehalt übersetzt dä Schritt d Tagessumme i zwei Zahle für d Arbetstagsspitze: wie vil Chats und Agente gliichziitig laufed und wie vil Usgab-Tokens pro Sekunde si zäme bruuched.</p>
-          <p>Mir träffed zwei Annahme. Mänsche bruuched KI während em ene Arbetstag vo acht Stunde, und ihri Nutzig verteilt sich gliichmässig druf. Agente, wo länger als acht Stunde laufed, laufed während em ganze Arbetstag und di räschtlich Ziit usserhalb. Autonomi Agente verteiled ihri Arbet gliichmässig über 24 Stunde. D Spitze liit dänn i jedem Momänt vom Arbetstag, wänn d Chats und Agente vo de Mänsche parallel zu de autonome Agente laufed. Reale Büroverkehr hät zuedäm Laschtspitze innerhalb vom Tag (typischerwiis s 1.3- bis 2-Fache vom Acht-Stunde-Durchschnitt), und produktivi Flotte bruuched 15% bis 25% Resärve für Redundanz und Wartig; beides wird da nöd dezuegrächnet, sodass ächti Laschtspitze und Redundanz d Kapazität wiiter erhöhe würded, falls de ganz Spitzeverkehr ohni Warteschlange bedient wird.</p>
-          <p>Hardware, wo de Arbetstag abdeckt, isch z Nacht nöd voll usglaschtet. Di durchschnittlich Usglaschtig vo de Kapazität entspricht de Tokens vom ene Tag teilt dur d Tokens, wo d Hardware bi Spitzerate i 24 Stunde erzüge würd. De ungnutzti Teil isch das, was en Token-Exporteur verchaufe chönnti oder was Agente bruuche chönnted, wänn ihri Arbet i d Nacht verlageret würd.</p>
-        </div>
-        <div class="pair">
-          <div class="col">
-            <h3 class="col-h">Hüt</h3>
-            <div id="busy-out-today" class="out"></div>
-          </div>
-          <div class="col">
-            <h3 class="col-h">2030</h3>
-            <div id="busy-out-future" class="out"></div>
-          </div>
-        </div>
       </div>
     </section>
 
