@@ -12,28 +12,28 @@ title: CV
   <h2>Academic Appointments</h2>
   <table class="cv-table">
     <tr>
-      <td>2024 &ndash; present</td>
+      <td>2024 - present</td>
       <td>
         <strong>Apertus Lead at ETH Zurich &amp; AI Research Scientist</strong>, <a href="https://ai.ethz.ch/" target="_blank">ETH AI Center, ETH Zurich</a><br>
         <span class="cv-detail">Co-leading the development of the Apertus models and leading the ETH Zurich engineering team; lecturer for Large-Scale AI Engineering.</span>
       </td>
     </tr>
     <tr>
-      <td>08/2023 &ndash; 01/2024</td>
+      <td>08/2023 - 01/2024</td>
       <td>
         <strong>Postdoctoral Researcher</strong>, ETH Zurich<br>
         <span class="cv-detail">Data Analytics Lab, with Prof. Dr. Thomas Hofmann.</span>
       </td>
     </tr>
     <tr>
-      <td>05/2023 &ndash; 07/2023</td>
+      <td>05/2023 - 07/2023</td>
       <td>
         <strong>Postdoctoral Researcher</strong>, USI / IDSIA, Lugano<br>
         <span class="cv-detail">With Prof. Dr. Jürgen Schmidhuber.</span>
       </td>
     </tr>
     <tr>
-      <td>09/2016 &ndash; 04/2023</td>
+      <td>09/2016 - 04/2023</td>
       <td>
         <strong>Doctoral Researcher</strong>, USI / IDSIA, Lugano<br>
         <span class="cv-detail">With Prof. Dr. Jürgen Schmidhuber.</span>
@@ -46,15 +46,15 @@ title: CV
   <h2>Industry Research Internships</h2>
   <table class="cv-table">
     <tr>
-      <td>07/2022 &ndash; 10/2022</td>
+      <td>07/2022 - 10/2022</td>
       <td><strong>Meta AI (FAIR)</strong>, Menlo Park, CA &mdash; <span class="cv-detail">with Dr. Xian Li and Dr. Jason Weston</span></td>
     </tr>
     <tr>
-      <td>09/2020 &ndash; 02/2021</td>
+      <td>09/2020 - 02/2021</td>
       <td><strong>Google Research (Blueshift Team)</strong>, Mountain View, CA &mdash; <span class="cv-detail">with Dr. Behnam Neyshabur</span></td>
     </tr>
     <tr>
-      <td>06/2019 &ndash; 09/2019</td>
+      <td>06/2019 - 09/2019</td>
       <td><strong>Microsoft Research</strong>, Redmond, WA &mdash; <span class="cv-detail">with Prof. Dr. Paul Smolensky</span></td>
     </tr>
   </table>
@@ -91,21 +91,21 @@ title: CV
   <h2>Teaching &amp; Supervision</h2>
   <table class="cv-table">
     <tr>
-      <td>2025 &ndash; present</td>
+      <td>2025 - present</td>
       <td>
         <strong><a href="https://ai.ethz.ch/education/courses/large-scale-ai-engineering.html" target="_blank">Large-Scale AI Engineering</a></strong> (263-5059-00L, ETH Zurich)<br>
         <span class="cv-detail">Lecturer. Hands-on MSc course training large language models on the Alps supercomputer at <a href="https://www.cscs.ch/science/computer-science-hpc/2025/eth-zuerich-students-gain-ai-skills-using-cscss-alps-supercomputer" target="_blank">CSCS</a> (80, 125, and ~160 participants across the first three editions).</span>
       </td>
     </tr>
     <tr>
-      <td>2025 &ndash; present</td>
+      <td>2025 - present</td>
       <td>
         <strong>AI Center Projects in Machine Learning Research</strong> (263-5051-00L, ETH Zurich)<br>
         <span class="cv-detail">Co-lecturer.</span>
       </td>
     </tr>
     <tr>
-      <td>2017 &ndash; 2021</td>
+      <td>2017 - 2021</td>
       <td>
         <strong>Teaching Assistant</strong> (USI, Lugano)<br>
         <span class="cv-detail">Machine Learning, Deep Learning Lab (co-developed first edition), and Graph Deep Learning.</span>
@@ -174,7 +174,7 @@ title: CV
     </tr>
     <tr>
       <td>Reviewer</td>
-      <td>NeurIPS (2019&ndash;2021, 2025), ICML (2020, 2021, 2025, 2026 Position Paper Track), ICLR (2020&ndash;2022, 2027), ACM FAccT (2027).</td>
+      <td>NeurIPS (2019-2021, 2025), ICML (2020, 2021, 2025, 2026 Position Paper Track), ICLR (2020-2022, 2027), ACM FAccT (2027).</td>
     </tr>
     <tr>
       <td>PhD Jury</td>
