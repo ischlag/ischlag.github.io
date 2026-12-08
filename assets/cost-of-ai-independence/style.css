@@ -599,3 +599,23 @@ table.eff thead th:first-child { width: 46%; }
 .why-box > summary:hover { color: var(--text); }
 .why-box[open] > summary { margin-bottom: 0.35rem; color: var(--text); }
 .why-box .ctl-why { margin: 0 0 0.25rem; }
+
+/* Per-control reset button (shown only when value differs from default) */
+#ti-article button.ctl-reset {
+  flex: 0 0 auto;
+  width: 1.55rem;
+  height: 1.55rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+#ti-article button.ctl-reset:hover { color: var(--text); border-color: var(--rule-2); background: var(--accent-soft); }
+#ti-article button.ctl-reset[hidden] { display: none; }

@@ -8,7 +8,8 @@
     { key: "future", label: "2030", defaults: M.defaults2030 }
   ];
   var state = {};
-  SCENARIOS.forEach(function (sc) { state[sc.key] = sc.defaults(); });
+  var DEFAULTS = {};
+  SCENARIOS.forEach(function (sc) { state[sc.key] = sc.defaults(); DEFAULTS[sc.key] = sc.defaults(); });
 
   // Reference system and model for the summary, power and cost steps.
   var ref = { sys: 0, model: 0 };
@@ -151,7 +152,10 @@
       '<input type="number" inputmode="decimal" id="' + id + '"' + common +
       ' min="' + (o.min || 0) + '"' + (o.max !== undefined ? ' max="' + o.max + '"' : "") +
       ' step="' + o.step + '" value="' + val(value) + '"' + (o.wide ? ' class="wide"' : "") + ">" +
-      (o.unit ? '<span class="unit">' + o.unit + "</span>" : "") + "</span></div></div>";
+      (o.unit ? '<span class="unit">' + o.unit + "</span>" : "") + "</span>" +
+      '<button type="button" class="ctl-reset" data-scenario="' + sc + '" data-reset-field="' + field +
+      '" title="Reset to default (' + val(defaultField(sc, field)) + (o.unit ? " " + o.unit : "") +
+      ')" aria-label="Reset to default (' + val(defaultField(sc, field)) + ')" hidden>&#8634;</button></div></div>';
     return h;
   }
   function derived(sc, name) {
@@ -746,6 +750,7 @@
     ], false));
     setHtml("token-price-note", tokenPriceNoteHtml(b));
     setHtml("summary", summaryHtml(a, b));
+    syncResets();
     alignPairs();
   }
 
@@ -778,6 +783,21 @@
 
   function readField(sc, field) {
     return field.indexOf("co-") === 0 ? state[sc].coShare[field.slice(3)] : state[sc][field];
+  }
+  function defaultField(sc, field) {
+    return field.indexOf("co-") === 0 ? DEFAULTS[sc].coShare[field.slice(3)] : DEFAULTS[sc][field];
+  }
+  function syncResets() {
+    if (typeof document.querySelectorAll !== "function") return;
+    var btns = document.querySelectorAll("button.ctl-reset"), i, b, sc, f;
+    for (i = 0; i < btns.length; i++) {
+      b = btns[i];
+      sc = b.dataset && b.dataset.scenario;
+      f = b.dataset && b.dataset.resetField;
+      if (sc && f && state[sc]) {
+        b.hidden = Math.abs(readField(sc, f) - defaultField(sc, f)) < 1e-9;
+      }
+    }
   }
   function twinOf(t) {
     if (!t.id) return null;
@@ -832,6 +852,30 @@
     if (t && t.dataset && t.dataset.speed) {
       speed = Number(t.dataset.speed);
       update();
+      return;
+    }
+    if (t && t.dataset && t.dataset.resetField) {
+      var rsc = t.dataset.scenario, rfield = t.dataset.resetField;
+      if (state[rsc]) {
+        var dv = defaultField(rsc, rfield);
+        if (SHARES.indexOf(rfield) >= 0) {
+          var oth = 0;
+          SHARES.forEach(function (k) { if (k !== rfield) oth += state[rsc][k]; });
+          state[rsc][rfield] = Math.min(dv, Math.max(0, Math.round((100 - oth) * 1000) / 1000));
+        } else if (rfield.indexOf("co-") === 0) {
+          state[rsc].coShare[rfield.slice(3)] = dv;
+        } else {
+          state[rsc][rfield] = dv;
+        }
+        state[rsc] = M.sanitise(state[rsc]);
+        var inp = document.getElementById(rsc + "-" + rfield);
+        if (inp) {
+          inp.value = val(readField(rsc, rfield));
+          var tw = twinOf(inp);
+          if (tw) tw.value = inp.value;
+        }
+        update();
+      }
       return;
     }
     if (!t || !t.dataset || !t.dataset.reset) return;
