@@ -20,18 +20,6 @@
     agent: "Agenten-Nutzende",
     power: "Power-Agenten-Nutzende"
   };
-  var SIZE_CLASS_LABEL = {
-    micro: "Mikrounternehmen (1 bis 9 Beschäftigte)",
-    small: "Kleinunternehmen (10 bis 49 Beschäftigte)",
-    medium: "Mittlere Unternehmen (50 bis 249 Beschäftigte)",
-    large: "Grossunternehmen (250 und mehr Beschäftigte)"
-  };
-  var SIZE_CLASS_SHORT = {
-    micro: "Mikro (1 bis 9)",
-    small: "Klein (10 bis 49)",
-    medium: "Mittel (50 bis 249)",
-    large: "Gross (250 und mehr)"
-  };
   var MODEL_SIZE = {
     kimi: "2.8 Bio. gesamt, 104 Mrd. aktiv",
     muse: "816 Mrd. gesamt, 42 Mrd. aktiv",
@@ -95,7 +83,7 @@
     return (g < 0.0995 ? fixed(g, 3) : fixed(g, 2)) + " GW";
   }
   function mwh(v) { return v < 9.95 ? fixed(v, 1) : int(v); }
-  function twh(v) { return v < 0.995 ? fixed(v, 2) : (v < 9.95 ? fixed(v, 1) : int(v)); }
+  function twh(v) { return v < 0.995 ? fixed(v, 2) : (v < 99.95 ? fixed(v, 1) : int(v)); }
   function pct(r) {
     var v = r * 100;
     return (v < 0.995 ? fixed(v, 2) : (v < 9.95 ? fixed(v, 1) : int(v))) + "%";
@@ -251,7 +239,7 @@
     var s = state[sc];
     return '<div class="tier"><h4 class="tier-h">Wie viele autonome Agenten, und wie viel arbeiten sie?</h4>' +
       ctl(sc, "agentsPer100", "Autonome Agenten pro 100 Erwerbstätige", s.agentsPer100, { step: 0.1, unit: "Agenten", smax: 20, sstep: 0.1 }) +
-      ctl(sc, "alwaysOnHours", "Stunden pro Tag, die ein autonomer Agent arbeitet", s.alwaysOnHours, { max: 24, step: 0.5, unit: "Stunden pro Tag", smax: 24, sstep: 0.5 }) +
+      ctl(sc, "alwaysOnHours", "Stunden pro Tag, die ein autonomer Agent arbeitet", s.alwaysOnHours, { max: 24, step: 0.5, unit: "Std./Tag", smax: 24, sstep: 0.5 }) +
       derived(sc, "agent-equiv") + "</div>";
   }
 
@@ -277,7 +265,7 @@
   var speed = M.DEFAULT_SPEED;
 
   function speedButtons() {
-    var h = '<p class="speed-l" id="speed-l">Zielgeschwindigkeit wählen (Tokens pro Sekunde pro Nutzendem)</p>' +
+    var h = '<p class="speed-l" id="speed-l">Zielgeschwindigkeit wählen (Tokens pro Sekunde pro Person)</p>' +
       '<div class="speed-pick" role="group" aria-labelledby="speed-l">';
     M.SPEEDS.forEach(function (v) {
       h += '<button type="button" data-speed="' + v + '" aria-pressed="' + (v === speed ? "true" : "false") + '">' + v +
@@ -310,11 +298,11 @@
     if (est.length) h += "<p><strong>(Schätzung)</strong> InferenceX hat kein Ergebnis für DeepSeek V4.1 Flash auf Vera Rubin. Die Spanne ist unsere eigene Schätzung von " + est[0] +
       " Ausgabe-Tokens pro Sekunde und Chip. Wir leiten sie ab aus " +
       "einer vLLM-Messung auf einem Vera-Rubin-Rack, veröffentlicht am 12. November 2026" + citeVllm() + ". Die Messung zählt alle Tokens. Umgerechnet auf Ausgabe-Tokens ergibt das" +
-      " rund 12'400 pro Chip bei 387 Tokens pro Sekunde und Nutzendem sowie rund 18'800 in der Spitze. Alle hier angebotenen Geschwindigkeiten liegen unter 387, daher verwenden wir für alle dieselbe Spanne.</p>";
-    if (fail.length) h += "<p><strong>*</strong> Diese Systeme erreichen in keinem InferenceX-Ergebnis " + r.speed + " Tokens pro Sekunde und Nutzendem: " + list(fail) +
+      " rund 12'400 pro Chip bei 387 Tokens pro Sekunde und Person sowie rund 18'800 in der Spitze. Alle hier angebotenen Geschwindigkeiten liegen unter 387, daher verwenden wir für alle dieselbe Spanne.</p>";
+    if (fail.length) h += "<p><strong>*</strong> Diese Systeme erreichen in keinem InferenceX-Ergebnis " + r.speed + " Tokens pro Sekunde und Person: " + list(fail) +
       ". Die Zeile zeigt, was der Durchsatz an diesem Punkt bedeuten würde. Das System kann das Modell nicht in der gewählten Geschwindigkeit bedienen.</p>";
     if (notRun.length) h += "<p><strong>**</strong> Auf InferenceX nicht gemessen: " + list(notRun) + ". Es wird kein Wert angezeigt.</p>";
-    if (above.length) h += "<p>Für manche Systeme hat InferenceX kein Ergebnis, das so langsam ist wie " + r.speed + " Tokens pro Sekunde und Nutzendem. Wir verwenden dann das langsamste vorhandene Ergebnis: " + list(above) +
+    if (above.length) h += "<p>Für manche Systeme hat InferenceX kein Ergebnis, das so langsam ist wie " + r.speed + " Tokens pro Sekunde und Person. Wir verwenden dann das langsamste vorhandene Ergebnis: " + list(above) +
       ". Alle übrigen Werte sind zwischen den beiden benachbarten InferenceX-Ergebnissen interpoliert.</p>";
     else h += "<p>Alle Werte sind zwischen den beiden benachbarten InferenceX-Ergebnissen interpoliert.</p>";
     return h;
@@ -488,7 +476,7 @@
         if (rem >= 0.5) subs += '<span class="tps-sub"><span class="tps-fill ' + cls + '" style="width:' + rem.toFixed(2) + '%"></span></span>';
         barHtml = '<span class="tps-lines" aria-hidden="true">' + subs + "</span>";
       }
-      return '<div class="tps-wrap' + (isStrong ? " is-strong" : "") + '"' + st + ">" + barHtml + '<span class="tps-v">' + range(r.tps, int) + " tok/s</span></div>";
+      return '<div class="tps-wrap' + (isStrong ? " is-strong" : "") + '"' + st + ">" + barHtml + '<span class="tps-v">' + range(r.tps, int) + " Tok/s</span></div>";
     }
 
     h += '<div class="sys-pick-head">' +
@@ -613,9 +601,9 @@
 
   function tputText(t) {
     if (t.kind === "estimate") return int(t.tps[0]) + " bis " + int(t.tps[1]) + " (unsere Schätzung, nicht gemessen)";
-    if (t.kind === "below-target") return t.tps[0] + "* (gemessen bei " + t.at + " Tok/s pro Nutzendem)";
+    if (t.kind === "below-target") return t.tps[0] + "* (gemessen bei " + t.at + " Tok/s pro Person)";
     if (t.kind === "not-run" || !t.tps) return "Nicht gemessen**";
-    return (t.tps[0] >= 10 ? int(t.tps[0]) : t.tps[0]) + (t.at !== speed ? " (gemessen bei " + t.at + " Tok/s pro Nutzendem)" : "");
+    return (t.tps[0] >= 10 ? int(t.tps[0]) : t.tps[0]) + (t.at !== speed ? " (gemessen bei " + t.at + " Tok/s pro Person)" : "");
   }
 
   function factsHtml() {
@@ -669,11 +657,11 @@
         "</div>";
     }
     return '<div class="glance-card">' +
-      '<p class="glance-h"><strong>2030 auf einen Blick</strong> <span>' + esc(sys.label) + " " + unitName(sys.unit, true) + ", " + esc(mod.label) + " bei " + a.speed + ' Tok/s pro Nutzendem (<a href="#machines">ändern in Schritt 4</a>)</span></p>' +
+      '<p class="glance-h"><strong>2030 auf einen Blick</strong> <span>' + esc(sys.label) + " " + unitName(sys.unit, true) + ", " + esc(mod.label) + " bei " + a.speed + ' Tok/s pro Person (<a href="#machines">in Schritt 4 ändern</a>)</span></p>' +
       '<div class="glance-grid">' +
       tile("Monatlicher Bedarf",
         tokens(b.monthDemand) + " Tokens",
-        share(booksR, " aller je veröffentlichten Bücher", " so viel wie alle je veröffentlichten Bücher") + cite("speech") + " (" + share(speechR, " der gesamten Schweizer Sprache", " so viel wie die gesamte Schweizer Sprache") + ")",
+        share(booksR, " aller je veröffentlichten Bücher", " so viel wie alle je veröffentlichten Bücher") + cite("speech") + " (" + share(speechR, " der monatlich gesprochenen Sprache in der Schweiz", " so viel wie die Schweiz im Monat spricht") + ")",
         "Heute: " + tokens(a.monthDemand)) +
       tile("Leistung &amp; Strom",
         range(rb.totalMW, gw) + " &middot; " + ctxRange(cb, "twhYear", twh) + " TWh/Jahr",
@@ -681,8 +669,8 @@
         "Heute: " + range(ra.totalMW, gw) + ", " + ctxRange(ca, "twhYear", twh) + " TWh/Jahr (" + range(ra.elecYear, chf) + "/Jahr)") +
       tile("Hardware, einmalig",
         range(rb.hardware, usd),
-        "rund " + share(gotthardR, " des Gotthard-Basistunnels", " so viel wie der Gotthard-Basistunnel") + cite("gotthard") + " (nur " + range(rb.systems, sig3) + " " + unitName(sys.unit, !(rb.systems[1] === 1)) + ")",
-        "Heute: " + range(ra.hardware, usd) + " (" + range(ra.systems, sig3) + " " + unitName(sys.unit, !(ra.systems[1] === 1)) + ")") +
+        "rund " + share(gotthardR, " des Gotthard-Basistunnels", " so viel wie der Gotthard-Basistunnel") + cite("gotthard") + " (" + range(rb.systems, sig3) + " " + unitWord(sys, rb) + " allein)",
+        "Heute: " + range(ra.hardware, usd) + " (" + range(ra.systems, sig3) + " " + unitWord(sys, ra) + ")") +
       "</div></div>";
   }
 
@@ -705,8 +693,8 @@
       function f(x) { return x >= 1e6 ? fixed(x / 1e6, x >= 1e7 ? 0 : 1) + " Millionen" : int(Math.round(x / 100) * 100); }
       return (v[0] === v[1] ? f(v[0]) : f(v[0]) + " bis " + f(v[1])) + MARK[t.kind];
     }
-    var h = '<div class="scroll"><table class="facts eff"><thead><tr><th scope="col">Ausgabe-Tokens pro kWh, bei ' + speed + " Tokens pro Sekunde und Nutzendem</th>" +
-      '<th scope="col">Kleines Modell (DeepSeek V4.1 Flash)</th><th scope="col">Mittelgrosses Modell (Muse Spark Open)</th><th scope="col">Grosses Modell (Kimi K3.1 Pro)</th></tr></thead><tbody>';
+    var h = '<div class="scroll"><table class="facts eff"><thead><tr><th scope="col">Ausgabe-Tokens pro kWh, bei ' + speed + " Tokens pro Sekunde und Person</th>" +
+      '<th scope="col">Kleines Modell (DeepSeek V4.1 Flash)</th><th scope="col">Mittleres Modell (Muse Spark Open)</th><th scope="col">Grosses Modell (Kimi K3.1 Pro)</th></tr></thead><tbody>';
     M.SYSTEMS.forEach(function (s) {
       h += '<tr><th scope="row">' + esc(s.label) + " " + unitName(s.unit, false) + "</th><td>" + cell(s, "flash") + "</td><td>" + cell(s, "muse") + "</td><td>" + cell(s, "kimi") + "</td></tr>";
     });
@@ -755,7 +743,7 @@
       '<span><span class="sw c-elec" aria-hidden="true"></span><strong>' + int(elecFrac * 100) + '%</strong> Schweizer Strom (CHF ' + fixed(b.input.price, 2) + '/kWh)</span>' +
       '</div>' +
       '<p class="cost-tok"><strong>Grober Richtpreis pro 1 Million Ausgabe-Tokens:</strong> kostendeckend bei rund <strong>' + p(beFull) + "</strong> bei 24/7-Vollauslastung und rund <strong>" + p(beUtil) + "</strong> bei " + pct(b.utilisation) + " Auslastung (nur Schweizer Arbeitszeiten). Mit 30% Betreibermarge liegt der Verkaufspreis bei grob <strong>" + p(priceFull) + " bis " + p(priceUtil) + "</strong> pro 1 Million Ausgabe-Tokens." +
-      '<span class="cost-assump">Annahmen: 4 Jahre Hardware-Abschreibung (Mittelwert des Preises), 40% Zuschlag für Rechenzentrumsbau, Netzwerk, Speicher und Betrieb sowie Strom zu 2030er Preisen (CHF 0.85 pro USD). Schliesst Eingabe-Tokens ein, da alle Prefill-Chips mitgezählt werden.</span></p>' +
+      '<span class="cost-assump">Annahmen: 4 Jahre Hardware-Abschreibung (Mittelwert des Preises), 40% Zuschlag für Rechenzentrumsbau, Netzwerk, Speicher und Betrieb sowie Strom zum Preis von 2030, umgerechnet zu CHF 0.85 pro USD. Schliesst Eingabe-Tokens ein, da alle Prefill-Chips mitgezählt werden.</span></p>' +
       "</div>";
     return h;
   }

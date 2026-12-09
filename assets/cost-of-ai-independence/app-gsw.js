@@ -20,18 +20,6 @@
     agent: "Agente-Nutzendi",
     power: "Power-Agente-Nutzendi"
   };
-  var SIZE_CLASS_LABEL = {
-    micro: "Mikrounternäme (1 bis 9 Beschäftigti)",
-    small: "Chliunternäme (10 bis 49 Beschäftigti)",
-    medium: "Mittleri Unternäme (50 bis 249 Beschäftigti)",
-    large: "Grossunternäme (250 und meh Beschäftigti)"
-  };
-  var SIZE_CLASS_SHORT = {
-    micro: "Mikro (1 bis 9)",
-    small: "Chli (10 bis 49)",
-    medium: "Mittel (50 bis 249)",
-    large: "Gross (250 und meh)"
-  };
   var MODEL_SIZE = {
     kimi: "2.8 Bio. gsamt, 104 Mrd. aktiv",
     muse: "816 Mrd. gsamt, 42 Mrd. aktiv",
@@ -95,7 +83,7 @@
     return (g < 0.0995 ? fixed(g, 3) : fixed(g, 2)) + " GW";
   }
   function mwh(v) { return v < 9.95 ? fixed(v, 1) : int(v); }
-  function twh(v) { return v < 0.995 ? fixed(v, 2) : (v < 9.95 ? fixed(v, 1) : int(v)); }
+  function twh(v) { return v < 0.995 ? fixed(v, 2) : (v < 99.95 ? fixed(v, 1) : int(v)); }
   function pct(r) {
     var v = r * 100;
     return (v < 0.995 ? fixed(v, 2) : (v < 9.95 ? fixed(v, 1) : int(v))) + "%";
@@ -251,7 +239,7 @@
     var s = state[sc];
     return '<div class="tier"><h4 class="tier-h">Wie vil autonomi Agente, und wie vil schaffed si?</h4>' +
       ctl(sc, "agentsPer100", "Autonomi Agente pro 100 Erwerbstätigi", s.agentsPer100, { step: 0.1, unit: "Agente", smax: 20, sstep: 0.1 }) +
-      ctl(sc, "alwaysOnHours", "Stunde pro Tag, wo en autonome Agent schaffet", s.alwaysOnHours, { max: 24, step: 0.5, unit: "Stunde pro Tag", smax: 24, sstep: 0.5 }) +
+      ctl(sc, "alwaysOnHours", "Stunde pro Tag, wo en autonome Agent schaffet", s.alwaysOnHours, { max: 24, step: 0.5, unit: "Std./Tag", smax: 24, sstep: 0.5 }) +
       derived(sc, "agent-equiv") + "</div>";
   }
 
@@ -325,13 +313,13 @@
     M.SYSTEMS.forEach(function (s, i) {
       h += '<option value="' + i + '"' + (i === ref.sys ? " selected" : "") + ">" + esc(s.label) + " " + unitName(s.unit, false) + "</option>";
     });
-    h += '</select></div><div class="ctl"><label for="ref-model">Betriebes Modell</label><select id="ref-model">';
+    h += '</select></div><div class="ctl"><label for="ref-model">Betribes Modell</label><select id="ref-model">';
     [2, 1, 0].forEach(function (i) {
       var m = M.MODELS[i];
       h += '<option value="' + i + '"' + (i === ref.model ? " selected" : "") + ">" + esc(m.label) +
         [" (gross, 104 Mrd. aktiv)", " (mittel, 42 Mrd. aktiv)", " (chli, 16 Mrd. aktiv)"][i] + "</option>";
     });
-    return h + '</select></div><p class="ref-note">De Vergliich unde und s Fazit hänged vo dere Uswahl ab.</p></div>';
+    return h + '</select></div><p class="ref-note">De Vergliich une und s Fazit hänged vo dere Uswahl ab.</p></div>';
   }
 
   // ---- Step outputs ------------------------------------------------------
@@ -488,7 +476,7 @@
         if (rem >= 0.5) subs += '<span class="tps-sub"><span class="tps-fill ' + cls + '" style="width:' + rem.toFixed(2) + '%"></span></span>';
         barHtml = '<span class="tps-lines" aria-hidden="true">' + subs + "</span>";
       }
-      return '<div class="tps-wrap' + (isStrong ? " is-strong" : "") + '"' + st + ">" + barHtml + '<span class="tps-v">' + range(r.tps, int) + " tok/s</span></div>";
+      return '<div class="tps-wrap' + (isStrong ? " is-strong" : "") + '"' + st + ">" + barHtml + '<span class="tps-v">' + range(r.tps, int) + " Tok/s</span></div>";
     }
 
     h += '<div class="sys-pick-head">' +
@@ -638,7 +626,7 @@
     var ra = refRow(a), rb = refRow(b);
     if (!ra.totalMW || !rb.totalMW) {
       return "<p><strong>De Schwiizer Bedarf z decke, isch uf nationaler Ebeni i Riichwiiti.</strong> " + esc(sys.label) + " " + unitName(sys.unit, true) + " für es Modell vo de Grössi vo " + esc(mod.label) +
-        ' sind uf InferenceX nöd gmässe worde; wäled Si i <a href="#machines">Schritt 4</a> es anders System oder Modell, zum da di aktuelle Hardware- und Energiezahle z gseh.</p>';
+        ' sind uf InferenceX nöd gmässe worde; wähled Si i <a href="#machines">Schritt 4</a> es anders System oder Modell, zum da di aktuelle Hardware- und Energiezahle z gseh.</p>';
     }
     return "<p><strong>De Schwiizer Bedarf z decke, isch uf nationaler Ebeni i Riichwiiti.</strong> Under de Standardannahme bruuchts 2030 für es Modell vo de Grössi vo " + esc(mod.label) + " uf " + esc(sys.label) + " " + unitName(sys.unit, true) + " beträchtlichi nationali Infrastruktur, vergliichbar mit em ene grosse Verchehrsprojäkt oder em ene Chärnchraftwärchsblock, aber wiit chliiner als di Hunderte Milliarde, wo globali Hyperscaler jedes Jahr investiered.</p>";
   }
@@ -669,11 +657,11 @@
         "</div>";
     }
     return '<div class="glance-card">' +
-      '<p class="glance-h"><strong>2030 uf ein Blick</strong> <span>' + esc(sys.label) + " " + unitName(sys.unit, true) + ", " + esc(mod.label) + " bi " + a.speed + ' Tok/s pro Nutzendem (<a href="#machines">ändere i Schritt 4</a>)</span></p>' +
+      '<p class="glance-h"><strong>2030 uf ein Blick</strong> <span>' + esc(sys.label) + " " + unitName(sys.unit, true) + ", " + esc(mod.label) + " bi " + a.speed + ' Tok/s pro Nutzendem (<a href="#machines">i Schritt 4 ändere</a>)</span></p>' +
       '<div class="glance-grid">' +
       tile("Monetliche Bedarf",
         tokens(b.monthDemand) + " Tokens",
-        share(booksR, " vo allne je veröffentlichte Büecher", " so vil wie alli je veröffentlichte Büecher") + cite("speech") + " (" + share(speechR, " vo de gsamte Schwiizer Sprach", " so vil wie di gsamt Schwiizer Sprach") + ")",
+        share(booksR, " vo allne je veröffentlichte Büecher", " so vil wie alli je veröffentlichte Büecher") + cite("speech") + " (" + share(speechR, " vo de monetliche Schwiizer Sprach", " so vil wie di monetlich Schwiizer Sprach") + ")",
         "Hüt: " + tokens(a.monthDemand)) +
       tile("Leischtig &amp; Strom",
         range(rb.totalMW, gw) + " &middot; " + ctxRange(cb, "twhYear", twh) + " TWh/Jahr",
@@ -681,19 +669,19 @@
         "Hüt: " + range(ra.totalMW, gw) + ", " + ctxRange(ca, "twhYear", twh) + " TWh/Jahr (" + range(ra.elecYear, chf) + "/Jahr)") +
       tile("Hardware, eimalig",
         range(rb.hardware, usd),
-        "rund " + share(gotthardR, " vom Gotthard-Basistunnel", " so vil wie de Gotthard-Basistunnel") + cite("gotthard") + " (nur " + range(rb.systems, sig3) + " " + unitName(sys.unit, !(rb.systems[1] === 1)) + ")",
-        "Hüt: " + range(ra.hardware, usd) + " (" + range(ra.systems, sig3) + " " + unitName(sys.unit, !(ra.systems[1] === 1)) + ")") +
+        "rund " + share(gotthardR, " vom Gotthard-Basistunnel", " so vil wie de Gotthard-Basistunnel") + cite("gotthard") + " (" + range(rb.systems, sig3) + " " + unitWord(sys, rb) + " allei)",
+        "Hüt: " + range(ra.hardware, usd) + " (" + range(ra.systems, sig3) + " " + unitWord(sys, ra) + ")") +
       "</div></div>";
   }
 
   // Caveats and closing argument for the conclusion.
   function conclusionHtml(a, b) {
     return '<ul class="plain">' +
-      "<li><strong>Effiziänz druckt d Kurve nach unde, usser d Nachfrag frisst d Gwünn uf.</strong> Uf Hardware vo de letschte Generation würkt di national Grösseornig abschräckend, aber jedi vo de letschte beide Rack-Generatione hät d Usgab-Tokens pro kWh öppe verdopplet (lueg im <a href=\"#appendix\">Aahang</a>), es chliis Modell bruucht bis zu 40-mal weniger Hardware als es grosses, und spezialisierti Inference-Chips vo Firme wie Cerebras, Etched, Taalas und Groq/NVIDIA verspräched wiiteri Sprüng" + cite("asic") + ". I de Praxis sänkts d Rächnig starch, Alltagsverchehr a chliineri Modell z leite und Spitzemodell für schwirigi Ufgabe z resärviere. De Hake isch s Jevons-Paradoxon: Günschtigeri, schnälleri Tokens laded zu intensiverem Reasoning und duurhaft laufende Agente ii, sodass d Nachfrag en Grossteil vo de Effiziänzgwünn wider ufzehre chan.</li>" +
-      "<li><strong>Reali Chöschte, Ernöierigszikle und Netzplanig bliibed entscheidend.</strong> Anders als de Gotthard-Basistunnel veraltet KI-Hardware und mues alli 3 bis 5 Jahr ersetzt wärde. D Rack-Priise obe lönd zuedäm s Modelltraining" + cite("train") + ", Rächezäntrumsgebäud, Netzwärch, Spiicher, Personal und Spitzeresärve usse vor. Strom isch finanziell nöd de gröschti Poschte, aber Hunderte Megawatt zuesätzlich bereitzstelle, während di beide Blöck i Beznau (730 MW) 2032 und 2033 vom Netz gönd, bruucht jahrelangi Netz- und Energieplanig.</li>" +
+      "<li><strong>Effiziänz druckt d Kurve nach une, usser d Nachfrag frisst d Gwünn uf.</strong> Uf Hardware vo de letschte Generation würkt di national Grösseordnig abschräckend, aber jedi vo de letschte beide Rack-Generatione hät d Usgab-Tokens pro kWh öppe verdopplet (lueg im <a href=\"#appendix\">Aahang</a>), es chliis Modell bruucht bis zu 40-mal weniger Hardware als es grosses, und spezialisierti Inference-Chips vo Firme wie Cerebras, Etched, Taalas und Groq/NVIDIA verspräched wiiteri Sprüng" + cite("asic") + ". I de Praxis sänkts d Rächnig starch, Alltagsverchehr a chliineri Modell z leite und Spitzemodell für schwirigi Ufgabe z resärviere. De Hake isch s Jevons-Paradoxon: Günschtigeri, schnälleri Tokens laded zu intensiverem Reasoning und duurhaft laufende Agente ii, sodass d Nachfrag en Grossteil vo de Effiziänzgwünn wider ufzehre chan.</li>" +
+      "<li><strong>Reali Chöschte, Erneuerigszykle und Netzplanig bliibed entscheidend.</strong> Anders als de Gotthard-Basistunnel veraltet KI-Hardware und muess alli 3 bis 5 Jahr ersetzt wärde. D Rack-Priise obe lönd zuedäm s Modelltraining" + cite("train") + ", Rächezäntrumsgebäud, Netzwärch, Spiicher, Personal und Spitzeresärve usse vor. Strom isch finanziell nöd de gröschti Poschte, aber Hunderte Megawatt zuesätzlich bereitzstelle, während di beide Blöck i Beznau (730 MW) 2032 und 2033 vom Netz gönd, bruucht jahrelangi Netz- und Energieplanig.</li>" +
       "<li><strong>Freii Nachtkapazität isch d Brugg zum Token-Exporteur.</strong> Wil d Flotte uf de Schwiizer Arbetstag usgleit isch, stönd 2030 z Nacht rund " + pct(1 - b.utilisation) + " devo frei (" + pct(1 - a.utilisation) + " hüt). Wärded die Randstunde mit inländische Batch- und Hindergrund-Agente oder Nutzende i andere Ziitzone gfüllt, sinked d Chöschte pro Token öppe um en Faktor drü und d Schwiiz bewegt sich vom <strong>Token-Importeur</strong> hi zum <strong>Netto-Token-Exporteur</strong>.</li>" +
       "</ul>" +
-      '<p><strong>Vor allem aber zählt Infrastruktur nur, wänn mir au d Modell händ, wo druf laufed.</strong> Rächezäntre und GPUs sind nur di halbi Gliichig: Milliarde i Betriibskapazität z investiere macht wenig Sinn, wänn nöd gliichziitig di offeni, sicheri und verantwortigsvolli Entwicklig vo vertrauenswürdige KI-Modell wie <a href="https://apertus-ai.org/">Apertus</a> understützt wird. Echti KI-Unabhängigkeit bruucht beides: d Maschine, zum Intelligänz im eigene Land z betriibe, und d Fähigkeit, d Modell druf sälber z entwickle und z stüüre.</p>';
+      '<p><strong>Vor allem aber zält Infrastruktur nur, wänn mir au d Modell händ, wo druf laufed.</strong> Rächezäntre und GPUs sind nur di halbi Gliichig: Milliarde i Betriibskapazität z investiere macht wenig Sinn, wänn nöd gliichziitig di offeni, sicheri und verantwortigsvolli Entwicklig vo vertrauenswürdige KI-Modell wie <a href="https://apertus-ai.org/">Apertus</a> understützt wird. Echti KI-Unabhängigkeit bruucht beides: d Maschine, zum Intelligänz im eigene Land z betriibe, und d Fähigkeit, d Modell druf sälber z entwickle und z stüüre.</p>';
   }
 
   // Output tokens per kWh of system power, for the appendix.
@@ -754,8 +742,8 @@
       '<span><span class="sw c-ops" aria-hidden="true"></span><strong>' + int(opsFrac * 100) + '%</strong> Bou, Netzwärch &amp; Betriib</span>' +
       '<span><span class="sw c-elec" aria-hidden="true"></span><strong>' + int(elecFrac * 100) + '%</strong> Schwiizer Strom (CHF ' + fixed(b.input.price, 2) + '/kWh)</span>' +
       '</div>' +
-      '<p class="cost-tok"><strong>Grobe Richtpriis pro 1 Million Usgab-Tokens:</strong> chöschtedeckend bi rund <strong>' + p(beFull) + "</strong> bi 24/7-Vollusglaschtig und rund <strong>" + p(beUtil) + "</strong> bi " + pct(b.utilisation) + " Usglaschtig (nur Schwiizer Arbetsziite). Mit 30% Betriibermarge liit de Verchaufspriis bi grob <strong>" + p(priceFull) + " bis " + p(priceUtil) + "</strong> pro 1 Million Usgab-Tokens." +
-      '<span class="cost-assump">Annahme: 4 Jahr Hardware-Abschriibig (Mittelwärt vom Priis), 40% Zueschlag für Rächezäntrumsbou, Netzwärch, Spiicher und Betriib sowie Strom zu 2030er Priise (CHF 0.85 pro USD). Schlüüsst Iigab-Tokens ii, wil alli Prefill-Chips mitzält wärded.</span></p>' +
+      '<p class="cost-tok"><strong>Grobe Richtpriis pro 1 Million Usgab-Tokens:</strong> chöschtedeckend bi rund <strong>' + p(beFull) + "</strong> bi 24/7-Volluslaschtig und rund <strong>" + p(beUtil) + "</strong> bi " + pct(b.utilisation) + " Uslaschtig (nur Schwiizer Arbetsziite). Mit 30% Betriibermarge liit de Verchaufspriis bi grob <strong>" + p(priceFull) + " bis " + p(priceUtil) + "</strong> pro 1 Million Usgab-Tokens." +
+      '<span class="cost-assump">Annahme: 4 Jahr Hardware-Abschriibig (Mittelwärt vom Priis), 40% Zueschlag für Rächezäntrumsbou, Netzwärch, Spiicher und Betriib sowie Strom zum Priis vo 2030, umgrächnet zu CHF 0.85 pro USD. Schlüüsst Iigab-Tokens ii, wil alli Prefill-Chips mitzält wärded.</span></p>' +
       "</div>";
     return h;
   }

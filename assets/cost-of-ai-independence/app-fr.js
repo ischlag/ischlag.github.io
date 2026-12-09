@@ -16,18 +16,6 @@
 
   // ---- French labels for TokenModel entities -----------------------------
 
-  var SIZE_LABELS = {
-    micro: "Micro-entreprises (1 à 9 emplois)",
-    small: "Petites entreprises (10 à 49 emplois)",
-    medium: "Moyennes entreprises (50 à 249 emplois)",
-    large: "Grandes entreprises (250 emplois et plus)"
-  };
-  var SIZE_SHORT = {
-    micro: "Micro (1 à 9)",
-    small: "Petites (10 à 49)",
-    medium: "Moyennes (50 à 249)",
-    large: "Grandes (250 et plus)"
-  };
   var TIER_LABELS = {
     none: "Aucune utilisation significative",
     chat: "Utilisateurs de chat",
@@ -64,14 +52,17 @@
   function scaled(v) { return v < 99.95 ? fixed(v, 1) : int(v); }
 
   function tokens(v) {
-    if (v >= 1e12) return fixed(v / 1e12, 2) + " billions";
-    if (v >= 1e9) return scaled(v / 1e9) + " milliards";
-    if (v >= 1e6) return scaled(v / 1e6) + " millions";
+    if (v >= 1e12) return fixed(v / 1e12, 2) + (v / 1e12 >= 1.995 ? " billions" : " billion");
+    if (v >= 1e9) return scaled(v / 1e9) + (v / 1e9 >= 1.95 ? " milliards" : " milliard");
+    if (v >= 1e6) return scaled(v / 1e6) + (v / 1e6 >= 1.95 ? " millions" : " million");
     return sig3(v);
   }
   function people(v) {
-    if (v >= 1e6) return fixed(v / 1e6, 2) + " millions";
+    if (v >= 1e6) return fixed(v / 1e6, 2) + (v / 1e6 >= 1.995 ? " millions" : " million");
     return sig3(v);
+  }
+  function peopleNoun(v) {
+    return v >= 1e6 ? people(v) + " de personnes" : sig3(v) + (Math.round(v) < 2 ? " personne" : " personnes");
   }
   function rate(v) {
     if (v >= 1e9) return fixed(v / 1e9, 2) + " Md tok/s";
@@ -79,7 +70,7 @@
     return sig3(v) + " tok/s";
   }
   function money(prefix, v) {
-    if (v >= 1e12) return prefix + fixed(v / 1e12, 2) + " T";
+    if (v >= 1e12) return prefix + fixed(v / 1e12, 2) + " Bn";
     if (v >= 1e9) return prefix + fixed(v / 1e9, 1) + " Md";
     if (v >= 1e7) return prefix + int(v / 1e6) + " M";
     if (v >= 1e6) return prefix + fixed(v / 1e6, 1) + " M";
@@ -181,7 +172,7 @@
     var common = ' data-scenario="' + sc + '" data-field="' + field + '"';
     var fmt = !!o.wide;
     var disp = fmtVal(value, fmt);
-    var defDisp = fmtVal(defaultField(sc, field), fmt);
+    var defDisp = commas(val(defaultField(sc, field)));
     var h = '<div class="ctl' + (o.strong ? " ctl-strong" : "") + '"><label for="' + id + '">' + label + "</label>" +
       why(sc, field) + '<div class="ctl-in">';
     if (o.smax !== undefined) {
@@ -247,7 +238,7 @@
 
   function agentControls(sc) {
     var s = state[sc];
-    return '<div class="tier"><h4 class="tier-h">Combien d\'agents autonomes, et combien travaillent-ils ?</h4>' +
+    return '<div class="tier"><h4 class="tier-h">Combien d\'agents autonomes, et combien de temps travaillent-ils ?</h4>' +
       ctl(sc, "agentsPer100", "Agents autonomes pour 100 actifs", s.agentsPer100, { step: 0.1, unit: "agents", smax: 20, sstep: 0.1 }) +
       ctl(sc, "alwaysOnHours", "Heures par jour durant lesquelles un agent autonome travaille", s.alwaysOnHours, { max: 24, step: 0.5, unit: "heures par jour", smax: 24, sstep: 0.5 }) +
       derived(sc, "agent-equiv") + "</div>";
@@ -298,7 +289,7 @@
       sys.rows.forEach(function (row, j) {
         var name = M.MODELS[j].label + " sur " + sys.label.replace(/ (NVL72|8-GPU)$/, "");
         if (row.kind === "estimate") est.push(int(row.tps[0]) + " à " + int(row.tps[1]));
-        else if (row.kind === "below-target") fail.push(name + " (point mesuré le plus rapide : " + row.at + ", avec " + row.tps[0] + " tokens de sortie par seconde et par puce)");
+        else if (row.kind === "below-target") fail.push(name + " (point mesuré le plus rapide : " + row.at + ", avec " + commas(row.tps[0]) + " tokens de sortie par seconde et par puce)");
         else if (row.kind === "not-run") notRun.push(name);
         else if (row.at !== r.speed) above.push(name + " à " + row.at);
       });
@@ -338,20 +329,20 @@
 
   function updateDerived(sc, r) {
     var t = r.tiers;
-    setText(sc + "-d-none", "Aucune utilisation significative : les " + plain(t[0].share) + "\u00a0% restants, soit " + people(t[0].people) + " personnes.");
+    setText(sc + "-d-none", "Aucune utilisation significative : les " + plain(t[0].share) + "\u00a0% restants, soit " + peopleNoun(t[0].people) + ".");
     ["chat", "agent", "power"].forEach(function (k, i) {
       var x = t[i + 1];
-      setText(sc + "-d-n-" + k, people(x.people) + " personnes");
+      setText(sc + "-d-n-" + k, peopleNoun(x.people));
       var inp = r.input, how;
       if (k === "chat") {
-        how = plain(inp.chatMinutes) + " minutes × " + int(inp.chatTokHour) + " tokens par heure";
+        how = plain(inp.chatMinutes) + (inp.chatMinutes < 1.95 ? " minute × " : " minutes × ") + int(inp.chatTokHour) + " tokens par heure";
       } else {
         var hrs = k === "agent" ? inp.agentHours : inp.powerHours, par = k === "agent" ? inp.agentParallel : inp.powerParallel;
-        how = plain(hrs) + " heures × " + plain(par) + (par === 1 ? " agent × " : " agents × ") + int(inp.agentTokHour) + " tokens par heure-agent";
+        how = plain(hrs) + (hrs < 1.95 ? " heure × " : " heures × ") + plain(par) + (par < 1.95 ? " agent × " : " agents × ") + int(inp.agentTokHour) + " tokens par heure-agent";
       }
       setText(sc + "-d-" + k, how + " = " + sig3(x.perPerson) + " tokens de sortie par jour et par personne");
     });
-    setText(sc + "-d-agent-equiv", plain(r.input.alwaysOnHours) + " heures × " + int(r.input.agentTokHour) + " tokens par heure-agent = " + sig3(r.input.tokensPerAgent) + " tokens de sortie par jour et par agent");
+    setText(sc + "-d-agent-equiv", plain(r.input.alwaysOnHours) + (r.input.alwaysOnHours < 1.95 ? " heure × " : " heures × ") + int(r.input.agentTokHour) + " tokens par heure-agent = " + sig3(r.input.tokensPerAgent) + " tokens de sortie par jour et par agent");
     var maxPerHour = r.speed * 3600;
     setText(sc + "-d-agent-hour", plain(r.agentHourTokens / maxPerHour * 100) + "\u00a0% des " + int(maxPerHour) + " tokens qu'un agent produirait en une heure à " + r.speed + " tokens par seconde sans pause");
   }
@@ -413,7 +404,7 @@
   var MARK = { "measured": "", "estimate": " (estimation)", "below-target": "*", "not-run": "**" };
 
   function countText(row) { return row.systems ? range(row.systems, int) + MARK[row.kind] : "Non mesuré" + MARK[row.kind]; }
-  function unitWord(sys, row) { return (row.systems && row.systems[1] === 1) ? unitSg(sys) : unitPl(sys); }
+  function unitWord(sys, row) { return (row.systems && row.systems[1] <= 1) ? unitSg(sys) : unitPl(sys); }
   function modelTitle(j) {
     var m = M.MODELS[j];
     return ["Grand modèle : ", "Modèle moyen : ", "Petit modèle : "][j] + esc(m.label) + " (" + (MODEL_SIZE[m.key] || m.size) + ")";
@@ -564,8 +555,9 @@
     var sys = M.SYSTEMS[ref.sys];
     function row(label, r) {
       var rr = refRow(r);
+      var tokDe = r.total >= 1e6 ? "de " : "";
       return '<div class="sum-row"><span class="sum-k">' + label + "</span>" +
-        "<span><b>" + tokens(r.total) + '</b> <span class="lg">tokens par jour</span><span class="sm">tokens/jour</span></span>' +
+        "<span><b>" + tokens(r.total) + '</b> <span class="lg">' + tokDe + 'tokens par jour</span><span class="sm">' + tokDe + 'tokens/jour</span></span>' +
         "<span><b>" + sig3(r.sessions) + '</b> <span class="lg">chats et agents à la fois</span><span class="sm">sessions</span></span>' +
         "<span><b>" + countText(rr) + "</b> " + unitWord(sys, rr) + "</span></div>";
     }
@@ -612,7 +604,7 @@
 
   function tputText(t) {
     if (t.kind === "estimate") return int(t.tps[0]) + " à " + int(t.tps[1]) + " (notre estimation, non mesuré)";
-    if (t.kind === "below-target") return t.tps[0] + "* (mesuré à " + t.at + " tok/s par utilisateur)";
+    if (t.kind === "below-target") return commas(t.tps[0]) + "* (mesuré à " + t.at + " tok/s par utilisateur)";
     if (t.kind === "not-run" || !t.tps) return "Non mesuré**";
     return (t.tps[0] >= 10 ? int(t.tps[0]) : commas(t.tps[0])) + (t.at !== speed ? " (mesuré à " + t.at + " tok/s par utilisateur)" : "");
   }
@@ -671,16 +663,16 @@
       '<p class="glance-h"><strong>2030 en un coup d\'œil</strong> <span>' + unitPl(sys) + " " + esc(sys.label) + ", " + esc(mod.label) + " à " + a.speed + ' tok/s par utilisateur (<a href="#machines">modifier à l\'étape 4</a>)</span></p>' +
       '<div class="glance-grid">' +
       tile("Demande mensuelle",
-        tokens(b.monthDemand) + " tokens",
-        share(booksR, " de tous les livres jamais publiés", " tous les livres jamais publiés") + cite("speech") + " (" + share(speechR, " de toute la parole suisse", " toute la parole suisse") + ")",
+        tokens(b.monthDemand) + (b.monthDemand >= 1e6 ? " de tokens" : " tokens"),
+        share(booksR, " de tous les livres jamais publiés", " tous les livres jamais publiés") + cite("speech") + " (" + share(speechR, " de la parole mensuelle suisse", " la parole mensuelle suisse") + ")",
         "Aujourd'hui : " + tokens(a.monthDemand)) +
-      tile("Puissance &amp; électricité",
+      tile("Puissance et électricité",
         range(rb.totalMW, gw) + " &middot; " + ctxRange(cb, "twhYear", twh) + " TWh/an",
         share(zurichR, " de la ville de Zurich", " la ville de Zurich") + cite("zurich") + ", " + share(beznauR, " d'un réacteur de Beznau", " un réacteur de Beznau") + cite("bfe") + " (" + range(rb.elecYear, chf) + "/an)",
         "Aujourd'hui : " + range(ra.totalMW, gw) + ", " + ctxRange(ca, "twhYear", twh) + " TWh/an (" + range(ra.elecYear, chf) + "/an)") +
       tile("Matériel, achat unique",
         range(rb.hardware, usd),
-        "environ " + share(gotthardR, " du tunnel de base du Saint-Gothard", " le tunnel de base du Saint-Gothard") + cite("gotthard") + " (" + range(rb.systems, sig3) + " " + unitWord(sys, rb) + " seuls)",
+        "environ " + share(gotthardR, " du tunnel de base du Saint-Gothard", " le tunnel de base du Saint-Gothard") + cite("gotthard") + " (" + range(rb.systems, sig3) + " " + unitWord(sys, rb) + (rb.systems && rb.systems[1] <= 1 ? " seul)" : " seuls)"),
         "Aujourd'hui : " + range(ra.hardware, usd) + " (" + range(ra.systems, sig3) + " " + unitWord(sys, ra) + ")") +
       "</div></div>";
   }
@@ -690,7 +682,7 @@
     return '<ul class="plain">' +
       "<li><strong>L'efficacité fait baisser la courbe, sauf si la demande absorbe les gains.</strong> Avec du matériel de génération précédente, l'échelle nationale paraît décourageante, mais chacune des deux dernières générations de racks a environ doublé les tokens de sortie par kWh (voir l'<a href=\"#appendix\">annexe</a>), un petit modèle demande jusqu'à 40 fois moins de matériel qu'un grand, et des puces d'inférence spécialisées d'entreprises comme Cerebras, Etched, Taalas et Groq/NVIDIA promettent de nouveaux sauts" + cite("asic") + ". En pratique, acheminer le trafic courant vers des modèles plus petits et réserver les modèles de pointe aux tâches difficiles réduit fortement la facture. Le piège est le paradoxe de Jevons : des tokens moins chers et plus rapides encouragent un raisonnement plus lourd et des agents permanents, si bien que la demande peut absorber une grande part de ce que l'efficacité économise.</li>" +
       "<li><strong>Les coûts réels, le renouvellement et le calendrier du réseau restent déterminants.</strong> Contrairement au tunnel de base du Saint-Gothard, le matériel d'IA s'amortit et doit être remplacé tous les 3 à 5 ans. Les prix des racks ci-dessus excluent aussi l'entraînement des modèles" + cite("train") + ", les bâtiments de centres de données, le réseau, le stockage, le personnel et les marges de pointe. L'électricité n'est pas le poste financier le plus lourd, mais ajouter des centaines de mégawatts alors que les deux réacteurs de Beznau (730 MW) s'arrêtent en 2032 et 2033 exige des années de planification énergétique et de réseau.</li>" +
-      "<li><strong>La capacité nocturne libre est le pont vers le statut d'exportateur de tokens.</strong> Comme le parc est dimensionné pour la journée de travail suisse, environ " + pct(1 - b.utilisation) + " reste inactif la nuit en 2030 (" + pct(1 - a.utilisation) + " aujourd'hui). Remplir ces heures creuses avec des traitements par lots et des agents en arrière-plan suisses, ou servir des utilisateurs dans d'autres fuseaux horaires, divise le coût unitaire par environ trois et fait passer la Suisse d'<strong>importateur de tokens</strong> vers <strong>exportateur net de tokens</strong>.</li>" +
+      "<li><strong>La capacité nocturne libre est le pont vers le statut d'exportateur de tokens.</strong> Comme le parc est dimensionné pour la journée de travail suisse, environ " + pct(1 - b.utilisation) + " du parc reste inactif la nuit en 2030 (" + pct(1 - a.utilisation) + " aujourd'hui). Remplir ces heures creuses avec des traitements par lots et des agents en arrière-plan suisses, ou servir des utilisateurs dans d'autres fuseaux horaires, divise par environ trois le coût unitaire des tokens et fait passer la Suisse d'<strong>importateur de tokens</strong> à <strong>exportateur net de tokens</strong>.</li>" +
       "</ul>" +
       '<p><strong>Surtout, l\'infrastructure n\'a de sens que si nous disposons des modèles à servir.</strong> Les centres de données et les GPU ne sont que la moitié de l\'équation : investir des milliards dans la capacité d\'inférence a peu de sens sans soutenir tout autant le développement ouvert, sûr et responsable de modèles d\'IA de confiance tels qu\'<a href="https://apertus-ai.org/">Apertus</a>. Une véritable indépendance en matière d\'IA exige à la fois les machines pour exécuter l\'intelligence sur place et la capacité de concevoir et gouverner les modèles qui y tournent.</p>';
   }
@@ -701,7 +693,7 @@
       var t = M.tputAt(s, key, speed);
       if (!t.tps) return "Non mesuré" + MARK[t.kind];
       var v = t.tps.map(function (x) { return x * s.gpus / s.powerKw * 3600; });
-      function f(x) { return x >= 1e6 ? fixed(x / 1e6, x >= 1e7 ? 0 : 1) + " millions" : int(Math.round(x / 100) * 100); }
+      function f(x) { return x >= 1e6 ? fixed(x / 1e6, x >= 1e7 ? 0 : 1) + (x / 1e6 >= 1.95 ? " millions" : " million") : int(Math.round(x / 100) * 100); }
       return (v[0] === v[1] ? f(v[0]) : f(v[0]) + " à " + f(v[1])) + MARK[t.kind];
     }
     var h = '<div class="scroll"><table class="facts eff"><thead><tr><th scope="col">Tokens de sortie par kWh, à ' + speed + ' tokens par seconde par utilisateur</th>' +
@@ -725,7 +717,7 @@
     var mark = MARK[ra.kind];
     function col(label, r, sc) {
       return '<div class="col"><h3 class="col-h">' + label + '</h3><div class="figs">' +
-        figure("Matériel, achat unique", range(r.hardware, usd) + mark, range(r.systems, int) + " " + unitWord(sys, r) + " seuls") +
+        figure("Matériel, achat unique", range(r.hardware, usd) + mark, range(r.systems, int) + " " + unitWord(sys, r) + (r.systems && r.systems[1] <= 1 ? " seul" : " seuls")) +
         figure("Électricité par an", range(r.elecYear, chf) + mark, "à " + fixed(sc.input.price, 2) + " CHF par kWh") +
         "</div></div>";
     }
@@ -753,7 +745,7 @@
       '<span><span class="sw c-ops" aria-hidden="true"></span><strong>' + int(opsFrac * 100) + '\u00a0%</strong> bâtiment, réseau et exploitation</span>' +
       '<span><span class="sw c-elec" aria-hidden="true"></span><strong>' + int(elecFrac * 100) + '\u00a0%</strong> électricité suisse (' + fixed(b.input.price, 2) + ' CHF/kWh)</span>' +
       '</div>' +
-      '<p class="cost-tok"><strong>Ordre de grandeur du prix par million de tokens de sortie :</strong> seuil de rentabilité autour de <strong>' + p(beFull) + "</strong> à pleine charge 24/7 et d'environ <strong>" + p(beUtil) + "</strong> à " + pct(b.utilisation) + " d'utilisation (heures de travail suisses uniquement). Avec 30\u00a0% de marge opérateur, le prix de vente se situe entre environ <strong>" + p(priceFull) + " et " + p(priceUtil) + "</strong> par million de tokens de sortie." +
+      '<p class="cost-tok"><strong>Ordre de grandeur du prix par million de tokens de sortie :</strong> seuil de rentabilité d\'environ <strong>' + p(beFull) + "</strong> à pleine charge 24/7 et d'environ <strong>" + p(beUtil) + "</strong> à " + pct(b.utilisation) + " d'utilisation (heures de travail suisses uniquement). Avec 30\u00a0% de marge opérateur, le prix de vente se situe entre <strong>" + p(priceFull) + " et " + p(priceUtil) + "</strong> environ par million de tokens de sortie." +
       '<span class="cost-assump">Hypothèses : amortissement du matériel sur 4 ans (prix médian), 40\u00a0% en sus pour la construction du centre de données, le réseau, le stockage et l\'exploitation, électricité 2030 convertie à 0,85 CHF par USD. Inclut les tokens d\'entrée, puisque toutes les puces de prefill sont comptées.</span></p>' +
       "</div>";
     return h;

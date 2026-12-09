@@ -21,20 +21,6 @@
     power: "Utenti agenti avanzati"
   };
 
-  var CO_LABELS = {
-    micro: "Micro (da 1 a 9)",
-    small: "Piccole (da 10 a 49)",
-    medium: "Medie (da 50 a 249)",
-    large: "Grandi (250 e oltre)"
-  };
-
-  var CO_SHORT = {
-    micro: "Micro (1 a 9)",
-    small: "Piccole (10 a 49)",
-    medium: "Medie (50 a 249)",
-    large: "Grandi (250 e oltre)"
-  };
-
   var MODEL_SIZES = {
     kimi: "2,8 bilioni totali, 104 miliardi attivi",
     muse: "816 miliardi totali, 42 miliardi attivi",
@@ -80,8 +66,8 @@
     return sig3(v);
   }
   function people(v) {
-    if (v >= 1e6) return fixed(v / 1e6, 2) + " milioni";
-    return sig3(v);
+    if (v >= 1e6) return fixed(v / 1e6, 2) + " milioni di persone";
+    return sig3(v) + (Math.round(v) === 1 ? " persona" : " persone");
   }
   function rate(v) {
     if (v >= 1e9) return fixed(v / 1e9, 2) + " mld tok/s";
@@ -103,7 +89,7 @@
     return (g < 0.0995 ? fixed(g, 3) : fixed(g, 2)) + " GW";
   }
   function mwh(v) { return v < 9.95 ? fixed(v, 1) : int(v); }
-  function twh(v) { return v < 0.995 ? fixed(v, 2) : (v < 9.95 ? fixed(v, 1) : int(v)); }
+  function twh(v) { return v < 0.995 ? fixed(v, 2) : (v < 99.95 ? fixed(v, 1) : int(v)); }
   function pct(r) {
     var v = r * 100;
     return (v < 0.995 ? fixed(v, 2) : (v < 9.95 ? fixed(v, 1) : int(v))) + "%";
@@ -183,7 +169,7 @@
     var common = ' data-scenario="' + sc + '" data-field="' + field + '"';
     var fmt = !!o.wide;
     var disp = fmtVal(value, fmt);
-    var defDisp = fmtVal(defaultField(sc, field), fmt);
+    var defDisp = commas(val(defaultField(sc, field)));
     var h = '<div class="ctl' + (o.strong ? " ctl-strong" : "") + '"><label for="' + id + '">' + label + "</label>" +
       why(sc, field) + '<div class="ctl-in">';
     if (o.smax !== undefined) {
@@ -214,7 +200,7 @@
   function peopleControls(sc) {
     var s = state[sc];
     return '<div class="tier"><h4 class="tier-h">Quante persone rientrano in ciascuna fascia?</h4>' +
-      '<p class="tier-p">Imposta la quota di ciascuna fascia. Chi resta fuori non fa un uso significativo.</p>' +
+      '<p class="tier-p">Impostate la quota di ciascuna fascia. Chi resta fuori non fa un uso significativo.</p>' +
       ctl(sc, "shareChat", "Utenti chat", s.shareChat, { max: 100, step: 0.1, unit: "%", smax: 100, sstep: 0.5, strong: true }) +
       derived(sc, "n-chat") +
       ctl(sc, "shareAgent", "Utenti agenti", s.shareAgent, { max: 100, step: 0.1, unit: "%", smax: 50, sstep: 0.5, strong: true }) +
@@ -257,7 +243,7 @@
 
   function overheadControls(sc) {
     return '<div class="tier">' +
-      ctl(sc, "overhead", "Sovraccarico per raffreddamento ed edificio", state[sc].overhead, { min: 0, max: 200, step: 1, unit: "%", smax: 60, sstep: 1 }) +
+      ctl(sc, "overhead", "Consumo ausiliario per raffreddamento ed edificio", state[sc].overhead, { min: 0, max: 200, step: 1, unit: "%", smax: 60, sstep: 1 }) +
       "</div>";
   }
 
@@ -306,7 +292,7 @@
     });
     function list(a) { return a.length > 1 ? a.slice(0, -1).join(", ") + " e " + a[a.length - 1] : a[0]; }
     var h = "";
-    if (est.length) h += "<p><strong>(stima)</strong> InferenceX non ha risultati per DeepSeek V4.1 Flash su Vera Rubin. L'intervallo è una nostra stima " + est[0] +
+    if (est.length) h += "<p><strong>(stima)</strong> InferenceX non ha risultati per DeepSeek V4.1 Flash su Vera Rubin. L'intervallo è una nostra stima: " + est[0] +
       " token in uscita al secondo per chip. La ricaviamo da " +
       "una misura vLLM su un rack Vera Rubin, pubblicata il 12 novembre 2026" + citeVllm() + ". La misura conteggia tutti i token. Convertita in token in uscita, dà" +
       " circa 12.400 per chip a 387 token al secondo per utente e circa 18.800 al picco. Tutte le velocità proposte qui sono inferiori a 387, quindi usiamo lo stesso intervallo per tutte.</p>";
@@ -339,20 +325,20 @@
 
   function updateDerived(sc, r) {
     var t = r.tiers;
-    setText(sc + "-d-none", "Nessun uso significativo: il restante " + plain(t[0].share) + "%, " + people(t[0].people) + " persone.");
+    setText(sc + "-d-none", "Nessun uso significativo: il restante " + plain(t[0].share) + "%, " + people(t[0].people) + ".");
     ["chat", "agent", "power"].forEach(function (k, i) {
       var x = t[i + 1];
-      setText(sc + "-d-n-" + k, people(x.people) + " persone");
+      setText(sc + "-d-n-" + k, people(x.people));
       var inp = r.input, how;
       if (k === "chat") {
-        how = plain(inp.chatMinutes) + " minuti × " + int(inp.chatTokHour) + " token all'ora";
+        how = plain(inp.chatMinutes) + (inp.chatMinutes === 1 ? " minuto × " : " minuti × ") + int(inp.chatTokHour) + " token all'ora";
       } else {
         var hrs = k === "agent" ? inp.agentHours : inp.powerHours, par = k === "agent" ? inp.agentParallel : inp.powerParallel;
-        how = plain(hrs) + " ore × " + plain(par) + (par === 1 ? " agente × " : " agenti × ") + int(inp.agentTokHour) + " token per ora-agente";
+        how = plain(hrs) + (hrs === 1 ? " ora × " : " ore × ") + plain(par) + (par === 1 ? " agente × " : " agenti × ") + int(inp.agentTokHour) + " token per ora-agente";
       }
       setText(sc + "-d-" + k, how + " = " + sig3(x.perPerson) + " token in uscita al giorno per persona");
     });
-    setText(sc + "-d-agent-equiv", plain(r.input.alwaysOnHours) + " ore × " + int(r.input.agentTokHour) + " token per ora-agente = " + sig3(r.input.tokensPerAgent) + " token in uscita al giorno per agente");
+    setText(sc + "-d-agent-equiv", plain(r.input.alwaysOnHours) + (r.input.alwaysOnHours === 1 ? " ora × " : " ore × ") + int(r.input.agentTokHour) + " token per ora-agente = " + sig3(r.input.tokensPerAgent) + " token in uscita al giorno per agente");
     var maxPerHour = r.speed * 3600;
     setText(sc + "-d-agent-hour", plain(r.agentHourTokens / maxPerHour * 100) + "% dei " + int(maxPerHour) + " token che un agente produrrebbe in un'ora a " + r.speed + " token al secondo senza pause");
   }
@@ -377,7 +363,7 @@
 
   function agentsOut(r) {
     return '<div class="figs">' + figure("Agenti autonomi", sig3(r.agents)) +
-      figure("Loro token in uscita al giorno", tokens(r.alwaysOn)) + "</div>";
+      figure("I loro token in uscita al giorno", tokens(r.alwaysOn)) + "</div>";
   }
 
   function dayOut(a, b) {
@@ -562,7 +548,7 @@
     function row(label, r) {
       var rr = refRow(r);
       return '<div class="sum-row"><span class="sum-k">' + label + "</span>" +
-        "<span><b>" + tokens(r.total) + '</b> <span class="lg">token al giorno</span><span class="sm">token/giorno</span></span>' +
+        "<span><b>" + tokens(r.total) + '</b> <span class="lg">' + (r.total >= 1e6 ? "di " : "") + 'token al giorno</span><span class="sm">token/giorno</span></span>' +
         "<span><b>" + sig3(r.sessions) + '</b> <span class="lg">chat e agenti contemporanei</span><span class="sm">sessioni</span></span>' +
         "<span><b>" + countText(rr) + "</b> " + unitWord(sys, rr) + "</span></div>";
     }
@@ -579,17 +565,17 @@
     var S = M.SWISS;
     var ra = refRow(a), rb = refRow(b);
     if (!ra.totalMW || !rb.totalMW) {
-      return '<p class="ref-line">Per ' + refName() + ' (<a href="#machines">modificabile nel passo 4</a>): non misurato su InferenceX, quindi non viene mostrata alcuna stima di potenza o energia.</p>';
+      return '<p class="ref-line">Per i ' + refName() + ' (<a href="#machines">modificabile nel passo 4</a>): non misurato su InferenceX, quindi non viene mostrata alcuna stima di potenza o energia.</p>';
     }
     var ca = ctxPair(ra), cb = ctxPair(rb);
     var mark = MARK[ra.kind];
     function col(label, r, c) {
       return '<div class="col"><h3 class="col-h">' + label + "</h3>" + '<div class="figs">' +
-        figure("Potenza, con sovraccarico", range(r.totalMW, mw) + " MW" + mark) +
+        figure("Potenza, con consumo ausiliario", range(r.totalMW, mw) + " MW" + mark) +
         figure("Energia all'anno", ctxRange(c, "twhYear", twh) + " TWh" + mark, ctxRange(c, "ofFinalConsumption", pct) + " dell'elettricità svizzera") +
         "</div></div>";
     }
-    var h = '<p class="ref-line">Per <strong>' + refName() + '</strong> (<a href="#machines">modificabile nel passo 4</a>):</p>' +
+    var h = '<p class="ref-line">Per <strong>i ' + refName() + '</strong> (<a href="#machines">modificabile nel passo 4</a>):</p>' +
       '<div class="pair">' + col("Oggi", ra, ca) + col("2030", rb, cb) + "</div>";
 
     var eMax = Math.max(cb[1].twhYear, ca[1].twhYear, S.leibstadtTWh);
@@ -634,7 +620,7 @@
     var ra = refRow(a), rb = refRow(b);
     if (!ra.totalMW || !rb.totalMW) {
       return "<p><strong>Coprire la domanda svizzera è alla portata su scala nazionale.</strong> I " + unitPlur(sys) + " " + esc(sys.label) + " con un modello delle dimensioni di " + esc(mod.label) +
-        ' non sono stati misurati su InferenceX; seleziona un altro sistema o modello nel <a href="#machines">passo 4</a> per vedere qui le cifre aggiornate di hardware ed energia.</p>';
+        ' non sono stati misurati su InferenceX; selezionate un altro sistema o modello nel <a href="#machines">passo 4</a> per vedere qui le cifre aggiornate di hardware ed energia.</p>';
     }
     return "<p><strong>Coprire la domanda svizzera è alla portata su scala nazionale.</strong> Secondo le ipotesi predefinite, soddisfare la domanda svizzera del 2030 per un modello delle dimensioni di " + esc(mod.label) + " su " + unitPlur(sys) + " " + esc(sys.label) + " richiede un'infrastruttura nazionale significativa, paragonabile a una grande opera di trasporto o a un blocco nucleare, ma ben inferiore alle centinaia di miliardi che gli hyperscaler globali investono ogni anno.</p>";
   }
@@ -665,11 +651,11 @@
         "</div>";
     }
     return '<div class="glance-card">' +
-      '<p class="glance-h"><strong>Il 2030 in sintesi</strong> <span>' + unitPlur(sys) + " " + esc(sys.label) + ", " + esc(mod.label) + " a " + a.speed + ' tok/s per utente (<a href="#machines">modificabile nel passo 4</a>)</span></p>' +
+      '<p class="glance-h"><strong>Il 2030 in sintesi</strong> <span>' + esc(sys.label) + " (" + unitPlur(sys) + "), " + esc(mod.label) + " a " + a.speed + ' tok/s per utente (<a href="#machines">modificabile nel passo 4</a>)</span></p>' +
       '<div class="glance-grid">' +
       tile("Domanda mensile",
-        tokens(b.monthDemand) + " di token",
-        share(booksR, " di tutti i libri mai pubblicati", " tutti i libri mai pubblicati") + cite("speech") + " (" + share(speechR, " di tutto il parlato svizzero", " tutto il parlato svizzero") + ")",
+        tokens(b.monthDemand) + (b.monthDemand >= 1e6 ? " di token" : " token"),
+        share(booksR, " di tutti i libri mai pubblicati", " tutti i libri mai pubblicati") + cite("speech") + " (" + share(speechR, " del parlato mensile svizzero", " il parlato mensile svizzero") + ")",
         "Oggi: " + tokens(a.monthDemand)) +
       tile("Potenza ed elettricità",
         range(rb.totalMW, gw) + " &middot; " + ctxRange(cb, "twhYear", twh) + " TWh/anno",
@@ -677,7 +663,7 @@
         "Oggi: " + range(ra.totalMW, gw) + ", " + ctxRange(ca, "twhYear", twh) + " TWh/anno (" + range(ra.elecYear, chf) + "/anno)") +
       tile("Hardware, acquisto unico",
         range(rb.hardware, usd),
-        "circa " + share(gotthardR, " della galleria di base del San Gottardo", " la galleria di base del San Gottardo") + cite("gotthard") + " (solo " + range(rb.systems, sig3) + " " + unitWord(sys, rb) + ")",
+        "circa " + (gotthardR < 0.9995 ? "il " : "") + share(gotthardR, " della galleria di base del San Gottardo", " la galleria di base del San Gottardo") + cite("gotthard") + " (" + range(rb.systems, sig3) + " " + unitWord(sys, rb) + ", solo hardware)",
         "Oggi: " + range(ra.hardware, usd) + " (" + range(ra.systems, sig3) + " " + unitWord(sys, ra) + ")") +
       "</div></div>";
   }
@@ -707,7 +693,7 @@
       h += '<tr><th scope="row">' + esc(s.label) + " (" + unitSing(s) + ")</th><td>" + cell(s, "flash") + "</td><td>" + cell(s, "muse") + "</td><td>" + cell(s, "kimi") + "</td></tr>";
     });
     return h + "</tbody></table></div>" +
-      '<p class="note">Sistema più recente per primo. Solo potenza dei sistemi, senza sovraccarico. Simboli come nel passo 4: (stima) è una nostra stima, * non raggiunge la velocità, ** non è stato misurato.</p>';
+      '<p class="note">Sistema più recente per primo. Solo potenza dei sistemi, senza consumo ausiliario. Simboli come nel passo 4: (stima) è una nostra stima, * non raggiunge la velocità, ** non è stato misurato.</p>';
   }
 
   // Prezzo indicativo tutto incluso per 1 milione di token in uscita per il sistema e modello selezionati.
@@ -715,16 +701,16 @@
     var sys = M.SYSTEMS[ref.sys], mod = M.MODELS[ref.model];
     var ra = refRow(a), rb = refRow(b);
     if (!ra.hardware || !rb.hardware) {
-      return '<p class="ref-line">Per ' + refName() + ' (<a href="#machines">modificabile nel passo 4</a>): non misurato su InferenceX, quindi non viene mostrata alcuna stima di costo.</p>';
+      return '<p class="ref-line">Per i ' + refName() + ' (<a href="#machines">modificabile nel passo 4</a>): non misurato su InferenceX, quindi non viene mostrata alcuna stima di costo.</p>';
     }
     var mark = MARK[ra.kind];
     function col(label, r, sc) {
       return '<div class="col"><h3 class="col-h">' + label + '</h3><div class="figs">' +
-        figure("Hardware, acquisto unico", range(r.hardware, usd) + mark, "solo " + range(r.systems, int) + " " + unitWord(sys, r)) +
+        figure("Hardware, acquisto unico", range(r.hardware, usd) + mark, range(r.systems, int) + " " + unitWord(sys, r) + ", solo hardware") +
         figure("Elettricità all'anno", range(r.elecYear, chf) + mark, "a CHF " + fixed(sc.input.price, 2) + " per kWh") +
         "</div></div>";
     }
-    var h = '<p class="ref-line">Per <strong>' + refName() + '</strong> (<a href="#machines">modificabile nel passo 4</a>):</p>' +
+    var h = '<p class="ref-line">Per <strong>i ' + refName() + '</strong> (<a href="#machines">modificabile nel passo 4</a>):</p>' +
       '<div class="pair">' + col("Oggi", ra, a) + col("2030", rb, b) + "</div>";
 
     var tpsMid = (rb.tps[0] + rb.tps[1]) / 2;
@@ -775,7 +761,7 @@
     setHtml("conclusion-out", conclusionHtml(a, b));
     setHtml("power-out", powerOut(a, b));
     setHtml("power-table", fullTable(a, b, [COL_SYSTEMS,
-      { title: "Potenza, con sovraccarico", f: function (r) { return r.totalMW ? range(r.totalMW, mw) + " MW" : "Non misurato"; } },
+      { title: "Potenza, con consumo ausiliario", f: function (r) { return r.totalMW ? range(r.totalMW, mw) + " MW" : "Non misurato"; } },
       { title: "Energia all'anno", f: function (r) { return r.totalMW ? ctxRange(ctxPair(r), "twhYear", function (v) { return v > 0 && v < 0.005 ? "<0,01" : twh(v); }) + " TWh" : "Non misurato"; } }
     ], false));
     setHtml("cost-out", costOut(a, b));
