@@ -412,13 +412,18 @@
 
   function systemsChart(a, b) {
     var m0 = M.MODELS[0], m1 = M.MODELS[1], m2 = M.MODELS[2];
+    function eciTag(m) {
+      return '<span class="model-eci">ECI ' + m.eci + " (#" + m.eciOpenRank + " ouvert)</span>";
+    }
     var h = '<div class="model-pick-wrap">' +
       '<p class="speed-l" id="model-l">Choisir le modèle</p>' +
       '<div class="model-pick" role="group" aria-labelledby="model-l">' +
-      '<button type="button" data-pick-model-btn="2" aria-pressed="' + (ref.model === 2 ? "true" : "false") + '"><span class="sw m-small" aria-hidden="true"></span>Petit : ' + esc(m2.label) + " (" + (MODEL_SIZE[m2.key] || m2.size) + ")</button>" +
-      '<button type="button" data-pick-model-btn="1" aria-pressed="' + (ref.model === 1 ? "true" : "false") + '"><span class="sw m-mid" aria-hidden="true"></span>Moyen : ' + esc(m1.label) + " (" + (MODEL_SIZE[m1.key] || m1.size) + ")</button>" +
-      '<button type="button" data-pick-model-btn="0" aria-pressed="' + (ref.model === 0 ? "true" : "false") + '"><span class="sw m-large" aria-hidden="true"></span>Grand : ' + esc(m0.label) + " (" + (MODEL_SIZE[m0.key] || m0.size) + ")</button>" +
-      "</div></div>";
+      '<button type="button" data-pick-model-btn="2" aria-pressed="' + (ref.model === 2 ? "true" : "false") + '"><span class="sw m-small" aria-hidden="true"></span><span>Petit : ' + esc(m2.label) + " (" + (MODEL_SIZE[m2.key] || m2.size) + ")</span>" + eciTag(m2) + "</button>" +
+      '<button type="button" data-pick-model-btn="1" aria-pressed="' + (ref.model === 1 ? "true" : "false") + '"><span class="sw m-mid" aria-hidden="true"></span><span>Moyen : ' + esc(m1.label) + " (" + (MODEL_SIZE[m1.key] || m1.size) + ")</span>" + eciTag(m1) + "</button>" +
+      '<button type="button" data-pick-model-btn="0" aria-pressed="' + (ref.model === 0 ? "true" : "false") + '"><span class="sw m-large" aria-hidden="true"></span><span>Grand : ' + esc(m0.label) + " (" + (MODEL_SIZE[m0.key] || m0.size) + ")</span>" + eciTag(m0) + "</button>" +
+      "</div>" +
+      '<p class="note model-eci-note">Score de capacité : Epoch Capabilities Index' + cite("eci") + " (GPT-5 = 150, meilleur modèle fermé = 173 ; rang parmi 114 modèles à poids ouverts, décembre 2026). À noter que DeepSeek V4.1 Flash devance Muse Spark Open bien qu'il active moins de paramètres.</p>" +
+      "</div>";
 
     var cmpIdx = (b.systems[ref.sys].rows[0].systems && b.systems[ref.sys].rows[1].systems && b.systems[ref.sys].rows[2].systems) ? ref.sys : 0;
     var cs = M.SYSTEMS[cmpIdx];

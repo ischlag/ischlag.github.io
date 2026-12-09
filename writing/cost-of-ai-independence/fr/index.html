@@ -6,7 +6,7 @@ noindex: true
 sitemap: false
 description: Une estimation interactive du matériel, de l'électricité et du capital dont la Suisse a besoin pour répondre à sa propre demande d'IA, aujourd'hui et en 2030.
 ---
-<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=23" | relative_url }}">
+<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=24" | relative_url }}">
 <div id="ti-article">
 
   <header class="hero">
@@ -143,7 +143,7 @@ description: Une estimation interactive du matériel, de l'électricité et du c
         </div>
         <div id="speed-box" class="speed"></div>
         <div id="systems" class="out"></div>
-        <div class="why-data" hidden><span id="cite-vllm">&nbsp;<a class="cite" href="#ref-19">[19]</a></span></div>
+        <div class="why-data" hidden><span id="cite-vllm">&nbsp;<a class="cite" href="#ref-19">[19]</a></span><span id="cite-eci">&nbsp;<a class="cite" href="#ref-30">[30]</a></span></div>
         <details class="bench-notes">
           <summary>Notes sur le benchmark</summary>
           <div class="footnotes">
@@ -300,6 +300,7 @@ description: Une estimation interactive du matériel, de l'électricité et du c
           <li id="ref-27">Matériel d'inférence spécialisé : <a href="https://www.cerebras.ai">Cerebras</a>, <a href="https://www.etched.com">Etched</a> et <a href="https://taalas.com">Taalas</a>. Groq a concédé sa technologie sous licence à NVIDIA en décembre 2025 (<a href="https://groq.com/newsroom/groq-and-nvidia-enter-non-exclusive-inference-technology-licensing-agreement-to-accelerate-ai-inference-at-global-scale">communiqué de presse de Groq</a>). Les annonces rapportées mentionnent jusqu'à 30 fois plus de tokens par seconde et par utilisateur que les systèmes à accélérateurs pour le Cerebras CS-4 (<a href="https://www.vktr.com/ai-market/cerebras-debuts-cs4-claims-30x-gpu-speed/">VKTR</a>) et, selon NVIDIA, 35 fois le débit par mégawatt d'un rack Blackwell pour un rack Groq couplé à un rack Vera Rubin (<a href="https://www.tomshardware.com/tech-industry/semiconductors/nvidias-20-billion-groq-deal-produces-its-first-chip">Tom's Hardware</a>). Annonces de fabricants, tirées de résumés de recherche et non vérifiées sur les pages d'origine.</li>
           <li id="ref-28">Coût total effectif du tunnel de base du Saint-Gothard (12,2 milliards de CHF, incluant renchérissement, TVA et intérêts intercalaires ; environ 14,3 milliards de dollars à 0,85 CHF par USD en décembre 2026) : Office fédéral des transports (OFT), <a href="https://www.bav.admin.ch">bav.admin.ch</a>.</li>
           <li id="ref-29">Comparateurs de volume de tokens : la parole conversationnelle représente environ 150 mots par minute (environ 12 000 tokens par heure à 1,33 token par mot), et la parole humaine quotidienne est d'environ 16 000 mots par personne (Mehl et al., <em>Science</em> 2007), ce qui, sur 9,13 millions d'habitants suisses pendant 30 jours, donne environ 5,8 billions de tokens (483 millions d'heures de parole) par mois ; Google Livres a estimé qu'environ 130 millions de livres uniques ont été publiés dans l'histoire (2010), ce qui, à 100 000 tokens par livre (environ 75 000 mots), représente environ 13 billions de tokens.</li>
+          <li id="ref-30">Scores de capacité des modèles : Epoch AI, <a href="https://epoch.ai/eci">Epoch Capabilities Index (ECI)</a> (<a href="https://epoch.ai/data/eci_scores.csv">CSV en ligne</a>, instantané du 9 décembre 2026, 264 modèles dont 114 modèles à poids ouverts ; échelle ancrée sur Claude 3.5 Sonnet = 130 et GPT-5 = 150, avec Claude Fable 5.2 en tête des modèles fermés à 172,87) : Kimi K3.1 Pro 160,92 (#1 à poids ouverts, #20 au total), DeepSeek V4.1 Flash (version 1017) 159,23 (#2 à poids ouverts, #27 au total ; version initiale de septembre 2026 : 156,86) et Muse Spark Open 155,42 (#7 à poids ouverts, #48 au total).</li>
         </ol>
       </div>
     </section>
@@ -310,5 +311,5 @@ description: Une estimation interactive du matériel, de l'électricité et du c
     <div class="wrap"><p>Tous les chiffres sont des estimations. Décembre 2026. <a href="{{ "/writing/" | relative_url }}">&larr; Tous les articles</a></p></div>
   </footer>
 </div>
-<script src="{{ "/assets/cost-of-ai-independence/model.js?v=23" | relative_url }}"></script>
-<script src="{{ "/assets/cost-of-ai-independence/app-fr.js?v=25" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/model.js?v=24" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/app-fr.js?v=26" | relative_url }}"></script>

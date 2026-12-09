@@ -27,9 +27,9 @@
   ];
 
   var MODELS = [
-    { key: "kimi", label: "Kimi K3.1 Pro", size: "2.8T total, 104B active" },
-    { key: "muse", label: "Muse Spark Open", size: "816B total, 42B active" },
-    { key: "flash", label: "DeepSeek V4.1 Flash", size: "552B total, 16B active" }
+    { key: "kimi", label: "Kimi K3.1 Pro", size: "2.8T total, 104B active", eci: 161, eciOpenRank: 1 },
+    { key: "muse", label: "Muse Spark Open", size: "816B total, 42B active", eci: 155, eciOpenRank: 7 },
+    { key: "flash", label: "DeepSeek V4.1 Flash", size: "552B total, 16B active", eci: 159, eciOpenRank: 2 }
   ];
 
   /*

@@ -6,7 +6,7 @@ noindex: true
 sitemap: false
 description: Eine interaktive Schätzung von Hardware, Strom und Kapital, die die Schweiz braucht, um ihren eigenen KI-Bedarf zu decken, heute und 2030.
 ---
-<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=23" | relative_url }}">
+<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=24" | relative_url }}">
 <div id="ti-article">
 
   <header class="hero">
@@ -143,7 +143,7 @@ description: Eine interaktive Schätzung von Hardware, Strom und Kapital, die di
         </div>
         <div id="speed-box" class="speed"></div>
         <div id="systems" class="out"></div>
-        <div class="why-data" hidden><span id="cite-vllm">&nbsp;<a class="cite" href="#ref-19">[19]</a></span></div>
+        <div class="why-data" hidden><span id="cite-vllm">&nbsp;<a class="cite" href="#ref-19">[19]</a></span><span id="cite-eci">&nbsp;<a class="cite" href="#ref-30">[30]</a></span></div>
         <details class="bench-notes">
           <summary>Benchmark-Hinweise</summary>
           <div class="footnotes">
@@ -300,6 +300,7 @@ description: Eine interaktive Schätzung von Hardware, Strom und Kapital, die di
           <li id="ref-27">Spezialisierte Serving-Hardware: <a href="https://www.cerebras.ai">Cerebras</a>, <a href="https://www.etched.com">Etched</a> und <a href="https://taalas.com">Taalas</a>. Groq lizenzierte seine Technologie im Dezember 2025 an NVIDIA (<a href="https://groq.com/newsroom/groq-and-nvidia-enter-non-exclusive-inference-technology-licensing-agreement-to-accelerate-ai-inference-at-global-scale">Groq-Medienmitteilung</a>). Genannte Herstellerangaben umfassen bis zu 30-mal mehr Tokens pro Sekunde und Person als bei beschleunigerbasierten Systemen für die Cerebras CS-4 (<a href="https://www.vktr.com/ai-market/cerebras-debuts-cs4-claims-30x-gpu-speed/">VKTR</a>) sowie, laut NVIDIA, den 35-fachen Durchsatz pro Megawatt eines Blackwell-Racks für ein Groq-Rack gekoppelt mit einem Vera-Rubin-Rack (<a href="https://www.tomshardware.com/tech-industry/semiconductors/nvidias-20-billion-groq-deal-produces-its-first-chip">Tom's Hardware</a>). Herstellerangaben aus Suchzusammenfassungen, nicht direkt auf den Zielseiten überprüft.</li>
           <li id="ref-28">Effektive Gesamtkosten des Gotthard-Basistunnels (CHF 12.2 Milliarden, einschliesslich Teuerung, MWST und Bauzinsen; rund $14.3 Milliarden bei CHF 0.85 pro USD im Dezember 2026): Bundesamt für Verkehr (BAV), <a href="https://www.bav.admin.ch">bav.admin.ch</a>.</li>
           <li id="ref-29">Vergleichsgrössen für Token-Mengen: Gesprochene Alltagssprache liegt bei rund 150 Wörtern pro Minute (rund 12'000 Tokens pro Stunde bei 1.33 Tokens pro Wort), und die tägliche menschliche Sprache beträgt rund 16'000 Wörter pro Person (Mehl et al., <em>Science</em> 2007), was über 9.13 Millionen Schweizer Einwohnerinnen und Einwohner in 30 Tagen rund 5.8 Billionen Tokens (483 Millionen Sprachstunden) pro Monat ergibt; Google Books schätzte die Zahl aller je veröffentlichten einzigartigen Bücher auf rund 130 Millionen (2010), was bei 100'000 Tokens pro Buch (rund 75'000 Wörter) rund 13 Billionen Tokens entspricht.</li>
+          <li id="ref-30">Leistungsbewertung der Modelle: Epoch AI, <a href="https://epoch.ai/eci">Epoch Capabilities Index (ECI)</a> (<a href="https://epoch.ai/data/eci_scores.csv">CSV-Daten</a>, Stand 9. Dezember 2026, 264 Modelle, davon 114 Open-Weight-Modelle; Skala verankert bei Claude 3.5 Sonnet = 130 und GPT-5 = 150, bestes geschlossenes Modell Claude Fable 5.2 mit 172.87): Kimi K3.1 Pro 160.92 (#1 Open-Weight, #20 gesamt), DeepSeek V4.1 Flash (Checkpoint 1017) 159.23 (#2 Open-Weight, #27 gesamt; Erstversion September 2026: 156.86) und Muse Spark Open 155.42 (#7 Open-Weight, #48 gesamt).</li>
         </ol>
       </div>
     </section>
@@ -310,5 +311,5 @@ description: Eine interaktive Schätzung von Hardware, Strom und Kapital, die di
     <div class="wrap"><p>Alle Zahlen sind Schätzungen. Dezember 2026. <a href="{{ "/writing/" | relative_url }}">&larr; Alle Beiträge</a></p></div>
   </footer>
 </div>
-<script src="{{ "/assets/cost-of-ai-independence/model.js?v=23" | relative_url }}"></script>
-<script src="{{ "/assets/cost-of-ai-independence/app-de.js?v=25" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/model.js?v=24" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/app-de.js?v=26" | relative_url }}"></script>

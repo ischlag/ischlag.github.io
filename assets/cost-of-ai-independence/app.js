@@ -391,13 +391,18 @@
   // Guided Step 4: model picker -> 2030 peak-rate comparison card -> unified 8-system 3-bar table.
   function systemsChart(a, b) {
     var m0 = M.MODELS[0], m1 = M.MODELS[1], m2 = M.MODELS[2];
+    function eciTag(m) {
+      return '<span class="model-eci">ECI ' + m.eci + " (#" + m.eciOpenRank + " open)</span>";
+    }
     var h = '<div class="model-pick-wrap">' +
       '<p class="speed-l" id="model-l">Choose model</p>' +
       '<div class="model-pick" role="group" aria-labelledby="model-l">' +
-      '<button type="button" data-pick-model-btn="2" aria-pressed="' + (ref.model === 2 ? "true" : "false") + '"><span class="sw m-small" aria-hidden="true"></span>Small: ' + esc(m2.label) + " (" + m2.size + ")</button>" +
-      '<button type="button" data-pick-model-btn="1" aria-pressed="' + (ref.model === 1 ? "true" : "false") + '"><span class="sw m-mid" aria-hidden="true"></span>Medium: ' + esc(m1.label) + " (" + m1.size + ")</button>" +
-      '<button type="button" data-pick-model-btn="0" aria-pressed="' + (ref.model === 0 ? "true" : "false") + '"><span class="sw m-large" aria-hidden="true"></span>Large: ' + esc(m0.label) + " (" + m0.size + ")</button>" +
-      "</div></div>";
+      '<button type="button" data-pick-model-btn="2" aria-pressed="' + (ref.model === 2 ? "true" : "false") + '"><span class="sw m-small" aria-hidden="true"></span><span>Small: ' + esc(m2.label) + " (" + m2.size + ")</span>" + eciTag(m2) + "</button>" +
+      '<button type="button" data-pick-model-btn="1" aria-pressed="' + (ref.model === 1 ? "true" : "false") + '"><span class="sw m-mid" aria-hidden="true"></span><span>Medium: ' + esc(m1.label) + " (" + m1.size + ")</span>" + eciTag(m1) + "</button>" +
+      '<button type="button" data-pick-model-btn="0" aria-pressed="' + (ref.model === 0 ? "true" : "false") + '"><span class="sw m-large" aria-hidden="true"></span><span>Large: ' + esc(m0.label) + " (" + m0.size + ")</span>" + eciTag(m0) + "</button>" +
+      "</div>" +
+      '<p class="note model-eci-note">Capability score: Epoch Capabilities Index' + cite("eci") + " (GPT-5 = 150, top closed model = 173; open-weight rank among 114 models, December 2026). Note that DeepSeek V4.1 Flash outscores Muse Spark Open despite activating fewer parameters.</p>" +
+      "</div>";
 
     var cmpIdx = (b.systems[ref.sys].rows[0].systems && b.systems[ref.sys].rows[1].systems && b.systems[ref.sys].rows[2].systems) ? ref.sys : 0;
     var cs = M.SYSTEMS[cmpIdx];
