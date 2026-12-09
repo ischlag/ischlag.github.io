@@ -615,11 +615,15 @@
   }
 
   function factsHtml() {
-    var h = '<div class="scroll"><table class="facts"><thead><tr><th scope="col">Sistema</th><th scope="col">Acceleratori</th><th scope="col">Potenza per sistema</th><th scope="col">Usata qui</th><th scope="col">Fascia di prezzo per sistema</th>' +
-      '<th scope="col">Kimi K3.1 Pro, tok/s in uscita per chip</th><th scope="col">DeepSeek V4.1 Flash, tok/s in uscita per chip</th></tr></thead><tbody>';
+    function powerCell(s) {
+      var used = commas(s.powerKw) + " kW", txt = powerTextIt(s.powerText);
+      return txt === used ? used : used + " (" + txt + ")";
+    }
+    var h = '<div class="scroll"><table class="facts"><thead><tr><th scope="col">Sistema</th><th scope="col">Acceleratori</th><th scope="col">Potenza usata (intervallo)</th><th scope="col">Fascia di prezzo per sistema</th>' +
+      '<th scope="col">DeepSeek V4.1 Flash, tok/s in uscita per chip</th><th scope="col">Muse Spark Open, tok/s in uscita per chip</th><th scope="col">Kimi K3.1 Pro, tok/s in uscita per chip</th></tr></thead><tbody>';
     M.SYSTEMS.forEach(function (s) {
-      h += '<tr><th scope="row">' + esc(s.label) + " (" + unitSing(s) + ")</th><td>" + s.gpus + "</td><td>" + powerTextIt(s.powerText) + "</td><td>" + commas(s.powerKw) + " kW</td><td>" +
-        unitCost(s.costM[0]) + " - " + unitCost(s.costM[1]) + "</td><td>" + tputText(M.tputAt(s, "kimi", speed)) + "</td><td>" + tputText(M.tputAt(s, "flash", speed)) + "</td></tr>";
+      h += '<tr><th scope="row">' + esc(s.label) + " (" + unitSing(s) + ")</th><td>" + s.gpus + "</td><td>" + powerCell(s) + "</td><td>" +
+        unitCost(s.costM[0]) + " - " + unitCost(s.costM[1]) + "</td><td>" + tputText(M.tputAt(s, "flash", speed)) + "</td><td>" + tputText(M.tputAt(s, "muse", speed)) + "</td><td>" + tputText(M.tputAt(s, "kimi", speed)) + "</td></tr>";
     });
     return h + "</tbody></table></div>";
   }
@@ -703,9 +707,9 @@
       return (v[0] === v[1] ? f(v[0]) : f(v[0]) + " - " + f(v[1])) + MARK[t.kind];
     }
     var h = '<div class="scroll"><table class="facts eff"><thead><tr><th scope="col">Token in uscita per kWh, a ' + speed + ' token al secondo per utente</th>' +
-      '<th scope="col">Modello grande (Kimi K3.1 Pro)</th><th scope="col">Modello medio (DeepSeek V4.1 Flash)</th></tr></thead><tbody>';
+      '<th scope="col">Modello piccolo (DeepSeek V4.1 Flash)</th><th scope="col">Modello medio (Muse Spark Open)</th><th scope="col">Modello grande (Kimi K3.1 Pro)</th></tr></thead><tbody>';
     M.SYSTEMS.forEach(function (s) {
-      h += '<tr><th scope="row">' + esc(s.label) + " (" + unitSing(s) + ")</th><td>" + cell(s, "kimi") + "</td><td>" + cell(s, "flash") + "</td></tr>";
+      h += '<tr><th scope="row">' + esc(s.label) + " (" + unitSing(s) + ")</th><td>" + cell(s, "flash") + "</td><td>" + cell(s, "muse") + "</td><td>" + cell(s, "kimi") + "</td></tr>";
     });
     return h + "</tbody></table></div>" +
       '<p class="note">Sistema più recente per primo. Solo potenza dei sistemi, senza sovraccarico. Simboli come nel passo 4: (stima) è una nostra stima, * non raggiunge la velocità, ** non è stato misurato.</p>';

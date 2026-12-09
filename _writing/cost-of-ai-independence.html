@@ -7,7 +7,7 @@ draft: true
 noindex: true
 sitemap: false
 ---
-<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=20" | relative_url }}">
+<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=22" | relative_url }}">
 <div id="ti-article">
 
   <header class="hero">
@@ -219,46 +219,48 @@ sitemap: false
       <div class="wrap">
         <h2>Appendix</h2>
 
-        <h3 class="sub-h">System prices</h3>
-        <p class="prose-p">Vendors publish no list prices. For each system we collected prices from analyst estimates, press reports, and reseller listings, and chose a range that covers most of them. The prices are for the system alone. Listings marked "not used" lie far above the others and are outside our range.</p>
-        <div class="scroll"><table class="facts prices"><thead><tr><td></td><th scope="col">Price found</th><th scope="col">What it is</th><th scope="col">Source</th></tr></thead>
-          <tbody><tr class="grp"><th colspan="4" scope="colgroup">Vera Rubin NVL72 rack: $7M to $9M</th></tr>
-          <tr><th scope="row"></th><td>$7.8M</td><td>Morgan Stanley rack-integrator bill of materials (prices the 72 Rubin GPUs at NVIDIA's $50,000 selling price, plus about $2.0M memory; $6.7M if buyer procures memory)</td><td><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-memory-costs-soar-485-percent-latest-ai-systems-now-cost-usd7-8-million-to-build-memory-now-comprises-25-percent-of-the-total-cost-rubin-gpus-a-mere-usd50-000-apiece">Tom's Hardware</a></td></tr>
-          <tr><th scope="row"></th><td>$9.09M</td><td>Bernstein estimate (buyer-side rack cost)</td><td><a href="https://q.futunn.com/en/feed/116719391540004">Futu</a></td></tr>
-          <tr><th scope="row"></th><td>$5M to $7M</td><td>Supply-chain report of March 2026, before the mid-2026 HBM4 memory price surge (not used)</td><td><a href="https://enzu.com/nvidia-vera-rubin.php">Enzu, a secondary page</a></td></tr></tbody>
-          <tbody><tr class="grp"><th colspan="4" scope="colgroup">GB300 NVL72 rack: $4M to $6.5M</th></tr>
-          <tr><th scope="row"></th><td>about $4M</td><td>Morgan Stanley rack-integrator bill of materials (at GPU selling prices)</td><td><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-memory-costs-soar-485-percent-latest-ai-systems-now-cost-usd7-8-million-to-build-memory-now-comprises-25-percent-of-the-total-cost-rubin-gpus-a-mere-usd50-000-apiece">Tom's Hardware</a></td></tr>
-          <tr><th scope="row"></th><td>just under $5.0M</td><td>From purchase orders; about $5.7M deployed</td><td><a href="https://www.datagravity.dev/p/how-much-does-an-nvidia-nvl72-cost">Data Gravity</a></td></tr>
-          <tr><th scope="row"></th><td>$6M to $6.5M</td><td>Media estimates</td><td><a href="https://www.datagravity.dev/p/how-much-does-an-nvidia-nvl72-cost">Data Gravity, secondary</a></td></tr>
-          <tr><th scope="row"></th><td>$3.7M to $6.5M</td><td>Range given by a cloud provider</td><td><a href="https://www.spheron.network/blog/gb300-nvl72-vs-gb200-nvl72-pricing-availability-2026/">Spheron</a></td></tr></tbody>
-          <tbody><tr class="grp"><th colspan="4" scope="colgroup">GB200 NVL72 rack: $2M to $3.9M</th></tr>
-          <tr><th scope="row"></th><td>$2M to $3M</td><td>Morgan Stanley, 2024; HSBC gives about $3M</td><td><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-and-partners-could-charge-up-to-dollar3-million-per-blackwell-server-cabinet">Tom's Hardware</a></td></tr>
-          <tr><th scope="row"></th><td>about $3.9M</td><td>All-in price</td><td><a href="https://www.spheron.network/blog/gb300-nvl72-vs-gb200-nvl72-pricing-availability-2026/">Spheron</a></td></tr></tbody>
-          <tbody><tr class="grp"><th colspan="4" scope="colgroup">B300 8-GPU node: $0.40M to $0.65M</th></tr>
-          <tr><th scope="row"></th><td>$400,000 to $450,000</td><td>New HGX B300 node, October 2026</td><td><a href="https://www.amcompute.com/gpu-server-values">American Compute</a></td></tr>
-          <tr><th scope="row"></th><td>$646,878</td><td>Configured DGX B300, 21 September 2026</td><td><a href="https://gpuperhour.com/blog/nvidia-dgx-explained">GPU per Hour</a></td></tr>
-          <tr><th scope="row"></th><td>&euro;1,161,141</td><td>DGX B300 listing, before VAT (not used)</td><td><a href="https://servermall.com/catalog/servers/nvidia-dgx-b300-nvi0124/">Servermall</a></td></tr></tbody>
-          <tbody><tr class="grp"><th colspan="4" scope="colgroup">B200 8-GPU node: $0.36M to $0.56M</th></tr>
-          <tr><th scope="row"></th><td>$360,000 to $470,000</td><td>New HGX B200 node, October 2026</td><td><a href="https://www.amcompute.com/gpu-server-values/b200">American Compute</a></td></tr>
-          <tr><th scope="row"></th><td>$400,000 to $500,000</td><td>Range given by a reseller</td><td><a href="https://www.servnetuk.com/insights/why-ai-servers-cost-more-2026-hbm-crunch">Servnet</a></td></tr>
-          <tr><th scope="row"></th><td>$399,900</td><td>Gigabyte HGX B200 server</td><td><a href="https://millionminer.com/hi/product/ai-hardware/gigabyte-g893-sd1-aax5-hgx-b200-8-gpu-server">Million Miner</a></td></tr>
-          <tr><th scope="row"></th><td>$562,154</td><td>Configured DGX B200, 21 September 2026</td><td><a href="https://gpuperhour.com/blog/nvidia-dgx-explained">GPU per Hour</a></td></tr>
-          <tr><th scope="row"></th><td>$935,115</td><td>DGX B200 listing, before tax (not used)</td><td><a href="https://servermall.com/en-us/catalog/servers/nvidia-dgx-b200/">Servermall</a></td></tr></tbody>
-          <tbody><tr class="grp"><th colspan="4" scope="colgroup">MI355X 8-GPU node: $0.30M to $0.39M</th></tr>
-          <tr><th scope="row"></th><td>$300,000 to $390,000</td><td>Liquid-cooled 8-GPU system, October 2026; $27,000 to $29,000 per accelerator</td><td><a href="https://gatewellusa.com/ai-compute/p/amd-instinct-mi355x">Gatewell</a></td></tr>
-          <tr><th scope="row"></th><td>about $30,000</td><td>Estimate per accelerator, so about $240,000 for eight without the server</td><td><a href="https://gpuadvisor.com/gpu/mi355x">GPU Advisor</a></td></tr></tbody>
-          <tbody><tr class="grp"><th colspan="4" scope="colgroup">H200 8-GPU node: $0.30M to $0.35M</th></tr>
-          <tr><th scope="row"></th><td>$300,000 to $330,000</td><td>Range given by a cloud provider</td><td><a href="https://www.hyperbolic.ai/blog/h200-price">Hyperbolic</a></td></tr>
-          <tr><th scope="row"></th><td>about $340,000</td><td>New, at volume, October 2026</td><td><a href="https://www.amcompute.com/gpu-server-values/h200">American Compute</a></td></tr>
-          <tr><th scope="row"></th><td>$467,311</td><td>Configured DGX H200, 21 September 2026 (not used)</td><td><a href="https://gpuperhour.com/blog/nvidia-dgx-explained">GPU per Hour</a></td></tr></tbody>
-          </table></div>
-
         <h3 class="sub-h">Output tokens per kWh</h3>
         <div id="efficiency" class="out"></div>
 
         <h3 class="sub-h">System data used here</h3>
         <div id="facts"></div>
         <p class="note">Accelerators per system are from the vendors&nbsp;<a class="cite" href="#ref-17">[17]</a>. Power per system is from OEM and analyst specifications&nbsp;<a class="cite" href="#ref-20">[20]</a>; for the MI355X node it is our own range, from the 1.4 kW per accelerator that the vendor states plus the host; for the Vera Rubin rack we use the OEM facility TDP midpoint of 210 kW (190 kW Max-Q to 230 kW Max-P), whereas NVIDIA's DSX MaxLPS developer blog gives 136 kW as a software-managed inference operational envelope (which would cut Vera Rubin power by 35%). Throughput is output tokens per second per chip on the InferenceX "AgentX" workload&nbsp;<a class="cite" href="#ref-18">[18]</a>, which replays recorded coding-agent sessions (high input-to-output ratio with heavy KV caching), at the speed per user chosen in step 4 (90th percentile). All chips in a deployment are counted, including those used for prefill.</p>
+
+        <details class="bench-notes all-sys-details">
+          <summary>System price sources</summary>
+          <p class="prose-p">Vendors publish no list prices. For each system we collected prices from analyst estimates, press reports, and reseller listings, and chose a range that covers most of them. The prices are for the system alone. Listings marked "not used" lie far above the others and are outside our range.</p>
+          <div class="scroll"><table class="facts prices"><thead><tr><td></td><th scope="col">Price found</th><th scope="col">What it is</th><th scope="col">Source</th></tr></thead>
+            <tbody><tr class="grp"><th colspan="4" scope="colgroup">Vera Rubin NVL72 rack: $7M to $9M</th></tr>
+            <tr><th scope="row"></th><td>$7.8M</td><td>Morgan Stanley rack-integrator bill of materials (prices the 72 Rubin GPUs at NVIDIA's $50,000 selling price, plus about $2.0M memory; $6.7M if buyer procures memory)</td><td><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-memory-costs-soar-485-percent-latest-ai-systems-now-cost-usd7-8-million-to-build-memory-now-comprises-25-percent-of-the-total-cost-rubin-gpus-a-mere-usd50-000-apiece">Tom's Hardware</a></td></tr>
+            <tr><th scope="row"></th><td>$9.09M</td><td>Bernstein estimate (buyer-side rack cost)</td><td><a href="https://q.futunn.com/en/feed/116719391540004">Futu</a></td></tr>
+            <tr><th scope="row"></th><td>$5M to $7M</td><td>Supply-chain report of March 2026, before the mid-2026 HBM4 memory price surge (not used)</td><td><a href="https://enzu.com/nvidia-vera-rubin.php">Enzu, a secondary page</a></td></tr></tbody>
+            <tbody><tr class="grp"><th colspan="4" scope="colgroup">GB300 NVL72 rack: $4M to $6.5M</th></tr>
+            <tr><th scope="row"></th><td>about $4M</td><td>Morgan Stanley rack-integrator bill of materials (at GPU selling prices)</td><td><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-memory-costs-soar-485-percent-latest-ai-systems-now-cost-usd7-8-million-to-build-memory-now-comprises-25-percent-of-the-total-cost-rubin-gpus-a-mere-usd50-000-apiece">Tom's Hardware</a></td></tr>
+            <tr><th scope="row"></th><td>just under $5.0M</td><td>From purchase orders; about $5.7M deployed</td><td><a href="https://www.datagravity.dev/p/how-much-does-an-nvidia-nvl72-cost">Data Gravity</a></td></tr>
+            <tr><th scope="row"></th><td>$6M to $6.5M</td><td>Media estimates</td><td><a href="https://www.datagravity.dev/p/how-much-does-an-nvidia-nvl72-cost">Data Gravity, secondary</a></td></tr>
+            <tr><th scope="row"></th><td>$3.7M to $6.5M</td><td>Range given by a cloud provider</td><td><a href="https://www.spheron.network/blog/gb300-nvl72-vs-gb200-nvl72-pricing-availability-2026/">Spheron</a></td></tr></tbody>
+            <tbody><tr class="grp"><th colspan="4" scope="colgroup">GB200 NVL72 rack: $2M to $3.9M</th></tr>
+            <tr><th scope="row"></th><td>$2M to $3M</td><td>Morgan Stanley, 2024; HSBC gives about $3M</td><td><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-and-partners-could-charge-up-to-dollar3-million-per-blackwell-server-cabinet">Tom's Hardware</a></td></tr>
+            <tr><th scope="row"></th><td>about $3.9M</td><td>All-in price</td><td><a href="https://www.spheron.network/blog/gb300-nvl72-vs-gb200-nvl72-pricing-availability-2026/">Spheron</a></td></tr></tbody>
+            <tbody><tr class="grp"><th colspan="4" scope="colgroup">B300 8-GPU node: $0.40M to $0.65M</th></tr>
+            <tr><th scope="row"></th><td>$400,000 to $450,000</td><td>New HGX B300 node, October 2026</td><td><a href="https://www.amcompute.com/gpu-server-values">American Compute</a></td></tr>
+            <tr><th scope="row"></th><td>$646,878</td><td>Configured DGX B300, 21 September 2026</td><td><a href="https://gpuperhour.com/blog/nvidia-dgx-explained">GPU per Hour</a></td></tr>
+            <tr><th scope="row"></th><td>&euro;1,161,141</td><td>DGX B300 listing, before VAT (not used)</td><td><a href="https://servermall.com/catalog/servers/nvidia-dgx-b300-nvi0124/">Servermall</a></td></tr></tbody>
+            <tbody><tr class="grp"><th colspan="4" scope="colgroup">B200 8-GPU node: $0.36M to $0.56M</th></tr>
+            <tr><th scope="row"></th><td>$360,000 to $470,000</td><td>New HGX B200 node, October 2026</td><td><a href="https://www.amcompute.com/gpu-server-values/b200">American Compute</a></td></tr>
+            <tr><th scope="row"></th><td>$400,000 to $500,000</td><td>Range given by a reseller</td><td><a href="https://www.servnetuk.com/insights/why-ai-servers-cost-more-2026-hbm-crunch">Servnet</a></td></tr>
+            <tr><th scope="row"></th><td>$399,900</td><td>Gigabyte HGX B200 server</td><td><a href="https://millionminer.com/hi/product/ai-hardware/gigabyte-g893-sd1-aax5-hgx-b200-8-gpu-server">Million Miner</a></td></tr>
+            <tr><th scope="row"></th><td>$562,154</td><td>Configured DGX B200, 21 September 2026</td><td><a href="https://gpuperhour.com/blog/nvidia-dgx-explained">GPU per Hour</a></td></tr>
+            <tr><th scope="row"></th><td>$935,115</td><td>DGX B200 listing, before tax (not used)</td><td><a href="https://servermall.com/en-us/catalog/servers/nvidia-dgx-b200/">Servermall</a></td></tr></tbody>
+            <tbody><tr class="grp"><th colspan="4" scope="colgroup">MI355X 8-GPU node: $0.30M to $0.39M</th></tr>
+            <tr><th scope="row"></th><td>$300,000 to $390,000</td><td>Liquid-cooled 8-GPU system, October 2026; $27,000 to $29,000 per accelerator</td><td><a href="https://gatewellusa.com/ai-compute/p/amd-instinct-mi355x">Gatewell</a></td></tr>
+            <tr><th scope="row"></th><td>about $30,000</td><td>Estimate per accelerator, so about $240,000 for eight without the server</td><td><a href="https://gpuadvisor.com/gpu/mi355x">GPU Advisor</a></td></tr></tbody>
+            <tbody><tr class="grp"><th colspan="4" scope="colgroup">H200 8-GPU node: $0.30M to $0.35M</th></tr>
+            <tr><th scope="row"></th><td>$300,000 to $330,000</td><td>Range given by a cloud provider</td><td><a href="https://www.hyperbolic.ai/blog/h200-price">Hyperbolic</a></td></tr>
+            <tr><th scope="row"></th><td>about $340,000</td><td>New, at volume, October 2026</td><td><a href="https://www.amcompute.com/gpu-server-values/h200">American Compute</a></td></tr>
+            <tr><th scope="row"></th><td>$467,311</td><td>Configured DGX H200, 21 September 2026 (not used)</td><td><a href="https://gpuperhour.com/blog/nvidia-dgx-explained">GPU per Hour</a></td></tr></tbody>
+            </table></div>
+        </details>
 
       </div>
     </section>
@@ -307,5 +309,5 @@ sitemap: false
     <div class="wrap"><p>All figures are estimates. December 2026. <a href="{{ "/writing/" | relative_url }}">&larr; All writing</a></p></div>
   </footer>
 </div>
-<script src="{{ "/assets/cost-of-ai-independence/model.js?v=21" | relative_url }}"></script>
-<script src="{{ "/assets/cost-of-ai-independence/app.js?v=21" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/model.js?v=22" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/app.js?v=22" | relative_url }}"></script>

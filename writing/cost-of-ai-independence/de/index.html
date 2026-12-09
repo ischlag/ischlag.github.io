@@ -6,7 +6,7 @@ noindex: true
 sitemap: false
 description: Eine Schätzung von Hardware, Energie und Kapital, die die Schweiz braucht, um ihren eigenen Bedarf an KI zu decken, heute und 2030.
 ---
-<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=20" | relative_url }}">
+<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=22" | relative_url }}">
 <div id="ti-article">
 
   <header class="hero">
@@ -219,46 +219,48 @@ description: Eine Schätzung von Hardware, Energie und Kapital, die die Schweiz 
       <div class="wrap">
         <h2>Anhang</h2>
 
-        <h3 class="sub-h">Systempreise</h3>
-        <p class="prose-p">Die Hersteller veröffentlichen keine Listenpreise. Für jedes System haben wir Preise aus Analystenschätzungen, Presseberichten und Händlerangeboten gesammelt und eine Spanne gewählt, die die meisten davon abdeckt. Die Preise gelten allein für das System. Mit "nicht verwendet" markierte Angebote liegen weit über den übrigen und ausserhalb unserer Spanne.</p>
-        <div class="scroll"><table class="facts prices"><thead><tr><td></td><th scope="col">Gefundener Preis</th><th scope="col">Was es ist</th><th scope="col">Quelle</th></tr></thead>
-          <tbody><tr class="grp"><th colspan="4" scope="colgroup">Vera Rubin NVL72 Rack: $7 Mio. bis $9 Mio.</th></tr>
-          <tr><th scope="row"></th><td>$7.8 Mio.</td><td>Morgan-Stanley-Stückliste für Rack-Integratoren (rechnet die 72 Rubin-GPUs zu NVIDIAs Verkaufspreis von $50'000 plus rund $2.0 Mio. Speicher; $6.7 Mio., wenn der Käufer den Speicher selbst beschafft)</td><td><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-memory-costs-soar-485-percent-latest-ai-systems-now-cost-usd7-8-million-to-build-memory-now-comprises-25-percent-of-the-total-cost-rubin-gpus-a-mere-usd50-000-apiece">Tom's Hardware</a></td></tr>
-          <tr><th scope="row"></th><td>$9.09 Mio.</td><td>Bernstein-Schätzung (Rack-Kosten auf Käuferseite)</td><td><a href="https://q.futunn.com/en/feed/116719391540004">Futu</a></td></tr>
-          <tr><th scope="row"></th><td>$5 Mio. bis $7 Mio.</td><td>Lieferkettenbericht vom März 2026, vor dem HBM4-Speicherpreisanstieg Mitte 2026 (nicht verwendet)</td><td><a href="https://enzu.com/nvidia-vera-rubin.php">Enzu, Sekundärseite</a></td></tr></tbody>
-          <tbody><tr class="grp"><th colspan="4" scope="colgroup">GB300 NVL72 Rack: $4 Mio. bis $6.5 Mio.</th></tr>
-          <tr><th scope="row"></th><td>rund $4 Mio.</td><td>Morgan-Stanley-Stückliste für Rack-Integratoren (zu GPU-Verkaufspreisen)</td><td><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-memory-costs-soar-485-percent-latest-ai-systems-now-cost-usd7-8-million-to-build-memory-now-comprises-25-percent-of-the-total-cost-rubin-gpus-a-mere-usd50-000-apiece">Tom's Hardware</a></td></tr>
-          <tr><th scope="row"></th><td>knapp $5.0 Mio.</td><td>Aus Bestellungen; rund $5.7 Mio. installiert</td><td><a href="https://www.datagravity.dev/p/how-much-does-an-nvidia-nvl72-cost">Data Gravity</a></td></tr>
-          <tr><th scope="row"></th><td>$6 Mio. bis $6.5 Mio.</td><td>Medienschätzungen</td><td><a href="https://www.datagravity.dev/p/how-much-does-an-nvidia-nvl72-cost">Data Gravity, sekundär</a></td></tr>
-          <tr><th scope="row"></th><td>$3.7 Mio. bis $6.5 Mio.</td><td>Spanne eines Cloud-Anbieters</td><td><a href="https://www.spheron.network/blog/gb300-nvl72-vs-gb200-nvl72-pricing-availability-2026/">Spheron</a></td></tr></tbody>
-          <tbody><tr class="grp"><th colspan="4" scope="colgroup">GB200 NVL72 Rack: $2 Mio. bis $3.9 Mio.</th></tr>
-          <tr><th scope="row"></th><td>$2 Mio. bis $3 Mio.</td><td>Morgan Stanley, 2024; HSBC nennt rund $3 Mio.</td><td><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-and-partners-could-charge-up-to-dollar3-million-per-blackwell-server-cabinet">Tom's Hardware</a></td></tr>
-          <tr><th scope="row"></th><td>rund $3.9 Mio.</td><td>Gesamtpreis</td><td><a href="https://www.spheron.network/blog/gb300-nvl72-vs-gb200-nvl72-pricing-availability-2026/">Spheron</a></td></tr></tbody>
-          <tbody><tr class="grp"><th colspan="4" scope="colgroup">B300 8-GPU-Knoten: $0.40 Mio. bis $0.65 Mio.</th></tr>
-          <tr><th scope="row"></th><td>$400'000 bis $450'000</td><td>Neuer HGX-B300-Knoten, Oktober 2026</td><td><a href="https://www.amcompute.com/gpu-server-values">American Compute</a></td></tr>
-          <tr><th scope="row"></th><td>$646'878</td><td>Konfigurierter DGX B300, 21. September 2026</td><td><a href="https://gpuperhour.com/blog/nvidia-dgx-explained">GPU per Hour</a></td></tr>
-          <tr><th scope="row"></th><td>&euro;1'161'141</td><td>DGX-B300-Angebot, vor MWST (nicht verwendet)</td><td><a href="https://servermall.com/catalog/servers/nvidia-dgx-b300-nvi0124/">Servermall</a></td></tr></tbody>
-          <tbody><tr class="grp"><th colspan="4" scope="colgroup">B200 8-GPU-Knoten: $0.36 Mio. bis $0.56 Mio.</th></tr>
-          <tr><th scope="row"></th><td>$360'000 bis $470'000</td><td>Neuer HGX-B200-Knoten, Oktober 2026</td><td><a href="https://www.amcompute.com/gpu-server-values/b200">American Compute</a></td></tr>
-          <tr><th scope="row"></th><td>$400'000 bis $500'000</td><td>Spanne eines Händlers</td><td><a href="https://www.servnetuk.com/insights/why-ai-servers-cost-more-2026-hbm-crunch">Servnet</a></td></tr>
-          <tr><th scope="row"></th><td>$399'900</td><td>Gigabyte HGX-B200-Server</td><td><a href="https://millionminer.com/hi/product/ai-hardware/gigabyte-g893-sd1-aax5-hgx-b200-8-gpu-server">Million Miner</a></td></tr>
-          <tr><th scope="row"></th><td>$562'154</td><td>Konfigurierter DGX B200, 21. September 2026</td><td><a href="https://gpuperhour.com/blog/nvidia-dgx-explained">GPU per Hour</a></td></tr>
-          <tr><th scope="row"></th><td>$935'115</td><td>DGX-B200-Angebot, vor Steuern (nicht verwendet)</td><td><a href="https://servermall.com/en-us/catalog/servers/nvidia-dgx-b200/">Servermall</a></td></tr></tbody>
-          <tbody><tr class="grp"><th colspan="4" scope="colgroup">MI355X 8-GPU-Knoten: $0.30 Mio. bis $0.39 Mio.</th></tr>
-          <tr><th scope="row"></th><td>$300'000 bis $390'000</td><td>Flüssigkeitsgekühltes 8-GPU-System, Oktober 2026; $27'000 bis $29'000 pro Beschleuniger</td><td><a href="https://gatewellusa.com/ai-compute/p/amd-instinct-mi355x">Gatewell</a></td></tr>
-          <tr><th scope="row"></th><td>rund $30'000</td><td>Schätzung pro Beschleuniger, also rund $240'000 für acht ohne den Server</td><td><a href="https://gpuadvisor.com/gpu/mi355x">GPU Advisor</a></td></tr></tbody>
-          <tbody><tr class="grp"><th colspan="4" scope="colgroup">H200 8-GPU-Knoten: $0.30 Mio. bis $0.35 Mio.</th></tr>
-          <tr><th scope="row"></th><td>$300'000 bis $330'000</td><td>Spanne eines Cloud-Anbieters</td><td><a href="https://www.hyperbolic.ai/blog/h200-price">Hyperbolic</a></td></tr>
-          <tr><th scope="row"></th><td>rund $340'000</td><td>Neu, bei Abnahme grösserer Stückzahlen, Oktober 2026</td><td><a href="https://www.amcompute.com/gpu-server-values/h200">American Compute</a></td></tr>
-          <tr><th scope="row"></th><td>$467'311</td><td>Konfigurierter DGX H200, 21. September 2026 (nicht verwendet)</td><td><a href="https://gpuperhour.com/blog/nvidia-dgx-explained">GPU per Hour</a></td></tr></tbody>
-          </table></div>
-
         <h3 class="sub-h">Ausgabe-Tokens pro kWh</h3>
         <div id="efficiency" class="out"></div>
 
         <h3 class="sub-h">Hier verwendete Systemdaten</h3>
         <div id="facts"></div>
         <p class="note">Die Anzahl Beschleuniger pro System stammt von den Herstellern&nbsp;<a class="cite" href="#ref-17">[17]</a>. Die Leistung pro System stammt aus OEM- und Analystenangaben&nbsp;<a class="cite" href="#ref-20">[20]</a>; für den MI355X-Knoten ist es unsere eigene Spanne aus den vom Hersteller angegebenen 1.4 kW pro Beschleuniger plus Host; für das Vera-Rubin-Rack verwenden wir den Mittelpunkt der OEM-Facility-TDP von 210 kW (190 kW Max-Q bis 230 kW Max-P), während NVIDIAs DSX-MaxLPS-Entwicklerblog 136 kW als softwaregesteuerten Betriebsrahmen für Inference angibt (was die Vera-Rubin-Leistung um 35% senken würde). Der Durchsatz entspricht den Ausgabe-Tokens pro Sekunde und Chip im InferenceX-"AgentX"-Workload&nbsp;<a class="cite" href="#ref-18">[18]</a>, der aufgezeichnete Sitzungen von Programmieragenten abspielt (hohes Eingabe-zu-Ausgabe-Verhältnis mit starkem KV-Caching), bei der in Schritt 4 gewählten Geschwindigkeit pro Nutzendem (90. Perzentil). Alle Chips eines Deployments werden mitgezählt, einschliesslich der für Prefill verwendeten.</p>
+
+        <details class="bench-notes all-sys-details">
+          <summary>Quellen zu den Systempreisen</summary>
+          <p class="prose-p">Die Hersteller veröffentlichen keine Listenpreise. Für jedes System haben wir Preise aus Analystenschätzungen, Presseberichten und Händlerangeboten gesammelt und eine Spanne gewählt, die die meisten davon abdeckt. Die Preise gelten allein für das System. Mit "nicht verwendet" markierte Angebote liegen weit über den übrigen und ausserhalb unserer Spanne.</p>
+          <div class="scroll"><table class="facts prices"><thead><tr><td></td><th scope="col">Gefundener Preis</th><th scope="col">Was es ist</th><th scope="col">Quelle</th></tr></thead>
+            <tbody><tr class="grp"><th colspan="4" scope="colgroup">Vera Rubin NVL72 Rack: $7 Mio. bis $9 Mio.</th></tr>
+            <tr><th scope="row"></th><td>$7.8 Mio.</td><td>Morgan-Stanley-Stückliste für Rack-Integratoren (rechnet die 72 Rubin-GPUs zu NVIDIAs Verkaufspreis von $50'000 plus rund $2.0 Mio. Speicher; $6.7 Mio., wenn der Käufer den Speicher selbst beschafft)</td><td><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-memory-costs-soar-485-percent-latest-ai-systems-now-cost-usd7-8-million-to-build-memory-now-comprises-25-percent-of-the-total-cost-rubin-gpus-a-mere-usd50-000-apiece">Tom's Hardware</a></td></tr>
+            <tr><th scope="row"></th><td>$9.09 Mio.</td><td>Bernstein-Schätzung (Rack-Kosten auf Käuferseite)</td><td><a href="https://q.futunn.com/en/feed/116719391540004">Futu</a></td></tr>
+            <tr><th scope="row"></th><td>$5 Mio. bis $7 Mio.</td><td>Lieferkettenbericht vom März 2026, vor dem HBM4-Speicherpreisanstieg Mitte 2026 (nicht verwendet)</td><td><a href="https://enzu.com/nvidia-vera-rubin.php">Enzu, Sekundärseite</a></td></tr></tbody>
+            <tbody><tr class="grp"><th colspan="4" scope="colgroup">GB300 NVL72 Rack: $4 Mio. bis $6.5 Mio.</th></tr>
+            <tr><th scope="row"></th><td>rund $4 Mio.</td><td>Morgan-Stanley-Stückliste für Rack-Integratoren (zu GPU-Verkaufspreisen)</td><td><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-memory-costs-soar-485-percent-latest-ai-systems-now-cost-usd7-8-million-to-build-memory-now-comprises-25-percent-of-the-total-cost-rubin-gpus-a-mere-usd50-000-apiece">Tom's Hardware</a></td></tr>
+            <tr><th scope="row"></th><td>knapp $5.0 Mio.</td><td>Aus Bestellungen; rund $5.7 Mio. installiert</td><td><a href="https://www.datagravity.dev/p/how-much-does-an-nvidia-nvl72-cost">Data Gravity</a></td></tr>
+            <tr><th scope="row"></th><td>$6 Mio. bis $6.5 Mio.</td><td>Medienschätzungen</td><td><a href="https://www.datagravity.dev/p/how-much-does-an-nvidia-nvl72-cost">Data Gravity, sekundär</a></td></tr>
+            <tr><th scope="row"></th><td>$3.7 Mio. bis $6.5 Mio.</td><td>Spanne eines Cloud-Anbieters</td><td><a href="https://www.spheron.network/blog/gb300-nvl72-vs-gb200-nvl72-pricing-availability-2026/">Spheron</a></td></tr></tbody>
+            <tbody><tr class="grp"><th colspan="4" scope="colgroup">GB200 NVL72 Rack: $2 Mio. bis $3.9 Mio.</th></tr>
+            <tr><th scope="row"></th><td>$2 Mio. bis $3 Mio.</td><td>Morgan Stanley, 2024; HSBC nennt rund $3 Mio.</td><td><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-and-partners-could-charge-up-to-dollar3-million-per-blackwell-server-cabinet">Tom's Hardware</a></td></tr>
+            <tr><th scope="row"></th><td>rund $3.9 Mio.</td><td>Gesamtpreis</td><td><a href="https://www.spheron.network/blog/gb300-nvl72-vs-gb200-nvl72-pricing-availability-2026/">Spheron</a></td></tr></tbody>
+            <tbody><tr class="grp"><th colspan="4" scope="colgroup">B300 8-GPU-Knoten: $0.40 Mio. bis $0.65 Mio.</th></tr>
+            <tr><th scope="row"></th><td>$400'000 bis $450'000</td><td>Neuer HGX-B300-Knoten, Oktober 2026</td><td><a href="https://www.amcompute.com/gpu-server-values">American Compute</a></td></tr>
+            <tr><th scope="row"></th><td>$646'878</td><td>Konfigurierter DGX B300, 21. September 2026</td><td><a href="https://gpuperhour.com/blog/nvidia-dgx-explained">GPU per Hour</a></td></tr>
+            <tr><th scope="row"></th><td>&euro;1'161'141</td><td>DGX-B300-Angebot, vor MWST (nicht verwendet)</td><td><a href="https://servermall.com/catalog/servers/nvidia-dgx-b300-nvi0124/">Servermall</a></td></tr></tbody>
+            <tbody><tr class="grp"><th colspan="4" scope="colgroup">B200 8-GPU-Knoten: $0.36 Mio. bis $0.56 Mio.</th></tr>
+            <tr><th scope="row"></th><td>$360'000 bis $470'000</td><td>Neuer HGX-B200-Knoten, Oktober 2026</td><td><a href="https://www.amcompute.com/gpu-server-values/b200">American Compute</a></td></tr>
+            <tr><th scope="row"></th><td>$400'000 bis $500'000</td><td>Spanne eines Händlers</td><td><a href="https://www.servnetuk.com/insights/why-ai-servers-cost-more-2026-hbm-crunch">Servnet</a></td></tr>
+            <tr><th scope="row"></th><td>$399'900</td><td>Gigabyte HGX-B200-Server</td><td><a href="https://millionminer.com/hi/product/ai-hardware/gigabyte-g893-sd1-aax5-hgx-b200-8-gpu-server">Million Miner</a></td></tr>
+            <tr><th scope="row"></th><td>$562'154</td><td>Konfigurierter DGX B200, 21. September 2026</td><td><a href="https://gpuperhour.com/blog/nvidia-dgx-explained">GPU per Hour</a></td></tr>
+            <tr><th scope="row"></th><td>$935'115</td><td>DGX-B200-Angebot, vor Steuern (nicht verwendet)</td><td><a href="https://servermall.com/en-us/catalog/servers/nvidia-dgx-b200/">Servermall</a></td></tr></tbody>
+            <tbody><tr class="grp"><th colspan="4" scope="colgroup">MI355X 8-GPU-Knoten: $0.30 Mio. bis $0.39 Mio.</th></tr>
+            <tr><th scope="row"></th><td>$300'000 bis $390'000</td><td>Flüssigkeitsgekühltes 8-GPU-System, Oktober 2026; $27'000 bis $29'000 pro Beschleuniger</td><td><a href="https://gatewellusa.com/ai-compute/p/amd-instinct-mi355x">Gatewell</a></td></tr>
+            <tr><th scope="row"></th><td>rund $30'000</td><td>Schätzung pro Beschleuniger, also rund $240'000 für acht ohne den Server</td><td><a href="https://gpuadvisor.com/gpu/mi355x">GPU Advisor</a></td></tr></tbody>
+            <tbody><tr class="grp"><th colspan="4" scope="colgroup">H200 8-GPU-Knoten: $0.30 Mio. bis $0.35 Mio.</th></tr>
+            <tr><th scope="row"></th><td>$300'000 bis $330'000</td><td>Spanne eines Cloud-Anbieters</td><td><a href="https://www.hyperbolic.ai/blog/h200-price">Hyperbolic</a></td></tr>
+            <tr><th scope="row"></th><td>rund $340'000</td><td>Neu, bei Abnahme grösserer Stückzahlen, Oktober 2026</td><td><a href="https://www.amcompute.com/gpu-server-values/h200">American Compute</a></td></tr>
+            <tr><th scope="row"></th><td>$467'311</td><td>Konfigurierter DGX H200, 21. September 2026 (nicht verwendet)</td><td><a href="https://gpuperhour.com/blog/nvidia-dgx-explained">GPU per Hour</a></td></tr></tbody>
+            </table></div>
+        </details>
 
       </div>
     </section>
@@ -307,5 +309,5 @@ description: Eine Schätzung von Hardware, Energie und Kapital, die die Schweiz 
     <div class="wrap"><p>Alle Zahlen sind Schätzungen. Dezember 2026. <a href="{{ "/writing/" | relative_url }}">&larr; Alle Beiträge</a></p></div>
   </footer>
 </div>
-<script src="{{ "/assets/cost-of-ai-independence/model.js?v=21" | relative_url }}"></script>
-<script src="{{ "/assets/cost-of-ai-independence/app-de.js?v=21" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/model.js?v=22" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/app-de.js?v=22" | relative_url }}"></script>

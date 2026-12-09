@@ -587,11 +587,15 @@
   }
 
   function factsHtml() {
-    var h = '<div class="scroll"><table class="facts"><thead><tr><th scope="col">System</th><th scope="col">Accelerators</th><th scope="col">Power per system</th><th scope="col">Used here</th><th scope="col">Price range per system</th>' +
-      '<th scope="col">Kimi K3.1 Pro, output tok/s per chip</th><th scope="col">DeepSeek V4.1 Flash, output tok/s per chip</th></tr></thead><tbody>';
+    function powerCell(s) {
+      var used = s.powerKw + " kW";
+      return s.powerText === used ? used : used + " (" + s.powerText + ")";
+    }
+    var h = '<div class="scroll"><table class="facts"><thead><tr><th scope="col">System</th><th scope="col">Accelerators</th><th scope="col">Power used (range)</th><th scope="col">Price range per system</th>' +
+      '<th scope="col">DeepSeek V4.1 Flash, output tok/s per chip</th><th scope="col">Muse Spark Open, output tok/s per chip</th><th scope="col">Kimi K3.1 Pro, output tok/s per chip</th></tr></thead><tbody>';
     M.SYSTEMS.forEach(function (s) {
-      h += '<tr><th scope="row">' + esc(s.label) + " " + s.unit + "</th><td>" + s.gpus + "</td><td>" + s.powerText + "</td><td>" + s.powerKw + " kW</td><td>" +
-        unitCost(s.costM[0]) + " to " + unitCost(s.costM[1]) + "</td><td>" + tputText(M.tputAt(s, "kimi", speed)) + "</td><td>" + tputText(M.tputAt(s, "flash", speed)) + "</td></tr>";
+      h += '<tr><th scope="row">' + esc(s.label) + " " + s.unit + "</th><td>" + s.gpus + "</td><td>" + powerCell(s) + "</td><td>" +
+        unitCost(s.costM[0]) + " to " + unitCost(s.costM[1]) + "</td><td>" + tputText(M.tputAt(s, "flash", speed)) + "</td><td>" + tputText(M.tputAt(s, "muse", speed)) + "</td><td>" + tputText(M.tputAt(s, "kimi", speed)) + "</td></tr>";
     });
     return h + "</tbody></table></div>";
   }
@@ -678,9 +682,9 @@
       return (v[0] === v[1] ? f(v[0]) : f(v[0]) + " to " + f(v[1])) + MARK[t.kind];
     }
     var h = '<div class="scroll"><table class="facts eff"><thead><tr><th scope="col">Output tokens per kWh, at ' + speed + ' tokens per second per user</th>' +
-      '<th scope="col">Large model (Kimi K3.1 Pro)</th><th scope="col">Medium model (DeepSeek V4.1 Flash)</th></tr></thead><tbody>';
+      '<th scope="col">Small model (DeepSeek V4.1 Flash)</th><th scope="col">Medium model (Muse Spark Open)</th><th scope="col">Large model (Kimi K3.1 Pro)</th></tr></thead><tbody>';
     M.SYSTEMS.forEach(function (s) {
-      h += '<tr><th scope="row">' + esc(s.label) + " " + s.unit + "</th><td>" + cell(s, "kimi") + "</td><td>" + cell(s, "flash") + "</td></tr>";
+      h += '<tr><th scope="row">' + esc(s.label) + " " + s.unit + "</th><td>" + cell(s, "flash") + "</td><td>" + cell(s, "muse") + "</td><td>" + cell(s, "kimi") + "</td></tr>";
     });
     return h + "</tbody></table></div>" +
       '<p class="note">Newest system first. Power of the systems only, without the overhead. Marks as in step 4: (estimate) is our own estimate, * does not reach the speed, ** was not measured.</p>';

@@ -518,8 +518,8 @@ u.key { text-decoration: underline; text-decoration-thickness: 1px; text-underli
 table.prices td, table.prices th { text-align: left; white-space: normal; vertical-align: top; }
 table.prices tbody th[scope="row"] { width: 1rem; padding: 0; }
 table.prices td:nth-child(2) { white-space: nowrap; font-variant-numeric: tabular-nums; }
-table.eff { max-width: 46rem; }
-table.eff thead th:first-child { width: 46%; }
+table.eff { max-width: 58rem; }
+table.eff thead th:first-child { width: 32%; }
 #conclusion h2, #appendix h2, #references h2 { margin-top: 0; }
 #conclusion-out p { margin: 0 0 1rem; }
 
