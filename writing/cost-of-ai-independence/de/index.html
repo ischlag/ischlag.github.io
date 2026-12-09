@@ -6,7 +6,7 @@ noindex: true
 sitemap: false
 description: Eine interaktive Schätzung von Hardware, Strom und Kapital, die die Schweiz braucht, um ihren eigenen KI-Bedarf zu decken, heute und 2030.
 ---
-<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=25" | relative_url }}">
+<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=26" | relative_url }}">
 <div id="ti-article">
 
   <header class="hero">
@@ -38,6 +38,26 @@ description: Eine interaktive Schätzung von Hardware, Strom und Kapital, die di
           <p>Was wäre allein dafür nötig, den Schweizer Bedarf zu decken? Fünf US-Technologiekonzerne allein sind auf Kurs, 2026 über 800 Milliarden Dollar auszugeben, vorwiegend für KI-Infrastruktur&nbsp;<a class="cite" href="#ref-4">[4]</a>, doch diese Summen sind auf einen Weltmarkt ausgelegt. Für die Schweiz liegt der Bedarf weit darunter, wächst unter den Standardannahmen unten aber bis 2030 auf das rund 40-Fache und erreicht Hunderte Megawatt und Milliarden Dollar.</p>
           <p>Diese Schätzung arbeitet sich von Grund auf durch, nebeneinander für <strong>heute</strong> und <strong>2030</strong>: vom täglichen Token-Verbrauch von Erwerbstätigen und autonomen Agenten bis zu Spitzen-Hardware, Strom und Kosten. Sie deckt nur die Infrastruktur ab: Sie nimmt an, dass die Chips gekauft werden können und leistungsfähige Modelle verfügbar sind, die darauf laufen, nicht wer sie herstellt oder trainiert. Ich wähle die Schweiz, weil ich hier arbeite und die nationalen Statistiken gründlich und öffentlich sind, doch dieselbe Methode lässt sich auf jedes Land anwenden. Die Standardwerte sind fundierte Schätzungen. Passen Sie sie unten an, um die Ergebnisse live zu aktualisieren und Ihr eigenes Fazit zu ziehen.</p>
         </div>
+        <div class="tldr-box" id="intro-tldr">
+          <p class="tldr-k">Fazit vorab (Standardannahmen 2030)</p>
+          <p class="tldr-p">Um den geschätzten Schweizer Bedarf im Jahr 2030 mit einem führenden Open-Weight-Modell (<strong>Kimi K3.1 Pro</strong> auf <strong>Vera Rubin NVL72</strong>-Racks) zu decken, braucht es rund <strong>0.30 GW und 2.6 TWh pro Jahr</strong> (nahe am Verbrauch der Stadt Zürich oder fast einem Kernkraftwerksblock in Beznau) sowie <strong>$8.3 Mrd. bis $10.7 Mrd.</strong> für die Rechen-Racks (rund zwei Drittel des Gotthard-Basistunnels). Kleinere Modelle senken diese Zahlen deutlich; <a href="#conclusion">siehe Fazit</a> für die wichtigsten Vorbehalte.</p>
+        </div>
+        <nav class="flow-map" aria-label="Modellübersicht">
+          <p class="flow-h">So funktioniert das Sechs-Schritte-Modell</p>
+          <ol class="flow-steps">
+            <li><a href="#people"><span class="flow-n">1. Menschen</span><span class="flow-d">KI-Gruppen am Arbeitsplatz</span></a></li>
+            <li class="flow-op" aria-hidden="true">+</li>
+            <li><a href="#agents"><span class="flow-n">2. Agenten</span><span class="flow-d">Autonome 24/7-Arbeit</span></a></li>
+            <li class="flow-op" aria-hidden="true">&rarr;</li>
+            <li><a href="#day"><span class="flow-n">3. Spitzenbedarf</span><span class="flow-d">Tages- &amp; Spitzen-Tok/s</span></a></li>
+            <li class="flow-op" aria-hidden="true">&rarr;</li>
+            <li><a href="#machines"><span class="flow-n">4. Maschinen</span><span class="flow-d">Systeme &amp; Modellgrösse</span></a></li>
+            <li class="flow-op" aria-hidden="true">&rarr;</li>
+            <li><a href="#power"><span class="flow-n">5. Strom</span><span class="flow-d">MW &amp; jährliche TWh</span></a></li>
+            <li class="flow-op" aria-hidden="true">&rarr;</li>
+            <li><a href="#cost"><span class="flow-n">6. Kosten</span><span class="flow-d">Hardware, Strom &amp; $/Mio.</span></a></li>
+          </ol>
+        </nav>
         <noscript><p class="note">Diese Seite benötigt JavaScript für die Regler, Diagramme und Tabellen.</p></noscript>
       </div>
     </section>
@@ -307,9 +327,22 @@ description: Eine interaktive Schätzung von Hardware, Strom und Kapital, die di
   </div>
 
 
+  <aside class="float-bar" id="float-bar" aria-label="Aktuelle Schätzung" hidden>
+    <div class="float-inner">
+      <div id="summary" class="float-body" aria-live="polite"></div>
+      <div class="float-side">
+        <span class="float-ref" id="float-ref"></span>
+        <span class="float-actions">
+          <a class="float-jump" href="#conclusion">Fazit</a>
+          <button type="button" class="float-toggle" id="float-toggle" aria-expanded="true">Ausblenden</button>
+        </span>
+      </div>
+    </div>
+  </aside>
+
   <footer class="foot">
     <div class="wrap"><p>Alle Zahlen sind Schätzungen. Dezember 2026. <a href="{{ "/writing/" | relative_url }}">&larr; Alle Beiträge</a></p></div>
   </footer>
 </div>
 <script src="{{ "/assets/cost-of-ai-independence/model.js?v=24" | relative_url }}"></script>
-<script src="{{ "/assets/cost-of-ai-independence/app-de.js?v=27" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/app-de.js?v=28" | relative_url }}"></script>

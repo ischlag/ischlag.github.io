@@ -6,7 +6,7 @@ noindex: true
 sitemap: false
 description: Une estimation interactive du matériel, de l'électricité et du capital dont la Suisse a besoin pour répondre à sa propre demande d'IA, aujourd'hui et en 2030.
 ---
-<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=25" | relative_url }}">
+<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=26" | relative_url }}">
 <div id="ti-article">
 
   <header class="hero">
@@ -38,6 +38,26 @@ description: Une estimation interactive du matériel, de l'électricité et du c
           <p>Que faudrait-il rien que pour couvrir la demande suisse ? Cinq entreprises technologiques américaines à elles seules sont en voie de dépenser plus de 800 milliards de dollars en 2026, principalement dans l'infrastructure d'IA&nbsp;<a class="cite" href="#ref-4">[4]</a>, mais ces sommes sont dimensionnées pour un marché mondial. Pour la Suisse, le besoin est bien moindre, tout en étant multiplié par environ 40 d'ici 2030 selon les hypothèses par défaut ci-dessous, pour atteindre des centaines de mégawatts et des milliards de dollars.</p>
           <p>Cette estimation procède de bas en haut, côte à côte pour <strong>aujourd'hui</strong> et <strong>2030</strong> : de l'utilisation quotidienne de tokens par les travailleurs et les agents autonomes jusqu'au matériel requis au pic, à l'électricité et au coût. Elle ne couvre que l'infrastructure : elle suppose que les puces peuvent être achetées et que des modèles performants sont disponibles pour y fonctionner, sans traiter qui fabrique les unes ou entraîne les autres. Je prends la Suisse parce que c'est là que j'opère et que ses statistiques nationales sont complètes et publiques, mais la même méthode s'applique à n'importe quel pays. Les valeurs par défaut sont des estimations raisonnées. Modifiez-les ci-dessous pour mettre à jour les résultats en direct et tirer votre propre conclusion.</p>
         </div>
+        <div class="tldr-box" id="intro-tldr">
+          <p class="tldr-k">L'essentiel (hypothèses par défaut 2030)</p>
+          <p class="tldr-p">Couvrir la demande suisse projetée en 2030 avec un grand modèle à poids ouverts (<strong>Kimi K3.1 Pro</strong> sur des racks <strong>Vera Rubin NVL72</strong>) exige environ <strong>0,30 GW et 2,6 TWh par an</strong> (proche de la ville de Zurich ou de presque un réacteur de Beznau) et <strong>8,3 à 10,7 milliards de dollars</strong> en racks de calcul (environ deux tiers du tunnel de base du Saint-Gothard). Les modèles plus petits réduisent fortement ces chiffres ; <a href="#conclusion">voir la conclusion</a> pour les principales réserves.</p>
+        </div>
+        <nav class="flow-map" aria-label="Vue d'ensemble du modèle">
+          <p class="flow-h">Comment fonctionne le modèle en six étapes</p>
+          <ol class="flow-steps">
+            <li><a href="#people"><span class="flow-n">1. Personnes</span><span class="flow-d">Profils IA au travail</span></a></li>
+            <li class="flow-op" aria-hidden="true">+</li>
+            <li><a href="#agents"><span class="flow-n">2. Agents</span><span class="flow-d">Travail autonome 24/7</span></a></li>
+            <li class="flow-op" aria-hidden="true">&rarr;</li>
+            <li><a href="#day"><span class="flow-n">3. Pic de demande</span><span class="flow-d">Tokens/jour &amp; débit de pointe</span></a></li>
+            <li class="flow-op" aria-hidden="true">&rarr;</li>
+            <li><a href="#machines"><span class="flow-n">4. Machines</span><span class="flow-d">Systèmes &amp; taille de modèle</span></a></li>
+            <li class="flow-op" aria-hidden="true">&rarr;</li>
+            <li><a href="#power"><span class="flow-n">5. Énergie</span><span class="flow-d">MW &amp; TWh annuels</span></a></li>
+            <li class="flow-op" aria-hidden="true">&rarr;</li>
+            <li><a href="#cost"><span class="flow-n">6. Coût</span><span class="flow-d">Matériel, courant &amp; $/M</span></a></li>
+          </ol>
+        </nav>
         <noscript><p class="note">Cette page nécessite JavaScript pour les contrôles, les graphiques et les tableaux.</p></noscript>
       </div>
     </section>
@@ -307,9 +327,22 @@ description: Une estimation interactive du matériel, de l'électricité et du c
   </div>
 
   
+  <aside class="float-bar" id="float-bar" aria-label="Estimation en direct" hidden>
+    <div class="float-inner">
+      <div id="summary" class="float-body" aria-live="polite"></div>
+      <div class="float-side">
+        <span class="float-ref" id="float-ref"></span>
+        <span class="float-actions">
+          <a class="float-jump" href="#conclusion">Résumé</a>
+          <button type="button" class="float-toggle" id="float-toggle" aria-expanded="true">Masquer</button>
+        </span>
+      </div>
+    </div>
+  </aside>
+
   <footer class="foot">
     <div class="wrap"><p>Tous les chiffres sont des estimations. Décembre 2026. <a href="{{ "/writing/" | relative_url }}">&larr; Tous les articles</a></p></div>
   </footer>
 </div>
 <script src="{{ "/assets/cost-of-ai-independence/model.js?v=24" | relative_url }}"></script>
-<script src="{{ "/assets/cost-of-ai-independence/app-fr.js?v=27" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/app-fr.js?v=28" | relative_url }}"></script>

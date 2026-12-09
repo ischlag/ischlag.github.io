@@ -83,7 +83,6 @@
     var g = mwVal / 1000;
     return (g < 0.0995 ? fixed(g, 3) : fixed(g, 2)) + " GW";
   }
-  function mwh(v) { return v < 9.95 ? fixed(v, 1) : int(v); }
   function twh(v) { return v < 0.995 ? fixed(v, 2) : (v < 99.95 ? fixed(v, 1) : int(v)); }
   function pct(r) {
     var v = r * 100;
@@ -309,20 +308,6 @@
     return h;
   }
 
-  function refSelects() {
-    var h = '<div class="ref-pick"><div class="ctl"><label for="ref-system">Système</label><select id="ref-system">';
-    M.SYSTEMS.forEach(function (s, i) {
-      h += '<option value="' + i + '"' + (i === ref.sys ? " selected" : "") + ">" + esc(s.label) + " (" + unitSg(s) + ")</option>";
-    });
-    h += '</select></div><div class="ctl"><label for="ref-model">Modèle servi</label><select id="ref-model">';
-    [2, 1, 0].forEach(function (i) {
-      var m = M.MODELS[i];
-      h += '<option value="' + i + '"' + (i === ref.model ? " selected" : "") + ">" + esc(m.label) +
-        [" (grand, 104 Md actifs)", " (moyen, 42 Md actifs)", " (petit, 16 Md actifs)"][i] + "</option>";
-    });
-    return h + '</select></div><p class="ref-note">La comparaison ci-dessous et la conclusion dépendent de cette sélection.</p></div>';
-  }
-
   // ---- Step outputs ------------------------------------------------------
 
   var TIER_CLS = { none: "t-none", chat: "t-chat", agent: "t-agent", power: "t-power" };
@@ -507,7 +492,7 @@
       var cls = (ra.kind === "measured" ? "" : "flagged") + (sel ? " is-ref" : "") + (canPick ? " pickable" : "");
       var yr = sys.year || ({ vr: 2026, gb300: 2025, gb200: 2024, b300: 2025, b200: 2024, mi355x: 2025, h200: 2024 })[sys.key] || "";
       var pickAttr = canPick ? ' data-pick-sys="' + i + '" data-pick-model="' + ref.model + '"' : "";
-      h += "<tr" + (cls.trim() ? ' class="' + cls.trim() + '"' : "") + pickAttr + '><th scope="row">' + esc(sys.label) + " (" + unitPl(sys) + ")</th>" +
+      h += "<tr" + (cls.trim() ? ' class="' + cls.trim() + '"' : "") + pickAttr + '><th scope="row"><span class="sys-radio" aria-hidden="true"></span>' + esc(sys.label) + " (" + unitPl(sys) + ")</th>" +
         '<td class="gpu">' + sys.gpus + '</td><td class="n">' + yr + '</td><td>' + numCell(rowsA, sel) + '</td><td>' + numCell(rowsB, sel) + "</td>" +
         '<td class="tps-c"><div class="tps-stack">' +
         tpsRow(rowsA[2], 2, sel && ref.model === 2) +
@@ -558,16 +543,20 @@
 
   function summaryHtml(a, b) {
     var sys = M.SYSTEMS[ref.sys];
-    function row(label, r) {
+    function row(label, cls, r, showTwh) {
       var rr = refRow(r);
       var tokDe = r.total >= 1e6 ? "de " : "";
-      return '<div class="sum-row"><span class="sum-k">' + label + "</span>" +
-        "<span><b>" + tokens(r.total) + '</b> <span class="lg">' + tokDe + 'tokens par jour</span><span class="sm">' + tokDe + 'tokens/jour</span></span>' +
-        "<span><b>" + sig3(r.sessions) + '</b> <span class="lg">chats et agents à la fois</span><span class="sm">sessions</span></span>' +
-        "<span><b>" + countText(rr) + "</b> " + unitWord(sys, rr) + "</span></div>";
+      var pow = !rr.totalMW ? "Non mesuré" :
+        (rr.totalMW[1] >= 100 ? range(rr.totalMW, gw) : range(rr.totalMW, mw) + " MW") +
+        (showTwh ? " (" + ctxRange(ctxPair(rr), "twhYear", twh) + " TWh/an)" : "");
+      var hw = rr.hardware ? range(rr.hardware, usd) : "Non mesuré";
+      return '<div class="float-row ' + cls + '"><span class="sum-k">' + label + "</span>" +
+        "<span><b>" + tokens(r.total) + "</b> " + tokDe + "tok./jour</span>" +
+        "<span><b>" + countText(rr) + "</b> " + unitWord(sys, rr) + "</span>" +
+        "<span><b>" + pow + "</b></span>" +
+        "<span><b>" + hw + "</b></span></div>";
     }
-    return row("Aujourd'hui", a) + row("2030", b) +
-      '<div class="sum-ref">' + esc(sys.label) + ", " + esc(M.MODELS[ref.model].label) + "</div>";
+    return row("Aujourd'hui", "is-today", a, false) + row("2030", "is-2030", b, true);
   }
 
   // ---- Power and cost for the reference ----------------------------------
@@ -785,6 +774,8 @@
       { title: "Électricité par an", f: function (r) { return r.elecYear ? range(r.elecYear, chf) : "Non mesuré"; } }
     ], false));
     setHtml("summary", summaryHtml(a, b));
+    setText("float-ref", M.SYSTEMS[ref.sys].label + ", " + M.MODELS[ref.model].label);
+    if (ready && typeof flashFloat === "function") flashFloat();
     syncResets();
     alignPairs();
   }
@@ -816,12 +807,8 @@
 
   var SHARES = ["shareChat", "shareAgent", "sharePower"];
 
-  function readField(sc, field) {
-    return field.indexOf("co-") === 0 ? state[sc].coShare[field.slice(3)] : state[sc][field];
-  }
-  function defaultField(sc, field) {
-    return field.indexOf("co-") === 0 ? DEFAULTS[sc].coShare[field.slice(3)] : DEFAULTS[sc][field];
-  }
+  function readField(sc, field) { return state[sc][field]; }
+  function defaultField(sc, field) { return DEFAULTS[sc][field]; }
   function syncResets() {
     if (typeof document.querySelectorAll !== "function") return;
     var btns = document.querySelectorAll("button.ctl-reset"), i, b, sc, f;
@@ -847,14 +834,7 @@
 
   function onInput(e) {
     var t = e.target;
-    if (!t) return;
-    if (t.id === "ref-system" || t.id === "ref-model") {
-      if (t.id === "ref-system") ref.sys = pick(t.value, M.SYSTEMS.length);
-      else ref.model = pick(t.value, M.MODELS.length);
-      update();
-      return;
-    }
-    if (!t.dataset || !t.dataset.field) return;
+    if (!t || !t.dataset || !t.dataset.field) return;
     var sc = t.dataset.scenario, field = t.dataset.field, s = state[sc];
     if (!s) return;
     var v = parseInput(t);
@@ -865,8 +845,6 @@
       SHARES.forEach(function (k) { if (k !== field) others += s[k]; });
       v = Math.min(v, Math.max(0, Math.round((100 - others) * 1000) / 1000));
       s[field] = v;
-    } else if (field.indexOf("co-") === 0) {
-      s.coShare[field.slice(3)] = Math.min(v, 100);
     } else {
       s[field] = v;
       if (field === "overhead") state.future.overhead = v;
@@ -891,9 +869,6 @@
     if (modelBtn) {
       ref.model = pick(modelBtn.dataset.pickModelBtn, M.MODELS.length);
       if (!M.tputAt(M.SYSTEMS[ref.sys], M.MODELS[ref.model].key, speed).tps) ref.sys = 0;
-      var rs0 = document.getElementById("ref-system"), rm0 = document.getElementById("ref-model");
-      if (rs0) rs0.value = String(ref.sys);
-      if (rm0) rm0.value = String(ref.model);
       update();
       return;
     }
@@ -901,9 +876,6 @@
     if (pickRow) {
       ref.sys = pick(pickRow.dataset.pickSys, M.SYSTEMS.length);
       ref.model = pick(pickRow.dataset.pickModel, M.MODELS.length);
-      var rs = document.getElementById("ref-system"), rm = document.getElementById("ref-model");
-      if (rs) rs.value = String(ref.sys);
-      if (rm) rm.value = String(ref.model);
       update();
       return;
     }
@@ -920,8 +892,6 @@
           var oth = 0;
           SHARES.forEach(function (k) { if (k !== rfield) oth += state[rsc][k]; });
           state[rsc][rfield] = Math.min(dv, Math.max(0, Math.round((100 - oth) * 1000) / 1000));
-        } else if (rfield.indexOf("co-") === 0) {
-          state[rsc].coShare[rfield.slice(3)] = dv;
         } else {
           state[rsc][rfield] = dv;
           if (rfield === "overhead") state.future.overhead = dv;
@@ -1024,6 +994,46 @@
     }
   }
 
+  var ready = false;
+  var flashFloat = null;
+
+  function initFloatBar() {
+    var bar = document.getElementById("float-bar");
+    var toggle = document.getElementById("float-toggle");
+    var startEl = document.getElementById("people");
+    var endEl = document.getElementById("conclusion");
+    if (!bar || typeof window.addEventListener !== "function") return;
+
+    var flashTimer = null;
+    flashFloat = function () {
+      if (bar.hidden) return;
+      bar.classList.remove("is-flash");
+      void bar.offsetWidth;
+      bar.classList.add("is-flash");
+      clearTimeout(flashTimer);
+      flashTimer = setTimeout(function () { bar.classList.remove("is-flash"); }, 400);
+    };
+
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        var min = bar.classList.toggle("is-min");
+        toggle.textContent = min ? "Totaux en direct" : "Masquer";
+        toggle.setAttribute("aria-expanded", min ? "false" : "true");
+      });
+    }
+
+    function checkScroll() {
+      if (!startEl || !startEl.getBoundingClientRect) return;
+      var vh = window.innerHeight || 800;
+      var pastStart = startEl.getBoundingClientRect().top < vh * 0.72;
+      var atEnd = endEl && endEl.getBoundingClientRect && endEl.getBoundingClientRect().top < vh * 0.78;
+      bar.hidden = !(pastStart && !atEnd);
+    }
+    window.addEventListener("scroll", checkScroll, { passive: true });
+    window.addEventListener("resize", checkScroll, { passive: true });
+    checkScroll();
+  }
+
   function init() {
     SCENARIOS.forEach(function (sc) { renderControls(sc.key); });
     setHtml("facts", factsHtml());
@@ -1045,12 +1055,14 @@
     app.addEventListener("click", onClick);
     app.addEventListener("toggle", alignPairs, true);
     initCitePopover(app);
+    initFloatBar();
     if (typeof window.addEventListener === "function") {
       window.addEventListener("resize", alignPairs);
       window.addEventListener("load", alignPairs);
       window.addEventListener("pageshow", alignPairs);
     }
     update();
+    ready = true;
     // Align again once layout and fonts have settled, and whenever a column
     // changes size.
     if (typeof window.requestAnimationFrame === "function") window.requestAnimationFrame(alignPairs);

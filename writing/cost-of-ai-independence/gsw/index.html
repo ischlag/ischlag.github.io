@@ -6,7 +6,7 @@ noindex: true
 sitemap: false
 description: E interaktivi Schätzig vo Hardware, Strom und Kapital, wo d Schwiiz bruucht, zum ihre eigene KI-Bedarf z decke, hüt und 2030.
 ---
-<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=25" | relative_url }}">
+<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=26" | relative_url }}">
 <div id="ti-article">
 
   <header class="hero">
@@ -38,6 +38,26 @@ description: E interaktivi Schätzig vo Hardware, Strom und Kapital, wo d Schwii
           <p>Was wär allei defür nötig, de Schwiizer Bedarf z decke? Füf US-Technologiekonzärn allei sind uf Kurs, 2026 über 800 Milliarde Dollar uszgäh, vor allem für KI-Infrastruktur&nbsp;<a class="cite" href="#ref-4">[4]</a>, aber die Summe sind uf en Wältmärt usgleit. Für d Schwiiz liit de Bedarf wiit drunder, wachst under de Standardannahme une aber bis 2030 rund 40-fach und erreicht Hunderti Megawatt und Milliarde Dollar.</p>
           <p>Die Schätzig schaffet sich vo Grund uf dure, näbenenand für <strong>hüt</strong> und <strong>2030</strong>: vom tägliche Token-Verbruuch vo Erwerbstätige und autonome Agente bis zu Spitze-Hardware, Strom und Chöschte. Si deckt nur d Infrastruktur ab: Si nimmt aa, dass mer d Chips cha chaufe und leischtigsfähigi Modell verfüegbar sind, wo druf laufed, nöd wer si herstellt oder trainiert. Ich wähle d Schwiiz, wil ich da schaffe und di nationale Statistike gründlich und öffentlich sind, aber di gliich Methode laat sich uf jedes Land aawände. D Standardwärt sind fundierti Schätzige. Passed Si si une aa, zum d Resultat live z aktualisiere und Ihri eigeni Schlussfolgerig z zieh.</p>
         </div>
+        <div class="tldr-box" id="intro-tldr">
+          <p class="tldr-k">Fazit vorab (Standardannahme 2030)</p>
+          <p class="tldr-p">Zum de gschätzti Schwiizer Bedarf im Jahr 2030 mit em ene führende Open-Weight-Modell (<strong>Kimi K3.1 Pro</strong> uf <strong>Vera Rubin NVL72</strong>-Racks) z decke, bruuchts rund <strong>0.30 GW und 2.6 TWh pro Jahr</strong> (nah am Verbruuch vo de Stadt Züri oder fascht em ene Chärnchraftwärchsblock i Beznau) sowie <strong>$8.3 Mrd. bis $10.7 Mrd.</strong> für d Räche-Racks (rund zwei Drittel vom Gotthard-Basistunnel). Chliineri Modell sänked die Zahle düütlich; <a href="#conclusion">lueg im Fazit</a> für di wichtigschte Vorbehält.</p>
+        </div>
+        <nav class="flow-map" aria-label="Modellübersicht">
+          <p class="flow-h">So funktioniert s Sächs-Schritt-Modell</p>
+          <ol class="flow-steps">
+            <li><a href="#people"><span class="flow-n">1. Mänsche</span><span class="flow-d">KI-Gruppe am Arbetsplatz</span></a></li>
+            <li class="flow-op" aria-hidden="true">+</li>
+            <li><a href="#agents"><span class="flow-n">2. Agente</span><span class="flow-d">Autonomi 24/7-Arbet</span></a></li>
+            <li class="flow-op" aria-hidden="true">&rarr;</li>
+            <li><a href="#day"><span class="flow-n">3. Spitzebedarf</span><span class="flow-d">Tages- &amp; Spitze-Tok/s</span></a></li>
+            <li class="flow-op" aria-hidden="true">&rarr;</li>
+            <li><a href="#machines"><span class="flow-n">4. Maschine</span><span class="flow-d">System &amp; Modellgrössi</span></a></li>
+            <li class="flow-op" aria-hidden="true">&rarr;</li>
+            <li><a href="#power"><span class="flow-n">5. Strom</span><span class="flow-d">MW &amp; jährlechi TWh</span></a></li>
+            <li class="flow-op" aria-hidden="true">&rarr;</li>
+            <li><a href="#cost"><span class="flow-n">6. Chöschte</span><span class="flow-d">Hardware, Strom &amp; $/Mio.</span></a></li>
+          </ol>
+        </nav>
         <noscript><p class="note">Die Siite bruucht JavaScript für d Regler, Diagramm und Tabälle.</p></noscript>
       </div>
     </section>
@@ -307,9 +327,22 @@ description: E interaktivi Schätzig vo Hardware, Strom und Kapital, wo d Schwii
   </div>
 
 
+  <aside class="float-bar" id="float-bar" aria-label="Aktuelli Schätzig" hidden>
+    <div class="float-inner">
+      <div id="summary" class="float-body" aria-live="polite"></div>
+      <div class="float-side">
+        <span class="float-ref" id="float-ref"></span>
+        <span class="float-actions">
+          <a class="float-jump" href="#conclusion">Fazit</a>
+          <button type="button" class="float-toggle" id="float-toggle" aria-expanded="true">Usblände</button>
+        </span>
+      </div>
+    </div>
+  </aside>
+
   <footer class="foot">
     <div class="wrap"><p>Alli Zahle sind Schätzige. Dezämber 2026. <a href="{{ "/writing/" | relative_url }}">&larr; Alli Biiträg</a></p></div>
   </footer>
 </div>
 <script src="{{ "/assets/cost-of-ai-independence/model.js?v=24" | relative_url }}"></script>
-<script src="{{ "/assets/cost-of-ai-independence/app-gsw.js?v=27" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/app-gsw.js?v=28" | relative_url }}"></script>

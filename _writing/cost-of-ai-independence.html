@@ -7,7 +7,7 @@ draft: true
 noindex: true
 sitemap: false
 ---
-<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=25" | relative_url }}">
+<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=26" | relative_url }}">
 <div id="ti-article">
 
   <header class="hero">
@@ -38,6 +38,26 @@ sitemap: false
           <p>What would it take just to serve Swiss demand? Five US tech firms alone are on track to spend over $800 billion in 2026, mostly on AI infrastructure&nbsp;<a class="cite" href="#ref-4">[4]</a>, but those sums are sized for a global market. For Switzerland, the requirement is far smaller, yet under the defaults below it grows roughly 40-fold by 2030, reaching hundreds of megawatts and billions of dollars.</p>
           <p>This estimate works from the ground up, side by side for <strong>today</strong> and <strong>2030</strong>: from daily token use by workers and autonomous agents, to peak hardware, electricity, and cost. It covers infrastructure only: it assumes the chips can be bought and capable models are available to run on them, not who builds or trains either. I use Switzerland because it is where I operate and its national statistics are thorough and public, though the same method applies to any country. The defaults are educated guesses. Change them below to update the results live and draw your own conclusion.</p>
         </div>
+        <div class="tldr-box" id="intro-tldr">
+          <p class="tldr-k">Bottom line (2030 defaults)</p>
+          <p class="tldr-p">Serving Switzerland's projected 2030 demand with a frontier open model (<strong>Kimi K3.1 Pro</strong> on <strong>Vera Rubin NVL72</strong> racks) takes about <strong>0.30 GW and 2.6 TWh a year</strong> (close to the City of Zurich or almost one Beznau nuclear unit) and <strong>$8.3B to $10.7B</strong> in compute racks (about two-thirds of the Gotthard Base Tunnel). Smaller models cut these figures sharply; <a href="#conclusion">see the conclusion</a> for the main caveats.</p>
+        </div>
+        <nav class="flow-map" aria-label="Model overview">
+          <p class="flow-h">How the six-step model works</p>
+          <ol class="flow-steps">
+            <li><a href="#people"><span class="flow-n">1. People</span><span class="flow-d">Workforce AI tiers</span></a></li>
+            <li class="flow-op" aria-hidden="true">+</li>
+            <li><a href="#agents"><span class="flow-n">2. Agents</span><span class="flow-d">Autonomous 24/7 work</span></a></li>
+            <li class="flow-op" aria-hidden="true">&rarr;</li>
+            <li><a href="#day"><span class="flow-n">3. Peak demand</span><span class="flow-d">Daily &amp; working-hour tok/s</span></a></li>
+            <li class="flow-op" aria-hidden="true">&rarr;</li>
+            <li><a href="#machines"><span class="flow-n">4. Machines</span><span class="flow-d">Systems &amp; model size</span></a></li>
+            <li class="flow-op" aria-hidden="true">&rarr;</li>
+            <li><a href="#power"><span class="flow-n">5. Power</span><span class="flow-d">MW &amp; annual TWh</span></a></li>
+            <li class="flow-op" aria-hidden="true">&rarr;</li>
+            <li><a href="#cost"><span class="flow-n">6. Cost</span><span class="flow-d">Capex, power &amp; $/M</span></a></li>
+          </ol>
+        </nav>
         <noscript><p class="note">This page needs JavaScript for the controls, charts, and tables.</p></noscript>
       </div>
     </section>
@@ -307,9 +327,22 @@ sitemap: false
   </div>
 
   
+  <aside class="float-bar" id="float-bar" aria-label="Live estimate" hidden>
+    <div class="float-inner">
+      <div id="summary" class="float-body" aria-live="polite"></div>
+      <div class="float-side">
+        <span class="float-ref" id="float-ref"></span>
+        <span class="float-actions">
+          <a class="float-jump" href="#conclusion">Summary</a>
+          <button type="button" class="float-toggle" id="float-toggle" aria-expanded="true">Hide</button>
+        </span>
+      </div>
+    </div>
+  </aside>
+
   <footer class="foot">
     <div class="wrap"><p>All figures are estimates. December 2026. <a href="{{ "/writing/" | relative_url }}">&larr; All writing</a></p></div>
   </footer>
 </div>
 <script src="{{ "/assets/cost-of-ai-independence/model.js?v=24" | relative_url }}"></script>
-<script src="{{ "/assets/cost-of-ai-independence/app.js?v=26" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/app.js?v=27" | relative_url }}"></script>

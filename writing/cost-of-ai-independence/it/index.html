@@ -6,7 +6,7 @@ noindex: true
 sitemap: false
 description: Una stima interattiva dell'hardware, dell'elettricità e del capitale di cui la Svizzera ha bisogno per soddisfare la propria domanda di IA, oggi e nel 2030.
 ---
-<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=25" | relative_url }}">
+<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=26" | relative_url }}">
 <div id="ti-article">
 
   <header class="hero">
@@ -38,6 +38,26 @@ description: Una stima interattiva dell'hardware, dell'elettricità e del capita
           <p>Cosa servirebbe anche solo per coprire la domanda svizzera? Cinque aziende tecnologiche statunitensi da sole si avviano a spendere oltre 800 miliardi di dollari nel 2026, principalmente in infrastrutture per l'IA&nbsp;<a class="cite" href="#ref-4">[4]</a>, ma quelle cifre sono dimensionate per un mercato globale. Per la Svizzera il fabbisogno è molto inferiore, ma con i valori predefiniti sotto cresce di circa 40 volte entro il 2030, raggiungendo centinaia di megawatt e miliardi di dollari.</p>
           <p>Questa stima procede dal basso verso l'alto, affiancando <strong>oggi</strong> e il <strong>2030</strong>: dal consumo giornaliero di token di lavoratori e agenti autonomi fino all'hardware di picco, all'elettricità e ai costi. Riguarda solo l'infrastruttura: presuppone che i chip possano essere acquistati e che siano disponibili modelli adeguati da eseguire su di essi, non chi produce gli uni o addestra gli altri. Scelgo la Svizzera perché è dove opero e le sue statistiche nazionali sono accurate e pubbliche, ma lo stesso metodo vale per qualsiasi Paese. I valori predefiniti sono stime ragionate. Modificateli qui sotto per aggiornare i risultati in tempo reale e trarre la vostra conclusione.</p>
         </div>
+        <div class="tldr-box" id="intro-tldr">
+          <p class="tldr-k">In sintesi (ipotesi predefinite 2030)</p>
+          <p class="tldr-p">Soddisfare la domanda svizzera prevista per il 2030 con un modello aperto di frontiera (<strong>Kimi K3.1 Pro</strong> su rack <strong>Vera Rubin NVL72</strong>) richiede circa <strong>0,30 GW e 2,6 TWh all'anno</strong> (vicino ai consumi della città di Zurigo o quasi un blocco nucleare di Beznau) e <strong>da 8,3 a 10,7 miliardi di dollari</strong> in rack di calcolo (circa due terzi della galleria di base del San Gottardo). Modelli più piccoli riducono drasticamente queste cifre; <a href="#conclusion">si veda la conclusione</a> per le principali avvertenze.</p>
+        </div>
+        <nav class="flow-map" aria-label="Panoramica del modello">
+          <p class="flow-h">Come funziona il modello in sei passi</p>
+          <ol class="flow-steps">
+            <li><a href="#people"><span class="flow-n">1. Persone</span><span class="flow-d">Fasce IA al lavoro</span></a></li>
+            <li class="flow-op" aria-hidden="true">+</li>
+            <li><a href="#agents"><span class="flow-n">2. Agenti</span><span class="flow-d">Lavoro autonomo 24/7</span></a></li>
+            <li class="flow-op" aria-hidden="true">&rarr;</li>
+            <li><a href="#day"><span class="flow-n">3. Picco</span><span class="flow-d">Token/giorno &amp; tok/s di punta</span></a></li>
+            <li class="flow-op" aria-hidden="true">&rarr;</li>
+            <li><a href="#machines"><span class="flow-n">4. Macchine</span><span class="flow-d">Sistemi &amp; taglia del modello</span></a></li>
+            <li class="flow-op" aria-hidden="true">&rarr;</li>
+            <li><a href="#power"><span class="flow-n">5. Energia</span><span class="flow-d">MW &amp; TWh annui</span></a></li>
+            <li class="flow-op" aria-hidden="true">&rarr;</li>
+            <li><a href="#cost"><span class="flow-n">6. Costi</span><span class="flow-d">Hardware, corrente &amp; $/M</span></a></li>
+          </ol>
+        </nav>
         <noscript><p class="note">Questa pagina richiede JavaScript per i controlli, i grafici e le tabelle.</p></noscript>
       </div>
     </section>
@@ -307,9 +327,22 @@ description: Una stima interattiva dell'hardware, dell'elettricità e del capita
   </div>
 
   
+  <aside class="float-bar" id="float-bar" aria-label="Stima in diretta" hidden>
+    <div class="float-inner">
+      <div id="summary" class="float-body" aria-live="polite"></div>
+      <div class="float-side">
+        <span class="float-ref" id="float-ref"></span>
+        <span class="float-actions">
+          <a class="float-jump" href="#conclusion">Sintesi</a>
+          <button type="button" class="float-toggle" id="float-toggle" aria-expanded="true">Nascondi</button>
+        </span>
+      </div>
+    </div>
+  </aside>
+
   <footer class="foot">
     <div class="wrap"><p>Tutte le cifre sono stime. Dicembre 2026. <a href="{{ "/writing/" | relative_url }}">&larr; Tutti gli articoli</a></p></div>
   </footer>
 </div>
 <script src="{{ "/assets/cost-of-ai-independence/model.js?v=24" | relative_url }}"></script>
-<script src="{{ "/assets/cost-of-ai-independence/app-it.js?v=27" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/app-it.js?v=28" | relative_url }}"></script>
