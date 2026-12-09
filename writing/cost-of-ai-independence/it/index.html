@@ -205,12 +205,12 @@ description: Una stima dell'hardware, dell'energia e del capitale di cui la Sviz
       <div class="wrap">
         <h2>Conclusione</h2>
         <div class="prose">
-          <p>Questi numeri sono valori di riferimento approssimativi basati su ipotesi di utilizzo incerte. I picchi di traffico reali, la capacità di riserva, gli edifici, la rete, l'archiviazione e la sostituzione dell'hardware ogni 3-5 anni farebbero salire il costo reale. D'altra parte, chip più nuovi entro il 2030 e un minore assorbimento di potenza di notte ridurrebbero il consumo energetico. Inoltre il calcolo riguarda solo l'inferenza (serving), non l'addestramento dei modelli&nbsp;<a class="cite" href="#ref-3">[3]</a>.</p>
           <div id="conclusion-chart" class="out"></div>
           <div id="conclusion-out"></div>
-          <p><strong>L'hardware più recente è molto più efficiente.</strong> Sul modello grande, ciascuna delle ultime due generazioni di rack ha circa raddoppiato i token in uscita per kWh (vedi l'<a href="#appendix">appendice</a>). Questa tendenza è rimasta costante e probabilmente continuerà.</p>
-          <p><strong>Modelli e algoritmi migliori possono contare altrettanto.</strong> Sullo stesso rack Vera Rubin, il modello piccolo produce circa 40 volte più token per kWh rispetto a quello grande, e il passaggio da Kimi K3 a Kimi K3.1 Pro con un software di inferenza più recente ha aumentato il throughput del 70%-100%. I recenti rilasci del settore su scaling e architettura dei modelli mostrano che il progresso algoritmico è ancora rapido: modelli più sparsi, attenzione migliore, precisione a 4 bit e decodifica più veloce riducono tutti l'hardware necessario&nbsp;<a class="cite" href="#ref-18">[18]</a>. Un limite del nostro approccio è presupporre che un solo modello soddisfi tutta la domanda. In pratica, modelli più piccoli ed economici potrebbero gestire gran parte del traffico quotidiano, riservando i modelli grandi e costosi ai compiti più difficili, ed è possibile che anche i modelli più piccoli diventino abbastanza bravi per la maggior parte del lavoro. Come evolverà questo equilibrio è al momento difficile da dire.</p>
-          <p><strong>I chip specializzati potrebbero cambiare il quadro.</strong> Aziende come Cerebras, Etched e Taalas costruiscono chip dedicati esclusivamente all'inferenza dei modelli&nbsp;<a class="cite" href="#ref-27">[27]</a>, e NVIDIA ha acquisito in licenza la tecnologia di Groq nel 2025 per i propri rack. Dichiarano guadagni di dieci volte o più rispetto agli acceleratori generici, sebbene non siano ancora disponibili misurazioni indipendenti sullo stesso benchmark.</p>
+        </div>
+        <div class="why-data" hidden>
+          <span id="cite-train">&nbsp;<a class="cite" href="#ref-3">[3]</a></span>
+          <span id="cite-asic">&nbsp;<a class="cite" href="#ref-27">[27]</a></span>
         </div>
       </div>
     </section>
@@ -307,5 +307,5 @@ description: Una stima dell'hardware, dell'energia e del capitale di cui la Sviz
     <div class="wrap"><p>Tutte le cifre sono stime. Dicembre 2026. <a href="{{ "/writing/" | relative_url }}">&larr; Tutti gli articoli</a></p></div>
   </footer>
 </div>
-<script src="{{ "/assets/cost-of-ai-independence/model.js?v=20" | relative_url }}"></script>
-<script src="{{ "/assets/cost-of-ai-independence/app-it.js?v=20" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/model.js?v=21" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/app-it.js?v=21" | relative_url }}"></script>

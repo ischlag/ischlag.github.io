@@ -628,9 +628,9 @@
     return h + "</tbody></table></div>";
   }
 
-  // Simple Today vs 2030 comparison plot for the conclusion (power in GW,
-  // annual energy/electricity, and hardware cost) with Swiss references,
-  // following the selected system and model.
+  // Compact 3-panel Today vs 2030 comparison plot for the conclusion (monthly
+  // tokens, combined power + annual electricity, and hardware cost) with Swiss
+  // references, following the selected system and model.
   function conclusionChartHtml(a, b) {
     var S = M.SWISS;
     var sys = M.SYSTEMS[ref.sys], mod = M.MODELS[ref.model];
@@ -640,8 +640,7 @@
     }
     var ca = ctxPair(ra), cb = ctxPair(rb);
     var tMax = Math.max(a.monthDemand, b.monthDemand, S.swissSpeechMonthTokens, S.allBooksTokens);
-    var pMax = Math.max(ra.totalMW[1], rb.totalMW[1], S.beznauUnitMW);
-    var eMax = Math.max(ca[1].twhYear, cb[1].twhYear, S.zurichTWh, S.railwaysTWh);
+    var eMax = Math.max(ca[1].twhYear, cb[1].twhYear, S.zurichTWh, S.beznauUnitTWh);
     var hMax = Math.max(ra.hardware[1], rb.hardware[1], S.gotthardUSD);
     function books(tok) {
       var n = tok / 1e5;
@@ -659,18 +658,12 @@
         { label: "Gsamti Schwiizer Sprach, 1 Monet" + cite("speech"), value: S.swissSpeechMonthTokens, text: "rund " + tokens(S.swissSpeechMonthTokens) + " (" + speechHours(S.swissSpeechMonthTokens) + ")", cls: "b-fix" },
         { label: "Alli je veröffentlichte Büecher" + cite("speech"), value: S.allBooksTokens, text: "rund " + tokens(S.allBooksTokens) + " (130 Mio. Büecher)", cls: "b-fix" }
       ], tMax, "short") +
-      '<p class="viz-l">Benötigti Leischtig, i GW (mit Chüehligszueschlag)</p>' +
+      '<p class="viz-l">Leischtig und jährliche Strombedarf (24/7 Volllascht, mit Chüehlig und jährliche Chöschte)</p>' +
       bars([
-        { label: "Hüt", value: ra.totalMW, text: range(ra.totalMW, gw) + " (" + range(ra.totalMW, mw) + " MW)", cls: "b-today" },
-        { label: "2030", value: rb.totalMW, text: range(rb.totalMW, gw) + " (" + range(rb.totalMW, mw) + " MW)", cls: "b-future" },
-        { label: "En Chärnchraftwärchsblock Beznau" + cite("bfe"), value: S.beznauUnitMW, text: gw(S.beznauUnitMW) + " (" + int(S.beznauUnitMW) + " MW)", cls: "b-fix" }
-      ], pMax, "short") +
-      '<p class="viz-l">Strom pro Jahr, i TWh (24/7 Volllascht, mit jährliche Chöschte)</p>' +
-      bars([
-        { label: "Hüt", value: [ca[0].twhYear, ca[1].twhYear], text: ctxRange(ca, "twhYear", twh) + " TWh (" + range(ra.elecYear, chf) + " / Jahr)", cls: "b-today" },
-        { label: "2030", value: [cb[0].twhYear, cb[1].twhYear], text: ctxRange(cb, "twhYear", twh) + " TWh (" + range(rb.elecYear, chf) + " / Jahr)", cls: "b-future" },
+        { label: "Hüt", value: [ca[0].twhYear, ca[1].twhYear], text: range(ra.totalMW, gw) + ", " + ctxRange(ca, "twhYear", twh) + " TWh (" + range(ra.elecYear, chf) + " / Jahr)", cls: "b-today" },
+        { label: "2030", value: [cb[0].twhYear, cb[1].twhYear], text: range(rb.totalMW, gw) + ", " + ctxRange(cb, "twhYear", twh) + " TWh (" + range(rb.elecYear, chf) + " / Jahr)", cls: "b-future" },
         { label: "Stadt Züri, 2024" + cite("zurich"), value: S.zurichTWh, text: "rund " + twh(S.zurichTWh) + " TWh", cls: "b-fix" },
-        { label: "Alli Schwiizer Bahne, 2025" + cite("bfe"), value: S.railwaysTWh, text: twh(S.railwaysTWh) + " TWh", cls: "b-fix" }
+        { label: "En Chärnchraftwärchsblock Beznau" + cite("bfe"), value: S.beznauUnitTWh, text: gw(S.beznauUnitMW) + ", " + twh(S.beznauUnitTWh) + " TWh", cls: "b-fix" }
       ], eMax, "short") +
       '<p class="viz-l">Hardware-Chaufchöschte, i USD (nur ' + unitName(sys.unit, true) + ")</p>" +
       bars([
@@ -685,32 +678,25 @@
   function conclusionHtml(a, b) {
     var sys = M.SYSTEMS[ref.sys], mod = M.MODELS[ref.model];
     var ra = refRow(a), rb = refRow(b);
-    var firstPara;
+    var lead;
     if (!ra.totalMW || !rb.totalMW) {
-      firstPara = "<p><strong>Was es brucht, zum de Schwiizer Bedarf z decke.</strong> " + esc(sys.label) + " " + unitName(sys.unit, true) + " für es Modell vo de Grössi vo " + esc(mod.label) +
-        ' sind uf InferenceX nöd gmässe worde. Wäled Si i <a href="#machines">Schritt 4</a> es anders System oder Modell, zum da d Hardware- und Energiezahle z gseh.</p>';
+      lead = "<p><strong>De Schwiizer Bedarf z decke, isch uf nationaler Ebeni i Riichwiiti.</strong> " + esc(sys.label) + " " + unitName(sys.unit, true) + " für es Modell vo de Grössi vo " + esc(mod.label) +
+        ' sind uf InferenceX nöd gmässe worde; wäled Si i <a href="#machines">Schritt 4</a> es anders System oder Modell, zum da di aktuelle Hardware- und Energiezahle z gseh.</p>';
     } else {
-      var cb = M.context(rb.totalMW[1]);
+      var cb = ctxPair(rb);
       function units(r) { return "rund " + range(r.systems, sig3) + " " + unitName(sys.unit, !(r.systems[1] === 1)); }
       function span(pair, f) { var x = f(pair[0]), y = f(pair[1]); return x === y ? "rund " + x : "zwüsched rund " + x + " und " + y; }
-      var zurichPhrase = cb.ofZurich < 0.9995
-        ? pct(cb.ofZurich) + " vom Stromverbruuch vo de Stadt Züri"
-        : mult(cb.ofZurich) + " so vil wie de Stromverbruuch vo de Stadt Züri";
-      var beznauPhrase = cb.ofBeznauUnit < 0.9995
-        ? pct(cb.ofBeznauUnit) + " vom ene Chärnchraftwärchsblock Beznau"
-        : mult(cb.ofBeznauUnit) + " so vil wie en Chärnchraftwärchsblock Beznau";
-      firstPara = "<p><strong>Was es brucht, zum de Schwiizer Bedarf z decke.</strong> Zum 2030 i de Schwiiz es Modell vo de Grössi vo " + esc(mod.label) + " uf " + esc(sys.label) + " " + unitName(sys.unit, true) + " z betriibe, brüüchti s Land " +
-        units(rb) + " (" + range(rb.totalMW, gw) + " mit Chüehlig, gegenüber " + units(ra) + " und " + range(ra.totalMW, mw) + " MW hüt). " +
-        "Bi ganzjähriger Volllascht verbruucht das rund " + twh(cb.twhYear) + " TWh Strom, öppe " + zurichPhrase + " (und " + beznauPhrase + "). D " + unitName(sys.unit, true) + " allei choschted 2030 " +
-        span(rb.hardware, usd) + " (gegenüber " + span(ra.hardware, usd) + " hüt), plus " + range(rb.elecYear, chf) + " pro Jahr für Strom bi Volllascht. Das deckt allei de Schwiizer Bedarf; Kapazitäte drüber use (oder z Nacht is Usland verchaufti Resärve) mached d Schwiiz zum ene Netto-Token-Exporteur.</p>";
+      lead = "<p><strong>De Schwiizer Bedarf z decke, isch uf nationaler Ebeni i Riichwiiti.</strong> Under däne Annahme bruuchts 2030 für es Modell vo de Grössi vo " + esc(mod.label) + " uf " + esc(sys.label) + " " + unitName(sys.unit, true) + " " +
+        units(rb) + " (" + range(rb.totalMW, gw) + " und " + ctxRange(cb, "twhYear", twh) + " TWh pro Jahr bi Volllascht), was allei für d Hardware " +
+        span(rb.hardware, usd) + " choschtet, plus " + range(rb.elecYear, chf) + " pro Jahr für Strom (gegenüber " + units(ra) + " und " + span(ra.hardware, usd) + " hüt). " +
+        "Das sind beträchtlichi nationali Infrastrukturgrössene, vergliichbar mit em ene grosse Verchehrsprojäkt oder em ene Chärnchraftwärchsblock, aber wiit chliiner als di Hunderte Milliarde, wo globali Hyperscaler jedes Jahr investiered.</p>";
     }
-    return firstPara +
-      "<p><strong>Tokens pro Monet und ihre Wärt.</strong> Under däne Annahme verbruucht d Schwiiz hüt rund " + tokens(a.monthDemand) + " Usgab-Tokens pro Monet und 2030 rund " +
-      tokens(b.monthDemand) + ". Laat mer di gliich Hardware 30 Täg lang rund um d Uhr laufe, chönnti si hüt bis zu " + tokens(a.monthCapacity) + " Tokens pro Monet erzüge und 2030 bis zu " +
-      tokens(b.monthCapacity) + ". Wie vil die Tokens wärt sind, laat sich chuum schätze, wil das devo abhängt, weli Arbet si leischted, wie sich d Token-Priise entwickled und wie vil vo dere Wärtschöpfig i de Schwiiz bliibt.</p>" +
-      "<p><strong>Freii Kapazität i de Nacht.</strong> Wil d Hardware uf de Schwiizer Arbetstag usgleit isch, wird hüt im Schnitt nur rund " +
-      pct(a.utilisation) + " devo bruucht und 2030 " + pct(b.utilisation) + ". Di übrige " + pct(1 - a.utilisation) + " beziehigswiis " + pct(1 - b.utilisation) +
-      " stönd vor allem am Abig und z Nacht frei. Schwiizer Batch- und Hindergrund-Agentearbet i die Stunde z verlege, isch di eifachschti Nutzig defür. Anderi Ziitzone wie Japan, Südkorea oder Kalifornie z bediene, isch e wiiteri Option, aber höchi Schwiizer Strompriise und Dateschutzregle erschwäred reini Nachtexport.</p>";
+    return lead +
+      '<ul class="plain">' +
+      "<li><strong>Effiziänz druckt d Kurve nach unde, usser d Nachfrag frisst d Gwünn uf.</strong> Uf Hardware vo de letschte Generation würkt di national Grösseornig abschräckend, aber jedi vo de letschte beide Rack-Generatione hät d Usgab-Tokens pro kWh öppe verdopplet (lueg im <a href=\"#appendix\">Aahang</a>), es chliis Modell bruucht bis zu 40-mal weniger Hardware als es grosses, und spezialisierti Inference-Chips vo Firme wie Cerebras, Etched, Taalas und Groq/NVIDIA verspräched wiiteri Sprüng" + cite("asic") + ". I de Praxis sänkts d Rächnig starch, Alltagsverchehr a chliineri Modell z leite und Spitzemodell für schwirigi Ufgabe z resärviere. De Hake isch s Jevons-Paradoxon: Günschtigeri, schnälleri Tokens laded zu intensiverem Reasoning und duurhaft laufende Agente ii, sodass d Nachfrag en Grossteil vo de Effiziänzgwünn wider ufzehre chan.</li>" +
+      "<li><strong>Reali Chöschte, Ernöierigszikle und Netzplanig bliibed entscheidend.</strong> Anders als de Gotthard-Basistunnel veraltet KI-Hardware und mues alli 3 bis 5 Jahr ersetzt wärde. D Rack-Priise obe lönd zuedäm s Modelltraining" + cite("train") + ", Rächezäntrumsgebäud, Netzwärch, Spiicher, Personal und Spitzeresärve usse vor. Strom isch finanziell nöd de gröschti Poschte, aber Hunderte Megawatt zuesätzlich bereitzstelle, während di beide Blöck i Beznau (730 MW) 2032 und 2033 vom Netz gönd, bruucht jahrelangi Netz- und Energieplanig.</li>" +
+      "<li><strong>Freii Nachtkapazität isch d Brugg zum Token-Exporteur.</strong> Wil d Flotte uf de Schwiizer Arbetstag usgleit isch, stönd 2030 z Nacht rund " + pct(1 - b.utilisation) + " devo frei (" + pct(1 - a.utilisation) + " hüt). Wärded die Randstunde mit inländische Batch- und Hindergrund-Agente oder Nutzende i andere Ziitzone gfüllt, sinked d Chöschte pro Token öppe um en Faktor drü und d Schwiiz bewegt sich vom <strong>Token-Importeur</strong> hi zum <strong>Netto-Token-Exporteur</strong>, vorusgsetzt, si bhaltet verlässliche Zuegang zu Spitzechips und konkurränzfähige Modell.</li>" +
+      "</ul>";
   }
 
   // Output tokens per kWh of system power, for the appendix.

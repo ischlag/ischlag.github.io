@@ -205,12 +205,12 @@ sitemap: false
       <div class="wrap">
         <h2>Conclusion</h2>
         <div class="prose">
-          <p>These numbers are rough reference values based on uncertain usage assumptions. Real traffic peaks, spare capacity, buildings, networking, storage, and replacing hardware every 3 to 5 years would push the real cost higher. On the other hand, newer chips by 2030 and lower power draw at night would push energy use down. The calculus also covers serving only, not training models&nbsp;<a class="cite" href="#ref-3">[3]</a>.</p>
           <div id="conclusion-chart" class="out"></div>
           <div id="conclusion-out"></div>
-          <p><strong>Newer hardware is much more efficient.</strong> On the large model, each of the last two rack generations roughly doubled the output tokens per kWh (see the <a href="#appendix">appendix</a>). This trend has held steady and will likely continue.</p>
-          <p><strong>Better models and algorithms can matter just as much.</strong> On the same Vera Rubin rack, the small model produces about 40 times more tokens per kWh than the large one, and moving from Kimi K3 to Kimi K3.1 Pro with newer serving software raised throughput by 70% to 100%. Recent industry releases on model scaling and architecture show that algorithmic progress is still fast: sparser models, better attention, 4-bit precision, and faster decoding all cut the hardware needed&nbsp;<a class="cite" href="#ref-18">[18]</a>. A limitation of our approach is that it assumes one model serves all demand. In practice, smaller, cheaper models may handle most everyday traffic while large, expensive models are reserved for harder tasks, and it is possible that even smaller models will become good enough for most work. How that mix plays out is hard to tell at the moment.</p>
-          <p><strong>Specialised chips may change the picture.</strong> Companies such as Cerebras, Etched, and Taalas build chips only for serving models&nbsp;<a class="cite" href="#ref-27">[27]</a>, and NVIDIA licensed Groq's technology in 2025 for its own racks. They claim gains of ten times or more over general accelerators, though independent measurements on the same benchmark are not yet available.</p>
+        </div>
+        <div class="why-data" hidden>
+          <span id="cite-train">&nbsp;<a class="cite" href="#ref-3">[3]</a></span>
+          <span id="cite-asic">&nbsp;<a class="cite" href="#ref-27">[27]</a></span>
         </div>
       </div>
     </section>
@@ -307,5 +307,5 @@ sitemap: false
     <div class="wrap"><p>All figures are estimates. December 2026. <a href="{{ "/writing/" | relative_url }}">&larr; All writing</a></p></div>
   </footer>
 </div>
-<script src="{{ "/assets/cost-of-ai-independence/model.js?v=20" | relative_url }}"></script>
-<script src="{{ "/assets/cost-of-ai-independence/app.js?v=20" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/model.js?v=21" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/app.js?v=21" | relative_url }}"></script>

@@ -205,12 +205,12 @@ description: Une estimation du matériel, de l'énergie et du capital dont la Su
       <div class="wrap">
         <h2>Conclusion</h2>
         <div class="prose">
-          <p>Ces chiffres sont des ordres de grandeur fondés sur des hypothèses d'utilisation incertaines. Les pics réels de trafic, la capacité de réserve, les bâtiments, le réseau, le stockage et le renouvellement du matériel tous les 3 à 5 ans pousseraient le coût réel à la hausse. À l'inverse, des puces plus récentes d'ici 2030 et une consommation électrique moindre la nuit feraient baisser l'énergie utilisée. Le calcul ne couvre en outre que l'inférence, et non l'entraînement des modèles&nbsp;<a class="cite" href="#ref-3">[3]</a>.</p>
           <div id="conclusion-chart" class="out"></div>
           <div id="conclusion-out"></div>
-          <p><strong>Le matériel plus récent est bien plus efficace.</strong> Sur le grand modèle, chacune des deux dernières générations de racks a grosso modo doublé le nombre de tokens de sortie par kWh (voir l'<a href="#appendix">annexe</a>). Cette tendance est restée régulière et devrait se poursuivre.</p>
-          <p><strong>De meilleurs modèles et algorithmes peuvent compter tout autant.</strong> Sur le même rack Vera Rubin, le petit modèle produit environ 40 fois plus de tokens par kWh que le grand modèle, et le passage de Kimi K3 à Kimi K3.1 Pro avec un logiciel d'inférence plus récent a augmenté le débit de 70 % à 100 %. Les publications récentes du secteur sur le passage à l'échelle et l'architecture des modèles montrent que les progrès algorithmiques restent rapides : modèles plus parcimonieux, meilleure attention, précision 4 bits et décodage plus rapide réduisent tous le matériel nécessaire&nbsp;<a class="cite" href="#ref-18">[18]</a>. Une limite de notre approche est de supposer qu'un seul modèle sert toute la demande. En pratique, des modèles plus petits et moins chers pourraient traiter la majeure partie du trafic courant tandis que les grands modèles coûteux seraient réservés aux tâches plus difficiles, et il est possible que des modèles encore plus petits deviennent suffisants pour la plupart des travaux. La manière dont cette répartition évoluera est difficile à prévoir pour l'instant.</p>
-          <p><strong>Les puces spécialisées pourraient changer la donne.</strong> Des entreprises telles que Cerebras, Etched et Taalas conçoivent des puces dédiées uniquement à l'inférence&nbsp;<a class="cite" href="#ref-27">[27]</a>, et NVIDIA a pris sous licence la technologie de Groq en 2025 pour ses propres racks. Elles revendiquent des gains d'un facteur dix ou plus par rapport aux accélérateurs généralistes, bien que des mesures indépendantes sur le même benchmark ne soient pas encore disponibles.</p>
+        </div>
+        <div class="why-data" hidden>
+          <span id="cite-train">&nbsp;<a class="cite" href="#ref-3">[3]</a></span>
+          <span id="cite-asic">&nbsp;<a class="cite" href="#ref-27">[27]</a></span>
         </div>
       </div>
     </section>
@@ -307,5 +307,5 @@ description: Une estimation du matériel, de l'énergie et du capital dont la Su
     <div class="wrap"><p>Tous les chiffres sont des estimations. Décembre 2026. <a href="{{ "/writing/" | relative_url }}">&larr; Tous les articles</a></p></div>
   </footer>
 </div>
-<script src="{{ "/assets/cost-of-ai-independence/model.js?v=20" | relative_url }}"></script>
-<script src="{{ "/assets/cost-of-ai-independence/app-fr.js?v=20" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/model.js?v=21" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/app-fr.js?v=21" | relative_url }}"></script>

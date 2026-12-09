@@ -205,12 +205,12 @@ description: Eine Schätzung von Hardware, Energie und Kapital, die die Schweiz 
       <div class="wrap">
         <h2>Fazit</h2>
         <div class="prose">
-          <p>Diese Zahlen sind grobe Richtwerte auf Basis unsicherer Nutzungsannahmen. Reale Lastspitzen, Reservekapazität, Gebäude, Netzwerk, Speicher und der Austausch der Hardware alle 3 bis 5 Jahre würden die tatsächlichen Kosten nach oben treiben. Umgekehrt würden neuere Chips bis 2030 und ein geringerer Stromverbrauch in der Nacht den Energiebedarf senken. Zudem deckt die Rechnung nur den Betrieb (Inference) ab, nicht das Training von Modellen&nbsp;<a class="cite" href="#ref-3">[3]</a>.</p>
           <div id="conclusion-chart" class="out"></div>
           <div id="conclusion-out"></div>
-          <p><strong>Neuere Hardware ist deutlich effizienter.</strong> Beim grossen Modell hat jede der letzten beiden Rack-Generationen die Ausgabe-Tokens pro kWh ungefähr verdoppelt (siehe <a href="#appendix">Anhang</a>). Dieser Trend war stabil und dürfte anhalten.</p>
-          <p><strong>Bessere Modelle und Algorithmen können genauso viel ausmachen.</strong> Auf demselben Vera-Rubin-Rack erzeugt das kleine Modell rund 40-mal mehr Tokens pro kWh als das grosse, und der Wechsel von Kimi K3 zu Kimi K3.1 Pro mit neuerer Serving-Software steigerte den Durchsatz um 70% bis 100%. Jüngste Veröffentlichungen aus der Industrie zu Modellskalierung und Architektur zeigen, dass der algorithmische Fortschritt weiter schnell bleibt: dünner besetzte Modelle, bessere Attention-Mechanismen, 4-Bit-Präzision und schnelleres Dekodieren senken allesamt den Hardwarebedarf&nbsp;<a class="cite" href="#ref-18">[18]</a>. Eine Einschränkung unseres Ansatzes ist die Annahme, dass ein einziges Modell die gesamte Nachfrage bedient. In der Praxis dürften kleinere, günstigere Modelle den Grossteil des Alltagsverkehrs übernehmen, während grosse, teure Modelle für schwierigere Aufgaben reserviert bleiben, und es ist möglich, dass noch kleinere Modelle für die meisten Arbeiten gut genug werden. Wie sich dieser Mix entwickelt, lässt sich derzeit schwer sagen.</p>
-          <p><strong>Spezialisierte Chips könnten das Bild verändern.</strong> Unternehmen wie Cerebras, Etched und Taalas bauen Chips ausschliesslich für den Betrieb von Modellen&nbsp;<a class="cite" href="#ref-27">[27]</a>, und NVIDIA hat 2025 Groqs Technologie für eigene Racks lizenziert. Sie beanspruchen Effizienzgewinne um das Zehnfache oder mehr gegenüber allgemeinen Beschleunigern, auch wenn unabhängige Messungen auf demselben Benchmark noch ausstehen.</p>
+        </div>
+        <div class="why-data" hidden>
+          <span id="cite-train">&nbsp;<a class="cite" href="#ref-3">[3]</a></span>
+          <span id="cite-asic">&nbsp;<a class="cite" href="#ref-27">[27]</a></span>
         </div>
       </div>
     </section>
@@ -307,5 +307,5 @@ description: Eine Schätzung von Hardware, Energie und Kapital, die die Schweiz 
     <div class="wrap"><p>Alle Zahlen sind Schätzungen. Dezember 2026. <a href="{{ "/writing/" | relative_url }}">&larr; Alle Beiträge</a></p></div>
   </footer>
 </div>
-<script src="{{ "/assets/cost-of-ai-independence/model.js?v=20" | relative_url }}"></script>
-<script src="{{ "/assets/cost-of-ai-independence/app-de.js?v=20" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/model.js?v=21" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/app-de.js?v=21" | relative_url }}"></script>
