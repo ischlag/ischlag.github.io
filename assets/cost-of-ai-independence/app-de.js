@@ -632,75 +632,68 @@
     return h + "</tbody></table></div>";
   }
 
-  // Compact 3-panel Today vs 2030 comparison plot for the conclusion (monthly
-  // tokens, combined power + annual electricity, and hardware cost) with Swiss
-  // references, following the selected system and model.
+  // Lead verdict paragraph for the conclusion, following the step 4 selection.
+  function conclusionLeadHtml(a, b) {
+    var sys = M.SYSTEMS[ref.sys], mod = M.MODELS[ref.model];
+    var ra = refRow(a), rb = refRow(b);
+    if (!ra.totalMW || !rb.totalMW) {
+      return "<p><strong>Den Schweizer Bedarf zu decken, ist auf nationaler Ebene in Reichweite.</strong> " + esc(sys.label) + " " + unitName(sys.unit, true) + " für ein Modell der Grösse von " + esc(mod.label) +
+        ' wurden auf InferenceX nicht gemessen; wählen Sie in <a href="#machines">Schritt 4</a> ein anderes System oder Modell, um hier die aktuellen Hardware- und Energiezahlen zu sehen.</p>';
+    }
+    return "<p><strong>Den Schweizer Bedarf zu decken, ist auf nationaler Ebene in Reichweite.</strong> Unter diesen Annahmen braucht es 2030 für ein Modell der Grösse von " + esc(mod.label) + " auf " + esc(sys.label) + " " + unitName(sys.unit, true) + " beträchtliche nationale Infrastruktur, vergleichbar mit einem grossen Verkehrsprojekt oder einem Kernkraftwerksblock, aber weit kleiner als die Hunderte Milliarden, die globale Hyperscaler jedes Jahr investieren.</p>";
+  }
+
+  // Compact 3-column "2030 auf einen Blick" summary card with Swiss landmarks.
   function conclusionChartHtml(a, b) {
     var S = M.SWISS;
     var sys = M.SYSTEMS[ref.sys], mod = M.MODELS[ref.model];
     var ra = refRow(a), rb = refRow(b);
     if (!ra.totalMW || !rb.totalMW) {
-      return '<p class="note">' + esc(sys.label) + " " + unitName(sys.unit, true) + " mit " + esc(mod.label) + " wurden auf InferenceX nicht gemessen, daher wird kein Diagramm angezeigt.</p>";
+      return '<p class="note">' + esc(sys.label) + " " + unitName(sys.unit, true) + " mit " + esc(mod.label) + " wurden auf InferenceX nicht gemessen, daher wird keine Übersicht angezeigt.</p>";
     }
     var ca = ctxPair(ra), cb = ctxPair(rb);
-    var tMax = Math.max(a.monthDemand, b.monthDemand, S.swissSpeechMonthTokens, S.allBooksTokens);
-    var eMax = Math.max(ca[1].twhYear, cb[1].twhYear, S.zurichTWh, S.beznauUnitTWh);
-    var hMax = Math.max(ra.hardware[1], rb.hardware[1], S.gotthardUSD);
-    function books(tok) {
-      var n = tok / 1e5;
-      return n >= 1e9 ? fixed(n / 1e9, 1) + " Mrd. Bücher" : (n >= 1e6 ? scaled(n / 1e6) + " Mio. Bücher" : sig3(n) + " Bücher");
+    function share(r, ofText, timesText) {
+      return r < 0.9995 ? pct(r) + ofText : mult(r) + timesText;
     }
-    function speechHours(tok) {
-      var h = tok / 12000;
-      return h >= 1e9 ? fixed(h / 1e9, 1) + " Mrd. h Sprache" : (h >= 1e6 ? scaled(h / 1e6) + " Mio. h Sprache" : sig3(h) + " h Sprache");
+    var booksR = b.monthDemand / S.allBooksTokens;
+    var speechR = b.monthDemand / S.swissSpeechMonthTokens;
+    var zurichR = (cb[0].twhYear + cb[1].twhYear) / 2 / S.zurichTWh;
+    var beznauR = (cb[0].twhYear + cb[1].twhYear) / 2 / S.beznauUnitTWh;
+    var gotthardR = (rb.hardware[0] + rb.hardware[1]) / 2 / S.gotthardUSD;
+    function tile(label, val, ctx, today) {
+      return '<div class="glance-col">' +
+        '<div class="glance-l">' + label + "</div>" +
+        '<div class="glance-v">' + val + "</div>" +
+        '<div class="glance-ctx">' + ctx + "</div>" +
+        '<div class="glance-sub">' + today + "</div>" +
+        "</div>";
     }
-    return '<div class="conclusion-chart">' +
-      '<p class="viz-l">Ausgabe-Tokens pro Monat (Schweizer Bedarf, in Büchern und Stunden menschlicher Sprache)</p>' +
-      bars([
-        { label: "Heute", value: a.monthDemand, text: tokens(a.monthDemand) + " (" + books(a.monthDemand) + ", " + speechHours(a.monthDemand) + ")", cls: "b-today" },
-        { label: "2030", value: b.monthDemand, text: tokens(b.monthDemand) + " (" + books(b.monthDemand) + ", " + speechHours(b.monthDemand) + ")", cls: "b-future" },
-        { label: "Gesamte Schweizer Sprache, 1 Monat" + cite("speech"), value: S.swissSpeechMonthTokens, text: "rund " + tokens(S.swissSpeechMonthTokens) + " (" + speechHours(S.swissSpeechMonthTokens) + ")", cls: "b-fix" },
-        { label: "Alle je veröffentlichten Bücher" + cite("speech"), value: S.allBooksTokens, text: "rund " + tokens(S.allBooksTokens) + " (130 Mio. Bücher)", cls: "b-fix" }
-      ], tMax, "short") +
-      '<p class="viz-l">Leistung und jährlicher Strombedarf (24/7 Volllast, mit Kühlung und jährlichen Kosten)</p>' +
-      bars([
-        { label: "Heute", value: [ca[0].twhYear, ca[1].twhYear], text: range(ra.totalMW, gw) + ", " + ctxRange(ca, "twhYear", twh) + " TWh (" + range(ra.elecYear, chf) + " / Jahr)", cls: "b-today" },
-        { label: "2030", value: [cb[0].twhYear, cb[1].twhYear], text: range(rb.totalMW, gw) + ", " + ctxRange(cb, "twhYear", twh) + " TWh (" + range(rb.elecYear, chf) + " / Jahr)", cls: "b-future" },
-        { label: "Stadt Zürich, 2024" + cite("zurich"), value: S.zurichTWh, text: "rund " + twh(S.zurichTWh) + " TWh", cls: "b-fix" },
-        { label: "Ein Kernkraftwerksblock Beznau" + cite("bfe"), value: S.beznauUnitTWh, text: gw(S.beznauUnitMW) + ", " + twh(S.beznauUnitTWh) + " TWh", cls: "b-fix" }
-      ], eMax, "short") +
-      '<p class="viz-l">Hardware-Kaufkosten, in USD (nur ' + unitName(sys.unit, true) + ")</p>" +
-      bars([
-        { label: "Heute", value: ra.hardware, text: range(ra.hardware, usd), cls: "b-today" },
-        { label: "2030", value: rb.hardware, text: range(rb.hardware, usd), cls: "b-future" },
-        { label: "Gotthard-Basistunnel" + cite("gotthard"), value: S.gotthardUSD, text: "rund " + usd(S.gotthardUSD) + " (CHF 12.2 Mrd.)", cls: "b-fix" }
-      ], hMax, "short") +
-      '<p class="note">' + esc(sys.label) + " " + unitName(sys.unit, true) + " für ein Modell der Grösse von " + esc(mod.label) + " bei " + a.speed + ' Tokens pro Sekunde und Nutzendem (ändern in <a href="#machines">Schritt 4</a>). Graue Balken sind Schweizer Vergleichswerte.</p></div>';
+    return '<div class="glance-card">' +
+      '<p class="glance-h"><strong>2030 auf einen Blick</strong> <span>' + esc(sys.label) + " " + unitName(sys.unit, true) + ", " + esc(mod.label) + " bei " + a.speed + ' Tok/s pro Nutzendem (<a href="#machines">ändern in Schritt 4</a>)</span></p>' +
+      '<div class="glance-grid">' +
+      tile("Monatlicher Bedarf",
+        tokens(b.monthDemand) + " Tokens",
+        share(booksR, " aller je veröffentlichten Bücher", " so viel wie alle je veröffentlichten Bücher") + cite("speech") + " (" + share(speechR, " der gesamten Schweizer Sprache", " so viel wie die gesamte Schweizer Sprache") + ")",
+        "Heute: " + tokens(a.monthDemand)) +
+      tile("Leistung &amp; Strom",
+        range(rb.totalMW, gw) + " &middot; " + ctxRange(cb, "twhYear", twh) + " TWh/Jahr",
+        share(zurichR, " der Stadt Zürich", " so viel wie die Stadt Zürich") + cite("zurich") + ", " + share(beznauR, " eines Blocks Beznau", " so viel wie ein Block Beznau") + cite("bfe") + " (" + range(rb.elecYear, chf) + "/Jahr)",
+        "Heute: " + range(ra.totalMW, gw) + ", " + ctxRange(ca, "twhYear", twh) + " TWh/Jahr (" + range(ra.elecYear, chf) + "/Jahr)") +
+      tile("Hardware, einmalig",
+        range(rb.hardware, usd),
+        "rund " + share(gotthardR, " des Gotthard-Basistunnels", " so viel wie der Gotthard-Basistunnel") + cite("gotthard") + " (nur " + range(rb.systems, sig3) + " " + unitName(sys.unit, !(rb.systems[1] === 1)) + ")",
+        "Heute: " + range(ra.hardware, usd) + " (" + range(ra.systems, sig3) + " " + unitName(sys.unit, !(ra.systems[1] === 1)) + ")") +
+      "</div></div>";
   }
 
-  // The practical conclusion: follows the selected system and model from step 4.
+  // Caveats and closing argument for the conclusion.
   function conclusionHtml(a, b) {
-    var sys = M.SYSTEMS[ref.sys], mod = M.MODELS[ref.model];
-    var ra = refRow(a), rb = refRow(b);
-    var lead;
-    if (!ra.totalMW || !rb.totalMW) {
-      lead = "<p><strong>Den Schweizer Bedarf zu decken, ist auf nationaler Ebene in Reichweite.</strong> " + esc(sys.label) + " " + unitName(sys.unit, true) + " für ein Modell der Grösse von " + esc(mod.label) +
-        ' wurden auf InferenceX nicht gemessen; wählen Sie in <a href="#machines">Schritt 4</a> ein anderes System oder Modell, um hier die aktuellen Hardware- und Energiezahlen zu sehen.</p>';
-    } else {
-      var cb = ctxPair(rb);
-      function units(r) { return "rund " + range(r.systems, sig3) + " " + unitName(sys.unit, !(r.systems[1] === 1)); }
-      function span(pair, f) { var x = f(pair[0]), y = f(pair[1]); return x === y ? "rund " + x : "zwischen rund " + x + " und " + y; }
-      lead = "<p><strong>Den Schweizer Bedarf zu decken, ist auf nationaler Ebene in Reichweite.</strong> Unter diesen Annahmen braucht es 2030 für ein Modell der Grösse von " + esc(mod.label) + " auf " + esc(sys.label) + " " + unitName(sys.unit, true) + " " +
-        units(rb) + " (" + range(rb.totalMW, gw) + " und " + ctxRange(cb, "twhYear", twh) + " TWh pro Jahr bei Volllast), was allein für die Hardware " +
-        span(rb.hardware, usd) + " kostet, plus " + range(rb.elecYear, chf) + " pro Jahr für Strom (gegenüber " + units(ra) + " und " + span(ra.hardware, usd) + " heute). " +
-        "Das sind beträchtliche nationale Infrastrukturgrössen, vergleichbar mit einem grossen Verkehrsprojekt oder einem Kernkraftwerksblock, aber weit kleiner als die Hunderte Milliarden, die globale Hyperscaler jedes Jahr investieren.</p>";
-    }
-    return lead +
-      '<ul class="plain">' +
+    return '<ul class="plain">' +
       "<li><strong>Effizienz drückt die Kurve nach unten, ausser die Nachfrage frisst die Gewinne auf.</strong> Auf Hardware der letzten Generation wirkt die nationale Grössenordnung abschreckend, doch jede der letzten beiden Rack-Generationen hat die Ausgabe-Tokens pro kWh ungefähr verdoppelt (siehe <a href=\"#appendix\">Anhang</a>), ein kleines Modell braucht bis zu 40-mal weniger Hardware als ein grosses, und spezialisierte Inference-Chips von Firmen wie Cerebras, Etched, Taalas und Groq/NVIDIA versprechen weitere Sprünge" + cite("asic") + ". In der Praxis senkt es die Rechnung stark, Alltagsverkehr an kleinere Modelle zu leiten und Spitzenmodelle für schwierige Aufgaben zu reservieren. Der Haken ist das Jevons-Paradoxon: Günstigere, schnellere Tokens laden zu intensiverem Reasoning und dauerhaft laufenden Agenten ein, sodass die Nachfrage einen Grossteil der Effizienzgewinne wieder aufzehren kann.</li>" +
       "<li><strong>Reale Kosten, Erneuerungszyklen und Netzplanung bleiben entscheidend.</strong> Anders als der Gotthard-Basistunnel veraltet KI-Hardware und muss alle 3 bis 5 Jahre ersetzt werden. Die Rack-Preise oben lassen zudem das Modelltraining" + cite("train") + ", Rechenzentrumsgebäude, Netzwerk, Speicher, Personal und Spitzenreserven aussen vor. Strom ist finanziell nicht der grösste Posten, doch Hunderte Megawatt zusätzlich bereitzustellen, während die beiden Blöcke in Beznau (730 MW) 2032 und 2033 vom Netz gehen, erfordert jahrelange Netz- und Energieplanung.</li>" +
-      "<li><strong>Freie Nachtkapazität ist die Brücke zum Token-Exporteur.</strong> Weil die Flotte auf den Schweizer Arbeitstag ausgelegt ist, stehen 2030 nachts rund " + pct(1 - b.utilisation) + " davon frei (" + pct(1 - a.utilisation) + " heute). Werden diese Randstunden mit inländischen Batch- und Hintergrund-Agenten oder Nutzenden in anderen Zeitzonen gefüllt, sinken die Kosten pro Token ungefähr um einen Faktor drei und die Schweiz bewegt sich vom <strong>Token-Importeur</strong> hin zum <strong>Netto-Token-Exporteur</strong>, vorausgesetzt, sie behält verlässlichen Zugang zu Spitzenchips und konkurrenzfähigen Modellen.</li>" +
-      "</ul>";
+      "<li><strong>Freie Nachtkapazität ist die Brücke zum Token-Exporteur.</strong> Weil die Flotte auf den Schweizer Arbeitstag ausgelegt ist, stehen 2030 nachts rund " + pct(1 - b.utilisation) + " davon frei (" + pct(1 - a.utilisation) + " heute). Werden diese Randstunden mit inländischen Batch- und Hintergrund-Agenten oder Nutzenden in anderen Zeitzonen gefüllt, sinken die Kosten pro Token ungefähr um einen Faktor drei und die Schweiz bewegt sich vom <strong>Token-Importeur</strong> hin zum <strong>Netto-Token-Exporteur</strong>.</li>" +
+      "</ul>" +
+      '<p><strong>Vor allem aber zählt Infrastruktur nur, wenn wir auch die Modelle haben, die darauf laufen.</strong> Rechenzentren und GPUs sind nur die halbe Gleichung: Milliarden in Betriebskapazität zu investieren ergibt wenig Sinn, wenn nicht gleichzeitig die offene, sichere und verantwortungsvolle Entwicklung vertrauenswürdiger KI-Modelle wie <a href="https://apertus-ai.org/">Apertus</a> unterstützt wird. Echte KI-Unabhängigkeit braucht beides: die Maschinen, um Intelligenz im eigenen Land zu betreiben, und die Fähigkeit, die Modelle darauf selbst zu entwickeln und zu steuern.</p>';
   }
 
   // Output tokens per kWh of system power, for the appendix.
@@ -783,6 +776,7 @@
     setHtml("system-notes", systemNotes(a));
     setHtml("facts", factsHtml());
     setHtml("efficiency", efficiencyHtml());
+    setHtml("conclusion-lead", conclusionLeadHtml(a, b));
     setHtml("conclusion-chart", conclusionChartHtml(a, b));
     setHtml("conclusion-out", conclusionHtml(a, b));
     setHtml("power-out", powerOut(a, b));

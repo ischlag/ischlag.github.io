@@ -632,75 +632,68 @@
     return h + "</tbody></table></div>";
   }
 
-  // Compact 3-panel Today vs 2030 comparison plot for the conclusion (monthly
-  // tokens, combined power + annual electricity, and hardware cost) with Swiss
-  // references, following the selected system and model.
+  // Lead verdict paragraph for the conclusion, following the step 4 selection.
+  function conclusionLeadHtml(a, b) {
+    var sys = M.SYSTEMS[ref.sys], mod = M.MODELS[ref.model];
+    var ra = refRow(a), rb = refRow(b);
+    if (!ra.totalMW || !rb.totalMW) {
+      return "<p><strong>De Schwiizer Bedarf z decke, isch uf nationaler Ebeni i Riichwiiti.</strong> " + esc(sys.label) + " " + unitName(sys.unit, true) + " für es Modell vo de Grössi vo " + esc(mod.label) +
+        ' sind uf InferenceX nöd gmässe worde; wäled Si i <a href="#machines">Schritt 4</a> es anders System oder Modell, zum da di aktuelle Hardware- und Energiezahle z gseh.</p>';
+    }
+    return "<p><strong>De Schwiizer Bedarf z decke, isch uf nationaler Ebeni i Riichwiiti.</strong> Under däne Annahme bruuchts 2030 für es Modell vo de Grössi vo " + esc(mod.label) + " uf " + esc(sys.label) + " " + unitName(sys.unit, true) + " beträchtlichi nationali Infrastruktur, vergliichbar mit em ene grosse Verchehrsprojäkt oder em ene Chärnchraftwärchsblock, aber wiit chliiner als di Hunderte Milliarde, wo globali Hyperscaler jedes Jahr investiered.</p>";
+  }
+
+  // Compact 3-column "2030 uf ein Blick" summary card with Swiss landmarks.
   function conclusionChartHtml(a, b) {
     var S = M.SWISS;
     var sys = M.SYSTEMS[ref.sys], mod = M.MODELS[ref.model];
     var ra = refRow(a), rb = refRow(b);
     if (!ra.totalMW || !rb.totalMW) {
-      return '<p class="note">' + esc(sys.label) + " " + unitName(sys.unit, true) + " mit " + esc(mod.label) + " sind uf InferenceX nöd gmässe worde, drum wird kei Diagramm aazeigt.</p>";
+      return '<p class="note">' + esc(sys.label) + " " + unitName(sys.unit, true) + " mit " + esc(mod.label) + " sind uf InferenceX nöd gmässe worde, drum wird kei Übersicht aazeigt.</p>";
     }
     var ca = ctxPair(ra), cb = ctxPair(rb);
-    var tMax = Math.max(a.monthDemand, b.monthDemand, S.swissSpeechMonthTokens, S.allBooksTokens);
-    var eMax = Math.max(ca[1].twhYear, cb[1].twhYear, S.zurichTWh, S.beznauUnitTWh);
-    var hMax = Math.max(ra.hardware[1], rb.hardware[1], S.gotthardUSD);
-    function books(tok) {
-      var n = tok / 1e5;
-      return n >= 1e9 ? fixed(n / 1e9, 1) + " Mrd. Büecher" : (n >= 1e6 ? scaled(n / 1e6) + " Mio. Büecher" : sig3(n) + " Büecher");
+    function share(r, ofText, timesText) {
+      return r < 0.9995 ? pct(r) + ofText : mult(r) + timesText;
     }
-    function speechHours(tok) {
-      var h = tok / 12000;
-      return h >= 1e9 ? fixed(h / 1e9, 1) + " Mrd. h Sprach" : (h >= 1e6 ? scaled(h / 1e6) + " Mio. h Sprach" : sig3(h) + " h Sprach");
+    var booksR = b.monthDemand / S.allBooksTokens;
+    var speechR = b.monthDemand / S.swissSpeechMonthTokens;
+    var zurichR = (cb[0].twhYear + cb[1].twhYear) / 2 / S.zurichTWh;
+    var beznauR = (cb[0].twhYear + cb[1].twhYear) / 2 / S.beznauUnitTWh;
+    var gotthardR = (rb.hardware[0] + rb.hardware[1]) / 2 / S.gotthardUSD;
+    function tile(label, val, ctx, today) {
+      return '<div class="glance-col">' +
+        '<div class="glance-l">' + label + "</div>" +
+        '<div class="glance-v">' + val + "</div>" +
+        '<div class="glance-ctx">' + ctx + "</div>" +
+        '<div class="glance-sub">' + today + "</div>" +
+        "</div>";
     }
-    return '<div class="conclusion-chart">' +
-      '<p class="viz-l">Usgab-Tokens pro Monet (Schwiizer Bedarf, i Büecher und Stunde mänschlicher Sprach)</p>' +
-      bars([
-        { label: "Hüt", value: a.monthDemand, text: tokens(a.monthDemand) + " (" + books(a.monthDemand) + ", " + speechHours(a.monthDemand) + ")", cls: "b-today" },
-        { label: "2030", value: b.monthDemand, text: tokens(b.monthDemand) + " (" + books(b.monthDemand) + ", " + speechHours(b.monthDemand) + ")", cls: "b-future" },
-        { label: "Gsamti Schwiizer Sprach, 1 Monet" + cite("speech"), value: S.swissSpeechMonthTokens, text: "rund " + tokens(S.swissSpeechMonthTokens) + " (" + speechHours(S.swissSpeechMonthTokens) + ")", cls: "b-fix" },
-        { label: "Alli je veröffentlichte Büecher" + cite("speech"), value: S.allBooksTokens, text: "rund " + tokens(S.allBooksTokens) + " (130 Mio. Büecher)", cls: "b-fix" }
-      ], tMax, "short") +
-      '<p class="viz-l">Leischtig und jährliche Strombedarf (24/7 Volllascht, mit Chüehlig und jährliche Chöschte)</p>' +
-      bars([
-        { label: "Hüt", value: [ca[0].twhYear, ca[1].twhYear], text: range(ra.totalMW, gw) + ", " + ctxRange(ca, "twhYear", twh) + " TWh (" + range(ra.elecYear, chf) + " / Jahr)", cls: "b-today" },
-        { label: "2030", value: [cb[0].twhYear, cb[1].twhYear], text: range(rb.totalMW, gw) + ", " + ctxRange(cb, "twhYear", twh) + " TWh (" + range(rb.elecYear, chf) + " / Jahr)", cls: "b-future" },
-        { label: "Stadt Züri, 2024" + cite("zurich"), value: S.zurichTWh, text: "rund " + twh(S.zurichTWh) + " TWh", cls: "b-fix" },
-        { label: "En Chärnchraftwärchsblock Beznau" + cite("bfe"), value: S.beznauUnitTWh, text: gw(S.beznauUnitMW) + ", " + twh(S.beznauUnitTWh) + " TWh", cls: "b-fix" }
-      ], eMax, "short") +
-      '<p class="viz-l">Hardware-Chaufchöschte, i USD (nur ' + unitName(sys.unit, true) + ")</p>" +
-      bars([
-        { label: "Hüt", value: ra.hardware, text: range(ra.hardware, usd), cls: "b-today" },
-        { label: "2030", value: rb.hardware, text: range(rb.hardware, usd), cls: "b-future" },
-        { label: "Gotthard-Basistunnel" + cite("gotthard"), value: S.gotthardUSD, text: "rund " + usd(S.gotthardUSD) + " (CHF 12.2 Mrd.)", cls: "b-fix" }
-      ], hMax, "short") +
-      '<p class="note">' + esc(sys.label) + " " + unitName(sys.unit, true) + " für es Modell vo de Grössi vo " + esc(mod.label) + " bi " + a.speed + ' Tokens pro Sekunde und Nutzendem (ändere i <a href="#machines">Schritt 4</a>). Graui Balke sind Schwiizer Vergliichswärt.</p></div>';
+    return '<div class="glance-card">' +
+      '<p class="glance-h"><strong>2030 uf ein Blick</strong> <span>' + esc(sys.label) + " " + unitName(sys.unit, true) + ", " + esc(mod.label) + " bi " + a.speed + ' Tok/s pro Nutzendem (<a href="#machines">ändere i Schritt 4</a>)</span></p>' +
+      '<div class="glance-grid">' +
+      tile("Monetliche Bedarf",
+        tokens(b.monthDemand) + " Tokens",
+        share(booksR, " vo allne je veröffentlichte Büecher", " so vil wie alli je veröffentlichte Büecher") + cite("speech") + " (" + share(speechR, " vo de gsamte Schwiizer Sprach", " so vil wie di gsamt Schwiizer Sprach") + ")",
+        "Hüt: " + tokens(a.monthDemand)) +
+      tile("Leischtig &amp; Strom",
+        range(rb.totalMW, gw) + " &middot; " + ctxRange(cb, "twhYear", twh) + " TWh/Jahr",
+        share(zurichR, " vo de Stadt Züri", " so vil wie d Stadt Züri") + cite("zurich") + ", " + share(beznauR, " vom ene Block Beznau", " so vil wie en Block Beznau") + cite("bfe") + " (" + range(rb.elecYear, chf) + "/Jahr)",
+        "Hüt: " + range(ra.totalMW, gw) + ", " + ctxRange(ca, "twhYear", twh) + " TWh/Jahr (" + range(ra.elecYear, chf) + "/Jahr)") +
+      tile("Hardware, eimalig",
+        range(rb.hardware, usd),
+        "rund " + share(gotthardR, " vom Gotthard-Basistunnel", " so vil wie de Gotthard-Basistunnel") + cite("gotthard") + " (nur " + range(rb.systems, sig3) + " " + unitName(sys.unit, !(rb.systems[1] === 1)) + ")",
+        "Hüt: " + range(ra.hardware, usd) + " (" + range(ra.systems, sig3) + " " + unitName(sys.unit, !(ra.systems[1] === 1)) + ")") +
+      "</div></div>";
   }
 
-  // The practical conclusion: follows the selected system and model from step 4.
+  // Caveats and closing argument for the conclusion.
   function conclusionHtml(a, b) {
-    var sys = M.SYSTEMS[ref.sys], mod = M.MODELS[ref.model];
-    var ra = refRow(a), rb = refRow(b);
-    var lead;
-    if (!ra.totalMW || !rb.totalMW) {
-      lead = "<p><strong>De Schwiizer Bedarf z decke, isch uf nationaler Ebeni i Riichwiiti.</strong> " + esc(sys.label) + " " + unitName(sys.unit, true) + " für es Modell vo de Grössi vo " + esc(mod.label) +
-        ' sind uf InferenceX nöd gmässe worde; wäled Si i <a href="#machines">Schritt 4</a> es anders System oder Modell, zum da di aktuelle Hardware- und Energiezahle z gseh.</p>';
-    } else {
-      var cb = ctxPair(rb);
-      function units(r) { return "rund " + range(r.systems, sig3) + " " + unitName(sys.unit, !(r.systems[1] === 1)); }
-      function span(pair, f) { var x = f(pair[0]), y = f(pair[1]); return x === y ? "rund " + x : "zwüsched rund " + x + " und " + y; }
-      lead = "<p><strong>De Schwiizer Bedarf z decke, isch uf nationaler Ebeni i Riichwiiti.</strong> Under däne Annahme bruuchts 2030 für es Modell vo de Grössi vo " + esc(mod.label) + " uf " + esc(sys.label) + " " + unitName(sys.unit, true) + " " +
-        units(rb) + " (" + range(rb.totalMW, gw) + " und " + ctxRange(cb, "twhYear", twh) + " TWh pro Jahr bi Volllascht), was allei für d Hardware " +
-        span(rb.hardware, usd) + " choschtet, plus " + range(rb.elecYear, chf) + " pro Jahr für Strom (gegenüber " + units(ra) + " und " + span(ra.hardware, usd) + " hüt). " +
-        "Das sind beträchtlichi nationali Infrastrukturgrössene, vergliichbar mit em ene grosse Verchehrsprojäkt oder em ene Chärnchraftwärchsblock, aber wiit chliiner als di Hunderte Milliarde, wo globali Hyperscaler jedes Jahr investiered.</p>";
-    }
-    return lead +
-      '<ul class="plain">' +
+    return '<ul class="plain">' +
       "<li><strong>Effiziänz druckt d Kurve nach unde, usser d Nachfrag frisst d Gwünn uf.</strong> Uf Hardware vo de letschte Generation würkt di national Grösseornig abschräckend, aber jedi vo de letschte beide Rack-Generatione hät d Usgab-Tokens pro kWh öppe verdopplet (lueg im <a href=\"#appendix\">Aahang</a>), es chliis Modell bruucht bis zu 40-mal weniger Hardware als es grosses, und spezialisierti Inference-Chips vo Firme wie Cerebras, Etched, Taalas und Groq/NVIDIA verspräched wiiteri Sprüng" + cite("asic") + ". I de Praxis sänkts d Rächnig starch, Alltagsverchehr a chliineri Modell z leite und Spitzemodell für schwirigi Ufgabe z resärviere. De Hake isch s Jevons-Paradoxon: Günschtigeri, schnälleri Tokens laded zu intensiverem Reasoning und duurhaft laufende Agente ii, sodass d Nachfrag en Grossteil vo de Effiziänzgwünn wider ufzehre chan.</li>" +
       "<li><strong>Reali Chöschte, Ernöierigszikle und Netzplanig bliibed entscheidend.</strong> Anders als de Gotthard-Basistunnel veraltet KI-Hardware und mues alli 3 bis 5 Jahr ersetzt wärde. D Rack-Priise obe lönd zuedäm s Modelltraining" + cite("train") + ", Rächezäntrumsgebäud, Netzwärch, Spiicher, Personal und Spitzeresärve usse vor. Strom isch finanziell nöd de gröschti Poschte, aber Hunderte Megawatt zuesätzlich bereitzstelle, während di beide Blöck i Beznau (730 MW) 2032 und 2033 vom Netz gönd, bruucht jahrelangi Netz- und Energieplanig.</li>" +
-      "<li><strong>Freii Nachtkapazität isch d Brugg zum Token-Exporteur.</strong> Wil d Flotte uf de Schwiizer Arbetstag usgleit isch, stönd 2030 z Nacht rund " + pct(1 - b.utilisation) + " devo frei (" + pct(1 - a.utilisation) + " hüt). Wärded die Randstunde mit inländische Batch- und Hindergrund-Agente oder Nutzende i andere Ziitzone gfüllt, sinked d Chöschte pro Token öppe um en Faktor drü und d Schwiiz bewegt sich vom <strong>Token-Importeur</strong> hi zum <strong>Netto-Token-Exporteur</strong>, vorusgsetzt, si bhaltet verlässliche Zuegang zu Spitzechips und konkurränzfähige Modell.</li>" +
-      "</ul>";
+      "<li><strong>Freii Nachtkapazität isch d Brugg zum Token-Exporteur.</strong> Wil d Flotte uf de Schwiizer Arbetstag usgleit isch, stönd 2030 z Nacht rund " + pct(1 - b.utilisation) + " devo frei (" + pct(1 - a.utilisation) + " hüt). Wärded die Randstunde mit inländische Batch- und Hindergrund-Agente oder Nutzende i andere Ziitzone gfüllt, sinked d Chöschte pro Token öppe um en Faktor drü und d Schwiiz bewegt sich vom <strong>Token-Importeur</strong> hi zum <strong>Netto-Token-Exporteur</strong>.</li>" +
+      "</ul>" +
+      '<p><strong>Vor allem aber zählt Infrastruktur nur, wänn mir au d Modell händ, wo druf laufed.</strong> Rächezäntre und GPUs sind nur di halbi Gliichig: Milliarde i Betriibskapazität z investiere macht wenig Sinn, wänn nöd gliichziitig di offeni, sicheri und verantwortigsvolli Entwicklig vo vertrauenswürdige KI-Modell wie <a href="https://apertus-ai.org/">Apertus</a> understützt wird. Echti KI-Unabhängigkeit bruucht beides: d Maschine, zum Intelligänz im eigene Land z betriibe, und d Fähigkeit, d Modell druf sälber z entwickle und z stüüre.</p>';
   }
 
   // Output tokens per kWh of system power, for the appendix.
@@ -783,6 +776,7 @@
     setHtml("system-notes", systemNotes(a));
     setHtml("facts", factsHtml());
     setHtml("efficiency", efficiencyHtml());
+    setHtml("conclusion-lead", conclusionLeadHtml(a, b));
     setHtml("conclusion-chart", conclusionChartHtml(a, b));
     setHtml("conclusion-out", conclusionHtml(a, b));
     setHtml("power-out", powerOut(a, b));

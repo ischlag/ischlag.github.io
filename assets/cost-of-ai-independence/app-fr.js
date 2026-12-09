@@ -631,75 +631,68 @@
     return h + "</tbody></table></div>";
   }
 
-  // Compact 3-panel Today vs 2030 comparison plot for the conclusion (monthly
-  // tokens, combined power + annual electricity, and hardware cost) with Swiss
-  // references, following the selected system and model.
+  // Lead verdict paragraph for the conclusion, following the step 4 selection.
+  function conclusionLeadHtml(a, b) {
+    var sys = M.SYSTEMS[ref.sys], mod = M.MODELS[ref.model];
+    var ra = refRow(a), rb = refRow(b);
+    if (!ra.totalMW || !rb.totalMW) {
+      return "<p><strong>Couvrir la demande suisse est à portée de main à l'échelle nationale.</strong> Les " + unitPl(sys) + " " + esc(sys.label) + " servant un modèle de la taille de " + esc(mod.label) +
+        ' n\'ont pas été mesurés sur InferenceX ; sélectionnez un autre système ou modèle à l\'<a href="#machines">étape 4</a> pour afficher ici les chiffres de matériel et d\'énergie.</p>';
+    }
+    return "<p><strong>Couvrir la demande suisse est à portée de main à l'échelle nationale.</strong> Selon ces hypothèses, couvrir la demande suisse de 2030 pour un modèle de la taille de " + esc(mod.label) + " sur des " + unitPl(sys) + " " + esc(sys.label) + " appelle une infrastructure nationale substantielle, comparable à un grand projet de transport ou à un réacteur nucléaire, mais bien inférieure aux centaines de milliards que les hyperscalers mondiaux investissent chaque année.</p>";
+  }
+
+  // Compact 3-column "2030 en un coup d'œil" summary card with Swiss landmarks.
   function conclusionChartHtml(a, b) {
     var S = M.SWISS;
     var sys = M.SYSTEMS[ref.sys], mod = M.MODELS[ref.model];
     var ra = refRow(a), rb = refRow(b);
     if (!ra.totalMW || !rb.totalMW) {
-      return '<p class="note">Les ' + unitPl(sys) + " " + esc(sys.label) + " servant " + esc(mod.label) + " n'ont pas été mesurés sur InferenceX, aucun graphique n'est donc affiché.</p>";
+      return '<p class="note">Les ' + unitPl(sys) + " " + esc(sys.label) + " servant " + esc(mod.label) + " n'ont pas été mesurés sur InferenceX, aucun résumé n'est donc affiché.</p>";
     }
     var ca = ctxPair(ra), cb = ctxPair(rb);
-    var tMax = Math.max(a.monthDemand, b.monthDemand, S.swissSpeechMonthTokens, S.allBooksTokens);
-    var eMax = Math.max(ca[1].twhYear, cb[1].twhYear, S.zurichTWh, S.beznauUnitTWh);
-    var hMax = Math.max(ra.hardware[1], rb.hardware[1], S.gotthardUSD);
-    function books(tok) {
-      var n = tok / 1e5;
-      return n >= 1e9 ? fixed(n / 1e9, 1) + " Md livres" : (n >= 1e6 ? scaled(n / 1e6) + " M livres" : sig3(n) + " livres");
+    function share(r, ofText, timesText) {
+      return r < 0.9995 ? pct(r) + ofText : mult(r) + timesText;
     }
-    function speechHours(tok) {
-      var h = tok / 12000;
-      return h >= 1e9 ? fixed(h / 1e9, 1) + " Md h de parole" : (h >= 1e6 ? scaled(h / 1e6) + " M h de parole" : sig3(h) + " h de parole");
+    var booksR = b.monthDemand / S.allBooksTokens;
+    var speechR = b.monthDemand / S.swissSpeechMonthTokens;
+    var zurichR = (cb[0].twhYear + cb[1].twhYear) / 2 / S.zurichTWh;
+    var beznauR = (cb[0].twhYear + cb[1].twhYear) / 2 / S.beznauUnitTWh;
+    var gotthardR = (rb.hardware[0] + rb.hardware[1]) / 2 / S.gotthardUSD;
+    function tile(label, val, ctx, today) {
+      return '<div class="glance-col">' +
+        '<div class="glance-l">' + label + "</div>" +
+        '<div class="glance-v">' + val + "</div>" +
+        '<div class="glance-ctx">' + ctx + "</div>" +
+        '<div class="glance-sub">' + today + "</div>" +
+        "</div>";
     }
-    return '<div class="conclusion-chart">' +
-      '<p class="viz-l">Tokens de sortie par mois (demande suisse, en livres et en heures de parole humaine)</p>' +
-      bars([
-        { label: "Aujourd'hui", value: a.monthDemand, text: tokens(a.monthDemand) + " (" + books(a.monthDemand) + ", " + speechHours(a.monthDemand) + ")", cls: "b-today" },
-        { label: "2030", value: b.monthDemand, text: tokens(b.monthDemand) + " (" + books(b.monthDemand) + ", " + speechHours(b.monthDemand) + ")", cls: "b-future" },
-        { label: "Toute la parole en Suisse, 1 mois" + cite("speech"), value: S.swissSpeechMonthTokens, text: "environ " + tokens(S.swissSpeechMonthTokens) + " (" + speechHours(S.swissSpeechMonthTokens) + ")", cls: "b-fix" },
-        { label: "Tous les livres jamais publiés" + cite("speech"), value: S.allBooksTokens, text: "environ " + tokens(S.allBooksTokens) + " (130 M livres)", cls: "b-fix" }
-      ], tMax, "short") +
-      '<p class="viz-l">Puissance et électricité annuelle (pleine puissance 24h/24 et 7j/7, avec refroidissement et coût annuel)</p>' +
-      bars([
-        { label: "Aujourd'hui", value: [ca[0].twhYear, ca[1].twhYear], text: range(ra.totalMW, gw) + ", " + ctxRange(ca, "twhYear", twh) + " TWh (" + range(ra.elecYear, chf) + " / an)", cls: "b-today" },
-        { label: "2030", value: [cb[0].twhYear, cb[1].twhYear], text: range(rb.totalMW, gw) + ", " + ctxRange(cb, "twhYear", twh) + " TWh (" + range(rb.elecYear, chf) + " / an)", cls: "b-future" },
-        { label: "Ville de Zurich, 2024" + cite("zurich"), value: S.zurichTWh, text: "environ " + twh(S.zurichTWh) + " TWh", cls: "b-fix" },
-        { label: "Un réacteur nucléaire de Beznau" + cite("bfe"), value: S.beznauUnitTWh, text: gw(S.beznauUnitMW) + ", " + twh(S.beznauUnitTWh) + " TWh", cls: "b-fix" }
-      ], eMax, "short") +
-      '<p class="viz-l">Coût d\'achat du matériel, en USD (' + unitPl(sys) + " seuls)</p>" +
-      bars([
-        { label: "Aujourd'hui", value: ra.hardware, text: range(ra.hardware, usd), cls: "b-today" },
-        { label: "2030", value: rb.hardware, text: range(rb.hardware, usd), cls: "b-future" },
-        { label: "Tunnel de base du Saint-Gothard" + cite("gotthard"), value: S.gotthardUSD, text: "environ " + usd(S.gotthardUSD) + " (CHF 12,2 Md)", cls: "b-fix" }
-      ], hMax, "short") +
-      '<p class="note">Les ' + unitPl(sys) + " " + esc(sys.label) + " servant un modèle de la taille de " + esc(mod.label) + " à " + a.speed + ' tokens par seconde par utilisateur (modifier à l\'<a href="#machines">étape 4</a>). Les barres grises sont des valeurs de référence suisses.</p></div>';
+    return '<div class="glance-card">' +
+      '<p class="glance-h"><strong>2030 en un coup d\'œil</strong> <span>' + unitPl(sys) + " " + esc(sys.label) + ", " + esc(mod.label) + " à " + a.speed + ' tok/s par utilisateur (<a href="#machines">modifier à l\'étape 4</a>)</span></p>' +
+      '<div class="glance-grid">' +
+      tile("Demande mensuelle",
+        tokens(b.monthDemand) + " tokens",
+        share(booksR, " de tous les livres jamais publiés", " tous les livres jamais publiés") + cite("speech") + " (" + share(speechR, " de toute la parole suisse", " toute la parole suisse") + ")",
+        "Aujourd'hui : " + tokens(a.monthDemand)) +
+      tile("Puissance &amp; électricité",
+        range(rb.totalMW, gw) + " &middot; " + ctxRange(cb, "twhYear", twh) + " TWh/an",
+        share(zurichR, " de la ville de Zurich", " la ville de Zurich") + cite("zurich") + ", " + share(beznauR, " d'un réacteur de Beznau", " un réacteur de Beznau") + cite("bfe") + " (" + range(rb.elecYear, chf) + "/an)",
+        "Aujourd'hui : " + range(ra.totalMW, gw) + ", " + ctxRange(ca, "twhYear", twh) + " TWh/an (" + range(ra.elecYear, chf) + "/an)") +
+      tile("Matériel, achat unique",
+        range(rb.hardware, usd),
+        "environ " + share(gotthardR, " du tunnel de base du Saint-Gothard", " le tunnel de base du Saint-Gothard") + cite("gotthard") + " (" + range(rb.systems, sig3) + " " + unitWord(sys, rb) + " seuls)",
+        "Aujourd'hui : " + range(ra.hardware, usd) + " (" + range(ra.systems, sig3) + " " + unitWord(sys, ra) + ")") +
+      "</div></div>";
   }
 
-  // The practical conclusion: follows the selected system and model from step 4.
+  // Caveats and closing argument for the conclusion.
   function conclusionHtml(a, b) {
-    var sys = M.SYSTEMS[ref.sys], mod = M.MODELS[ref.model];
-    var ra = refRow(a), rb = refRow(b);
-    var lead;
-    if (!ra.totalMW || !rb.totalMW) {
-      lead = "<p><strong>Couvrir la demande suisse est à portée de main à l'échelle nationale.</strong> Les " + unitPl(sys) + " " + esc(sys.label) + " servant un modèle de la taille de " + esc(mod.label) +
-        ' n\'ont pas été mesurés sur InferenceX ; sélectionnez un autre système ou modèle à l\'<a href="#machines">étape 4</a> pour afficher ici les chiffres de matériel et d\'énergie.</p>';
-    } else {
-      var cb = ctxPair(rb);
-      function units(r) { return "environ " + range(r.systems, sig3) + " " + unitWord(sys, r); }
-      function span(pair, f) { var x = f(pair[0]), y = f(pair[1]); return x === y ? "environ " + x : "entre environ " + x + " et " + y; }
-      lead = "<p><strong>Couvrir la demande suisse est à portée de main à l'échelle nationale.</strong> Selon ces hypothèses, couvrir la demande suisse de 2030 pour un modèle de la taille de " + esc(mod.label) + " sur des " + unitPl(sys) + " " + esc(sys.label) + " nécessite " +
-        units(rb) + " (" + range(rb.totalMW, gw) + " et " + ctxRange(cb, "twhYear", twh) + " TWh par an à pleine puissance), pour un coût de " +
-        span(rb.hardware, usd) + " rien que pour le matériel, plus " + range(rb.elecYear, chf) + " par an d'électricité (contre " + units(ra) + " et " + span(ra.hardware, usd) + " aujourd'hui). " +
-        "Ce sont des ordres de grandeur importants pour une infrastructure nationale, comparables à un grand projet de transport ou à un réacteur nucléaire, mais bien inférieurs aux centaines de milliards que les hyperscalers mondiaux investissent chaque année.</p>";
-    }
-    return lead +
-      '<ul class="plain">' +
+    return '<ul class="plain">' +
       "<li><strong>L'efficacité fait baisser la courbe, sauf si la demande absorbe les gains.</strong> Avec du matériel de génération précédente, l'échelle nationale paraît décourageante, mais chacune des deux dernières générations de racks a environ doublé les tokens de sortie par kWh (voir l'<a href=\"#appendix\">annexe</a>), un petit modèle demande jusqu'à 40 fois moins de matériel qu'un grand, et des puces d'inférence spécialisées d'entreprises comme Cerebras, Etched, Taalas et Groq/NVIDIA promettent de nouveaux sauts" + cite("asic") + ". En pratique, acheminer le trafic courant vers des modèles plus petits et réserver les modèles de pointe aux tâches difficiles réduit fortement la facture. Le piège est le paradoxe de Jevons : des tokens moins chers et plus rapides encouragent un raisonnement plus lourd et des agents permanents, si bien que la demande peut absorber une grande part de ce que l'efficacité économise.</li>" +
       "<li><strong>Les coûts réels, le renouvellement et le calendrier du réseau restent déterminants.</strong> Contrairement au tunnel de base du Saint-Gothard, le matériel d'IA s'amortit et doit être remplacé tous les 3 à 5 ans. Les prix des racks ci-dessus excluent aussi l'entraînement des modèles" + cite("train") + ", les bâtiments de centres de données, le réseau, le stockage, le personnel et les marges de pointe. L'électricité n'est pas le poste financier le plus lourd, mais ajouter des centaines de mégawatts alors que les deux réacteurs de Beznau (730 MW) s'arrêtent en 2032 et 2033 exige des années de planification énergétique et de réseau.</li>" +
-      "<li><strong>La capacité nocturne libre est le pont vers le statut d'exportateur de tokens.</strong> Comme le parc est dimensionné pour la journée de travail suisse, environ " + pct(1 - b.utilisation) + " reste inactif la nuit en 2030 (" + pct(1 - a.utilisation) + " aujourd'hui). Remplir ces heures creuses avec des traitements par lots et des agents en arrière-plan suisses, ou servir des utilisateurs dans d'autres fuseaux horaires, divise le coût unitaire par environ trois et fait passer la Suisse d'<strong>importateur de tokens</strong> vers <strong>exportateur net de tokens</strong>, à condition qu'elle conserve un accès fiable aux puces de pointe et à des modèles compétitifs.</li>" +
-      "</ul>";
+      "<li><strong>La capacité nocturne libre est le pont vers le statut d'exportateur de tokens.</strong> Comme le parc est dimensionné pour la journée de travail suisse, environ " + pct(1 - b.utilisation) + " reste inactif la nuit en 2030 (" + pct(1 - a.utilisation) + " aujourd'hui). Remplir ces heures creuses avec des traitements par lots et des agents en arrière-plan suisses, ou servir des utilisateurs dans d'autres fuseaux horaires, divise le coût unitaire par environ trois et fait passer la Suisse d'<strong>importateur de tokens</strong> vers <strong>exportateur net de tokens</strong>.</li>" +
+      "</ul>" +
+      '<p><strong>Surtout, l\'infrastructure n\'a de sens que si nous disposons des modèles à servir.</strong> Les centres de données et les GPU ne sont que la moitié de l\'équation : investir des milliards dans la capacité d\'inférence a peu de sens sans soutenir tout autant le développement ouvert, sûr et responsable de modèles d\'IA de confiance tels qu\'<a href="https://apertus-ai.org/">Apertus</a>. Une véritable indépendance en matière d\'IA exige à la fois les machines pour exécuter l\'intelligence sur place et la capacité de concevoir et gouverner les modèles qui y tournent.</p>';
   }
 
   // Output tokens per kWh of system power, for the conclusion.
@@ -782,6 +775,7 @@
     setHtml("system-notes", systemNotes(a));
     setHtml("facts", factsHtml());
     setHtml("efficiency", efficiencyHtml());
+    setHtml("conclusion-lead", conclusionLeadHtml(a, b));
     setHtml("conclusion-chart", conclusionChartHtml(a, b));
     setHtml("conclusion-out", conclusionHtml(a, b));
     setHtml("power-out", powerOut(a, b));

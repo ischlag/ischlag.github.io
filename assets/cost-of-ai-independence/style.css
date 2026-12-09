@@ -756,3 +756,62 @@ table.chart td.tps-c { padding-left: 1rem; text-align: left; }
 .bench-notes > summary::-webkit-details-marker { display: none; }
 .bench-notes > summary:hover, .bench-notes[open] > summary { color: var(--text); }
 .bench-notes .footnotes { margin-top: 0.5rem; }
+
+/* Conclusion "2030 at a glance" 3-column summary card */
+.glance-card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 1rem 1.2rem 1.1rem;
+  margin: 1.25rem 0 1.4rem;
+  font-family: var(--sans);
+}
+#ti-article .prose p.glance-h, #ti-article p.glance-h {
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  max-width: none;
+  margin: 0 0 0.85rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--rule);
+  color: var(--text);
+}
+.glance-h span { color: var(--muted); font-size: 0.82rem; margin-left: 0.4rem; }
+.glance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+}
+.glance-col { min-width: 0; }
+.glance-l {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+.glance-v {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--sc-future);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 0.35rem;
+}
+.glance-ctx {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--text);
+  margin-bottom: 0.3rem;
+}
+.glance-sub {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 720px) {
+  .glance-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .glance-col + .glance-col { padding-top: 0.9rem; border-top: 1px solid var(--rule); }
+}
