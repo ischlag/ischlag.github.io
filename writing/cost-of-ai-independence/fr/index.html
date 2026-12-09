@@ -6,7 +6,7 @@ noindex: true
 sitemap: false
 description: Une estimation du matériel, de l'énergie et du capital dont la Suisse a besoin pour répondre à sa propre demande en IA, aujourd'hui et en 2030.
 ---
-<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=19" | relative_url }}">
+<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=20" | relative_url }}">
 <div id="ti-article">
 
   <header class="hero">
@@ -188,10 +188,12 @@ description: Une estimation du matériel, de l'énergie et du capital dont la Su
           <div class="col"><h3 class="col-h">Aujourd'hui</h3><div id="cost-today" class="controls"></div></div>
           <div class="col"><h3 class="col-h">2030</h3><div id="cost-future" class="controls"></div></div>
         </div>
-        <h3 class="sub-h" id="cost-table-h">Coût pour servir la demande nationale estimée, par système</h3>
-        <div id="cost-table" class="out"></div>
-        <p class="note">Chaque ligne est une manière de couvrir toute la demande : le nombre de systèmes de ce type, leur coût d'achat et le coût annuel de leur électricité, aujourd'hui et en 2030. Les lignes marquées (estimation), * et ** portent les réserves indiquées à l'étape 4.</p>
-        <div id="token-price-note" class="footnotes"></div>
+        <div id="cost-out" class="out"></div>
+        <details class="bench-notes all-sys-details">
+          <summary>Comparer les coûts de matériel et d'électricité pour tous les systèmes</summary>
+          <div id="cost-table" class="out"></div>
+          <p class="note">Chaque ligne est une manière de couvrir toute la demande : le nombre de systèmes de ce type, leur coût d'achat et le coût annuel de leur électricité, aujourd'hui et en 2030. Les lignes marquées (estimation), * et ** portent les réserves indiquées à l'étape 4.</p>
+        </details>
         <div class="why-data" hidden>
           <p id="why-today-price">Le prix industriel 2025 pour les consommateurs suisses dépassant 20 GWh par an&nbsp;<a class="cite" href="#ref-26">[26]</a>, sans le supplément réseau pour les énergies renouvelables de 2,3 centimes (les centres de données électro-intensifs bénéficient généralement d'un remboursement intégral en vertu de l'art. 39 LEne ; avec le supplément, il est de 0,213 CHF). C'est une borne supérieure prudente : une installation de 500 MW raccordée au réseau de transport à très haute tension via des contrats de gros ou des PPA paierait probablement plutôt entre 0,10 et 0,14 CHF par kWh.</p>
           <p id="why-future-price">Le prix industriel a doublé au cours des dix années allant jusqu'à 2025&nbsp;<a class="cite" href="#ref-26">[26]</a>, soit une hausse d'environ un centime par an, ce qui donne linéairement 0,24 CHF en 2030. Cette pente sur dix ans a été fortement influencée par la crise énergétique de 2022 à 2023, et les tarifs régulés d'ElCom et de Swissgrid ont baissé entre 2025 et 2027, si bien que 0,24 CHF constitue un scénario haut, même si nous le jugeons plausible si la production d'électricité ne croît pas aussi vite que la construction de centres de données.</p>
@@ -305,5 +307,5 @@ description: Une estimation du matériel, de l'énergie et du capital dont la Su
     <div class="wrap"><p>Tous les chiffres sont des estimations. Décembre 2026. <a href="{{ "/writing/" | relative_url }}">&larr; Tous les articles</a></p></div>
   </footer>
 </div>
-<script src="{{ "/assets/cost-of-ai-independence/model.js?v=19" | relative_url }}"></script>
-<script src="{{ "/assets/cost-of-ai-independence/app-fr.js?v=19" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/model.js?v=20" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/app-fr.js?v=20" | relative_url }}"></script>

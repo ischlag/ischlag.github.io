@@ -6,7 +6,7 @@ noindex: true
 sitemap: false
 description: Eine Schätzung von Hardware, Energie und Kapital, die die Schweiz braucht, um ihren eigenen Bedarf an KI zu decken, heute und 2030.
 ---
-<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=19" | relative_url }}">
+<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=20" | relative_url }}">
 <div id="ti-article">
 
   <header class="hero">
@@ -188,10 +188,12 @@ description: Eine Schätzung von Hardware, Energie und Kapital, die die Schweiz 
           <div class="col"><h3 class="col-h">Heute</h3><div id="cost-today" class="controls"></div></div>
           <div class="col"><h3 class="col-h">2030</h3><div id="cost-future" class="controls"></div></div>
         </div>
-        <h3 class="sub-h" id="cost-table-h">Kosten zur Deckung des geschätzten nationalen Bedarfs, nach System</h3>
-        <div id="cost-table" class="out"></div>
-        <p class="note">Jede Zeile ist eine Möglichkeit, den gesamten Bedarf zu decken: die Anzahl Systeme dieses Typs, ihre Anschaffungskosten und ihre jährlichen Stromkosten, heute und 2030. Mit (Schätzung), * und ** markierte Zeilen unterliegen den in Schritt 4 genannten Einschränkungen.</p>
-        <div id="token-price-note" class="footnotes"></div>
+        <div id="cost-out" class="out"></div>
+        <details class="bench-notes all-sys-details">
+          <summary>Hardware- und Stromkosten über alle Systeme vergleichen</summary>
+          <div id="cost-table" class="out"></div>
+          <p class="note">Jede Zeile ist eine Möglichkeit, den gesamten Bedarf zu decken: die Anzahl Systeme dieses Typs, ihre Anschaffungskosten und ihre jährlichen Stromkosten, heute und 2030. Mit (Schätzung), * und ** markierte Zeilen unterliegen den in Schritt 4 genannten Einschränkungen.</p>
+        </details>
         <div class="why-data" hidden>
           <p id="why-today-price">Der Industriestrompreis 2025 für Schweizer Grossverbraucher über 20 GWh pro Jahr&nbsp;<a class="cite" href="#ref-26">[26]</a>, ohne den Netzzuschlag von 2.3 Rappen (stromintensive Rechenzentren haben nach Art. 39 EnG in der Regel Anspruch auf volle Rückerstattung; mit Zuschlag sind es CHF 0.213). Dies ist eine konservative Obergrenze: Eine 500-MW-Anlage am Höchstspannungsnetz mit Grosshandels- oder PPA-Verträgen würde eher CHF 0.10 bis 0.14 pro kWh zahlen.</p>
           <p id="why-future-price">Der Industriestrompreis hat sich in den zehn Jahren bis 2025 verdoppelt&nbsp;<a class="cite" href="#ref-26">[26]</a>, ein Anstieg von rund einem Rappen pro Jahr, was linear auf CHF 0.24 im Jahr 2030 führt. Diese zehnjährige Steigung war stark von der Energiekrise 2022 bis 2023 geprägt, und regulierte ElCom- und Swissgrid-Tarife sind für 2025 bis 2027 gesunken, sodass CHF 0.24 ein oberes Szenario darstellt, das wir aber für plausibel halten, falls die Stromerzeugung nicht so schnell wächst wie der Ausbau von Rechenzentren.</p>
@@ -305,5 +307,5 @@ description: Eine Schätzung von Hardware, Energie und Kapital, die die Schweiz 
     <div class="wrap"><p>Alle Zahlen sind Schätzungen. Dezember 2026. <a href="{{ "/writing/" | relative_url }}">&larr; Alle Beiträge</a></p></div>
   </footer>
 </div>
-<script src="{{ "/assets/cost-of-ai-independence/model.js?v=19" | relative_url }}"></script>
-<script src="{{ "/assets/cost-of-ai-independence/app-de.js?v=19" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/model.js?v=20" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/app-de.js?v=20" | relative_url }}"></script>

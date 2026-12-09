@@ -31,6 +31,9 @@
   --m-mid-soft: #b3e2d5;
   --m-small: #d55e00;
   --m-small-soft: #f2cab0;
+  --c-hw: #0072b2;
+  --c-ops: #7fb3d0;
+  --c-elec: #d55e00;
   --bar-bg: rgba(254, 254, 254, 0.94);
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -720,6 +723,22 @@ table.chart td.tps-c { padding-left: 1rem; text-align: left; }
 .all-sys-details { margin-top: 1.5rem; }
 .all-sys-details > summary { font-size: 0.88rem; }
 .all-sys-details[open] > summary { margin-bottom: 0.75rem; }
+
+.c-hw { background: var(--c-hw); }
+.c-ops { background: var(--c-ops); }
+.c-elec { background: var(--c-elec); }
+.cost-card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 1rem 1.15rem;
+  margin: 1.25rem 0 0;
+}
+.cost-card-h { margin: 0 0 0.55rem; font-size: 0.92rem; color: var(--text); }
+.cost-legend { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin: 0.55rem 0 0.85rem; font-size: 0.84rem; color: var(--muted); }
+.cost-legend strong { color: var(--text); }
+.cost-tok { margin: 0; padding-top: 0.75rem; border-top: 1px solid var(--rule); font-size: 0.88rem; line-height: 1.5; color: var(--text); }
+.cost-tok .cost-assump { display: block; margin-top: 0.35rem; font-size: 0.8rem; color: var(--muted); }
 
 .bench-notes { margin-top: 0.75rem; }
 .bench-notes > summary {

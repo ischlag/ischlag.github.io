@@ -6,7 +6,7 @@ noindex: true
 sitemap: false
 description: Una stima dell'hardware, dell'energia e del capitale di cui la Svizzera ha bisogno per soddisfare la propria domanda di IA, oggi e nel 2030.
 ---
-<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=19" | relative_url }}">
+<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=20" | relative_url }}">
 <div id="ti-article">
 
   <header class="hero">
@@ -188,10 +188,12 @@ description: Una stima dell'hardware, dell'energia e del capitale di cui la Sviz
           <div class="col"><h3 class="col-h">Oggi</h3><div id="cost-today" class="controls"></div></div>
           <div class="col"><h3 class="col-h">2030</h3><div id="cost-future" class="controls"></div></div>
         </div>
-        <h3 class="sub-h" id="cost-table-h">Costo per soddisfare la domanda nazionale stimata, per sistema</h3>
-        <div id="cost-table" class="out"></div>
-        <p class="note">Ogni riga rappresenta un modo per soddisfare l'intera domanda: il numero di sistemi di quel tipo, il loro costo d'acquisto e il costo annuo dell'elettricità, oggi e nel 2030. Le righe contrassegnate con (stima), * e ** riportano le avvertenze indicate nel passo 4.</p>
-        <div id="token-price-note" class="footnotes"></div>
+        <div id="cost-out" class="out"></div>
+        <details class="bench-notes all-sys-details">
+          <summary>Confrontare i costi di hardware ed elettricità per tutti i sistemi</summary>
+          <div id="cost-table" class="out"></div>
+          <p class="note">Ogni riga rappresenta un modo per soddisfare l'intera domanda: il numero di sistemi di quel tipo, il loro costo d'acquisto e il costo annuo dell'elettricità, oggi e nel 2030. Le righe contrassegnate con (stima), * e ** riportano le avvertenze indicate nel passo 4.</p>
+        </details>
         <div class="why-data" hidden>
           <p id="why-today-price">Il prezzo industriale del 2025 per i consumatori svizzeri sopra i 20 GWh all'anno&nbsp;<a class="cite" href="#ref-26">[26]</a>, senza il supplemento rete per le rinnovabili di 2,3 centesimi (i centri di calcolo ad alta intensità elettrica hanno generalmente diritto al rimborso integrale ai sensi dell'art. 39 LEne; con il supplemento è CHF 0,213). Si tratta di un limite superiore prudenziale: un impianto da 500 MW collegato alla rete di trasmissione ad alta tensione con contratti all'ingrosso o PPA pagherebbe probabilmente tra CHF 0,10 e 0,14 per kWh.</p>
           <p id="why-future-price">Il prezzo industriale è raddoppiato nei dieci anni fino al 2025&nbsp;<a class="cite" href="#ref-26">[26]</a>, un aumento di circa un centesimo all'anno, che linearmente porta a CHF 0,24 nel 2030. Quell'andamento decennale è stato fortemente influenzato dalla crisi energetica del 2022-2023 e le tariffe regolate di ElCom e Swissgrid sono diminuite nel 2025-2027, quindi CHF 0,24 è uno scenario alto, anche se riteniamo sia plausibile qualora la produzione elettrica non crescesse tanto rapidamente quanto la costruzione di centri di calcolo.</p>
@@ -305,5 +307,5 @@ description: Una stima dell'hardware, dell'energia e del capitale di cui la Sviz
     <div class="wrap"><p>Tutte le cifre sono stime. Dicembre 2026. <a href="{{ "/writing/" | relative_url }}">&larr; Tutti gli articoli</a></p></div>
   </footer>
 </div>
-<script src="{{ "/assets/cost-of-ai-independence/model.js?v=19" | relative_url }}"></script>
-<script src="{{ "/assets/cost-of-ai-independence/app-it.js?v=19" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/model.js?v=20" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/app-it.js?v=20" | relative_url }}"></script>

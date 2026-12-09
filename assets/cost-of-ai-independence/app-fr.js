@@ -728,10 +728,22 @@
   // Ballpark all-in price per 1M output tokens for the selected system and model
   // (4-year hardware depreciation, +40% for facility/network/storage/ops,
   // 24/7 electricity at 2030 price, 0.85 CHF/USD, and 30% gross margin).
-  function tokenPriceNoteHtml(b) {
+  function costOut(a, b) {
     var sys = M.SYSTEMS[ref.sys], mod = M.MODELS[ref.model];
-    var rb = refRow(b);
-    if (!rb.tps || !rb.totalMW) return "";
+    var ra = refRow(a), rb = refRow(b);
+    if (!ra.hardware || !rb.hardware) {
+      return '<p class="ref-line">Pour ' + refName() + ' (<a href="#machines">modifier à l\'étape 4</a>) : non mesuré sur InferenceX, aucune estimation de coût n\'est donc affichée.</p>';
+    }
+    var mark = MARK[ra.kind];
+    function col(label, r, sc) {
+      return '<div class="col"><h3 class="col-h">' + label + '</h3><div class="figs">' +
+        figure("Matériel, achat unique", range(r.hardware, usd) + mark, range(r.systems, int) + " " + unitWord(sys, r) + " seuls") +
+        figure("Électricité par an", range(r.elecYear, chf) + mark, "à " + fixed(sc.input.price, 2) + " CHF par kWh") +
+        "</div></div>";
+    }
+    var h = '<p class="ref-line">Pour <strong>' + refName() + '</strong> (<a href="#machines">modifier à l\'étape 4</a>) :</p>' +
+      '<div class="pair">' + col("Aujourd'hui", ra, a) + col("2030", rb, b) + "</div>";
+
     var tpsMid = (rb.tps[0] + rb.tps[1]) / 2;
     var tokYearFull = tpsMid * sys.gpus * 8760 * 3600;
     var hwMid = (sys.costM[0] + sys.costM[1]) / 2 * 1e6;
@@ -744,10 +756,19 @@
     var priceFull = beFull / 0.7;
     var priceUtil = beUtil / 0.7;
     function p(v) { return "$" + fixed(v, v < 1 ? 2 : (v < 10 ? 2 : 1)); }
-    return "<p><strong>Ordre de grandeur du prix par million de tokens de sortie (" + esc(sys.label) + " servant " + esc(mod.label) + ").</strong> " +
-      "En supposant un amortissement du matériel sur 4 ans (prix médian), 40\u00a0% en sus pour la construction du centre de données, le réseau, le stockage et l'exploitation, plus l'électricité 2030 (convertie à 0,85 CHF par USD), " +
-      "le coût au seuil de rentabilité est d'environ " + p(beFull) + " par million de tokens de sortie à pleine utilisation 24h/24 et 7j/7 et d'environ " + p(beUtil) + " à " + pct(b.utilisation) + " d'utilisation (heures de travail suisses uniquement). " +
-      "L'ajout d'une marge opérateur de 30\u00a0% situe le prix de vente entre environ " + p(priceFull) + " et " + p(priceUtil) + " par million de tokens de sortie (incluant également les tokens d'entrée, puisque toutes les puces de prefill sont comptées).</p>";
+    var hwFrac = hwYr / totalYr, opsFrac = infraOpsYr / totalYr, elecFrac = elecYrUSD / totalYr;
+    h += '<div class="cost-card">' +
+      '<p class="cost-card-h"><strong>Répartition du coût annualisé en 2030</strong> (estimation illustrative du coût complet)</p>' +
+      stack([{ cls: "c-hw", frac: hwFrac }, { cls: "c-ops", frac: opsFrac }, { cls: "c-elec", frac: elecFrac }]) +
+      '<div class="cost-legend">' +
+      '<span><span class="sw c-hw" aria-hidden="true"></span><strong>' + int(hwFrac * 100) + '\u00a0%</strong> matériel (amorti sur 4 ans)</span>' +
+      '<span><span class="sw c-ops" aria-hidden="true"></span><strong>' + int(opsFrac * 100) + '\u00a0%</strong> bâtiment, réseau et exploitation</span>' +
+      '<span><span class="sw c-elec" aria-hidden="true"></span><strong>' + int(elecFrac * 100) + '\u00a0%</strong> électricité suisse (' + fixed(b.input.price, 2) + ' CHF/kWh)</span>' +
+      '</div>' +
+      '<p class="cost-tok"><strong>Ordre de grandeur du prix par million de tokens de sortie :</strong> seuil de rentabilité autour de <strong>' + p(beFull) + "</strong> à pleine charge 24/7 et d'environ <strong>" + p(beUtil) + "</strong> à " + pct(b.utilisation) + " d'utilisation (heures de travail suisses uniquement). Avec 30\u00a0% de marge opérateur, le prix de vente se situe entre environ <strong>" + p(priceFull) + " et " + p(priceUtil) + "</strong> par million de tokens de sortie." +
+      '<span class="cost-assump">Hypothèses : amortissement du matériel sur 4 ans (prix médian), 40\u00a0% en sus pour la construction du centre de données, le réseau, le stockage et l\'exploitation, électricité 2030 convertie à 0,85 CHF par USD. Inclut les tokens d\'entrée, puisque toutes les puces de prefill sont comptées.</span></p>' +
+      "</div>";
+    return h;
   }
 
   // ---- Wiring ------------------------------------------------------------
@@ -773,12 +794,11 @@
       { title: "Puissance, avec surcoût", f: function (r) { return r.totalMW ? range(r.totalMW, mw) + " MW" : "Non mesuré"; } },
       { title: "Énergie par an", f: function (r) { return r.totalMW ? ctxRange(ctxPair(r), "twhYear", function (v) { return v > 0 && v < 0.005 ? "<0,01" : twh(v); }) + " TWh" : "Non mesuré"; } }
     ], false));
-    setText("cost-table-h", "Coût pour servir la demande nationale estimée (" + tokens(a.total) + " tokens/jour aujourd'hui, " + tokens(b.total) + " en 2030), par système");
+    setHtml("cost-out", costOut(a, b));
     setHtml("cost-table", fullTable(a, b, [COL_SYSTEMS,
       { title: "Matériel, achat unique", f: function (r) { return r.hardware ? range(r.hardware, usd) : "Non mesuré"; } },
       { title: "Électricité par an", f: function (r) { return r.elecYear ? range(r.elecYear, chf) : "Non mesuré"; } }
     ], false));
-    setHtml("token-price-note", tokenPriceNoteHtml(b));
     setHtml("summary", summaryHtml(a, b));
     syncResets();
     alignPairs();

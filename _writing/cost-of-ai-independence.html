@@ -7,7 +7,7 @@ draft: true
 noindex: true
 sitemap: false
 ---
-<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=19" | relative_url }}">
+<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=20" | relative_url }}">
 <div id="ti-article">
 
   <header class="hero">
@@ -188,10 +188,12 @@ sitemap: false
           <div class="col"><h3 class="col-h">Today</h3><div id="cost-today" class="controls"></div></div>
           <div class="col"><h3 class="col-h">2030</h3><div id="cost-future" class="controls"></div></div>
         </div>
-        <h3 class="sub-h" id="cost-table-h">Cost to serve the estimated national demand, by system</h3>
-        <div id="cost-table" class="out"></div>
-        <p class="note">Each row is one way to serve the whole demand: the number of systems of that type, what they cost to buy, and what their electricity costs per year, today and in 2030. Rows marked (estimate), * and ** carry the caveats given in step 4.</p>
-        <div id="token-price-note" class="footnotes"></div>
+        <div id="cost-out" class="out"></div>
+        <details class="bench-notes all-sys-details">
+          <summary>Compare hardware and electricity costs across all systems</summary>
+          <div id="cost-table" class="out"></div>
+          <p class="note">Each row is one way to serve the whole demand: the number of systems of that type, what they cost to buy, and what their electricity costs per year, today and in 2030. Rows marked (estimate), * and ** carry the caveats given in step 4.</p>
+        </details>
         <div class="why-data" hidden>
           <p id="why-today-price">The 2025 industrial price for Swiss consumers above 20 GWh a year&nbsp;<a class="cite" href="#ref-26">[26]</a>, without the renewable surcharge of 2.3 centimes (electricity-intensive data centres generally qualify for a full refund under Art. 39 EnG; with the surcharge it is CHF 0.213). This is a conservative upper bound: a 500 MW facility connected to the high-voltage transmission grid on wholesale or PPA contracts would likely pay closer to CHF 0.10 to 0.14 per kWh.</p>
           <p id="why-future-price">The industrial price doubled in the ten years to 2025&nbsp;<a class="cite" href="#ref-26">[26]</a>, a rise of about one centime per year, which linearly gives CHF 0.24 in 2030. That ten-year slope was heavily shaped by the 2022 to 2023 energy crisis, and regulated ElCom and Swissgrid tariffs have fallen in 2025 to 2027, so CHF 0.24 is a high-side scenario, though we think it is plausible if electricity generation does not grow as quickly as data centre buildout.</p>
@@ -305,5 +307,5 @@ sitemap: false
     <div class="wrap"><p>All figures are estimates. December 2026. <a href="{{ "/writing/" | relative_url }}">&larr; All writing</a></p></div>
   </footer>
 </div>
-<script src="{{ "/assets/cost-of-ai-independence/model.js?v=19" | relative_url }}"></script>
-<script src="{{ "/assets/cost-of-ai-independence/app.js?v=19" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/model.js?v=20" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/app.js?v=20" | relative_url }}"></script>

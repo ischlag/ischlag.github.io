@@ -734,10 +734,22 @@
   // Ballpark all-in price per 1M output tokens for the selected system and model
   // (4-year hardware depreciation, +40% for facility/network/storage/ops,
   // 24/7 electricity at 2030 price, 0.85 CHF/USD, and 30% gross margin).
-  function tokenPriceNoteHtml(b) {
+  function costOut(a, b) {
     var sys = M.SYSTEMS[ref.sys], mod = M.MODELS[ref.model];
-    var rb = refRow(b);
-    if (!rb.tps || !rb.totalMW) return "";
+    var ra = refRow(a), rb = refRow(b);
+    if (!ra.hardware || !rb.hardware) {
+      return '<p class="ref-line">Für ' + refName() + ' (<a href="#machines">in Schritt 4 ändern</a>): auf InferenceX nicht gemessen, daher wird keine Kostenschätzung angezeigt.</p>';
+    }
+    var mark = MARK[ra.kind];
+    function col(label, r, sc) {
+      return '<div class="col"><h3 class="col-h">' + label + '</h3><div class="figs">' +
+        figure("Hardware, einmalig", range(r.hardware, usd) + mark, range(r.systems, int) + " " + unitWord(sys, r) + " allein") +
+        figure("Strom pro Jahr", range(r.elecYear, chf) + mark, "bei CHF " + fixed(sc.input.price, 2) + " pro kWh") +
+        "</div></div>";
+    }
+    var h = '<p class="ref-line">Für <strong>' + refName() + '</strong> (<a href="#machines">in Schritt 4 ändern</a>):</p>' +
+      '<div class="pair">' + col("Heute", ra, a) + col("2030", rb, b) + "</div>";
+
     var tpsMid = (rb.tps[0] + rb.tps[1]) / 2;
     var tokYearFull = tpsMid * sys.gpus * 8760 * 3600;
     var hwMid = (sys.costM[0] + sys.costM[1]) / 2 * 1e6;
@@ -750,10 +762,19 @@
     var priceFull = beFull / 0.7;
     var priceUtil = beUtil / 0.7;
     function p(v) { return "$" + fixed(v, v < 1 ? 2 : (v < 10 ? 2 : 1)); }
-    return "<p><strong>Grober Richtpreis pro 1 Million Ausgabe-Tokens (" + esc(sys.label) + " mit " + esc(mod.label) + ").</strong> " +
-      "Bei 4 Jahren Hardware-Abschreibung (Mittelwert des Preises), 40% Zuschlag für Rechenzentrumsbau, Netzwerk, Speicher und Betrieb sowie Strom zu 2030er Preisen (umgerechnet zu CHF 0.85 pro USD) " +
-      "liegen die Kostendeckungskosten bei rund " + p(beFull) + " pro Million Ausgabe-Tokens bei voller 24/7-Auslastung und bei rund " + p(beUtil) + " bei " + pct(b.utilisation) + " Auslastung (nur Schweizer Arbeitszeiten). " +
-      "Mit einer Betreibermarge von 30% ergibt sich ein Verkaufspreis von grob " + p(priceFull) + " bis " + p(priceUtil) + " pro Million Ausgabe-Tokens (einschliesslich Eingabe-Tokens, da alle Prefill-Chips mitgezählt werden).</p>";
+    var hwFrac = hwYr / totalYr, opsFrac = infraOpsYr / totalYr, elecFrac = elecYrUSD / totalYr;
+    h += '<div class="cost-card">' +
+      '<p class="cost-card-h"><strong>Wofür die annualisierten Kosten 2030 anfallen</strong> (illustrative Vollkosten)</p>' +
+      stack([{ cls: "c-hw", frac: hwFrac }, { cls: "c-ops", frac: opsFrac }, { cls: "c-elec", frac: elecFrac }]) +
+      '<div class="cost-legend">' +
+      '<span><span class="sw c-hw" aria-hidden="true"></span><strong>' + int(hwFrac * 100) + '%</strong> Hardware (4 Jahre Abschreibung)</span>' +
+      '<span><span class="sw c-ops" aria-hidden="true"></span><strong>' + int(opsFrac * 100) + '%</strong> Bau, Netzwerk &amp; Betrieb</span>' +
+      '<span><span class="sw c-elec" aria-hidden="true"></span><strong>' + int(elecFrac * 100) + '%</strong> Schweizer Strom (CHF ' + fixed(b.input.price, 2) + '/kWh)</span>' +
+      '</div>' +
+      '<p class="cost-tok"><strong>Grober Richtpreis pro 1 Million Ausgabe-Tokens:</strong> kostendeckend bei rund <strong>' + p(beFull) + "</strong> bei 24/7-Vollauslastung und rund <strong>" + p(beUtil) + "</strong> bei " + pct(b.utilisation) + " Auslastung (nur Schweizer Arbeitszeiten). Mit 30% Betreibermarge liegt der Verkaufspreis bei grob <strong>" + p(priceFull) + " bis " + p(priceUtil) + "</strong> pro 1 Million Ausgabe-Tokens." +
+      '<span class="cost-assump">Annahmen: 4 Jahre Hardware-Abschreibung (Mittelwert des Preises), 40% Zuschlag für Rechenzentrumsbau, Netzwerk, Speicher und Betrieb sowie Strom zu 2030er Preisen (CHF 0.85 pro USD). Schliesst Eingabe-Tokens ein, da alle Prefill-Chips mitgezählt werden.</span></p>' +
+      "</div>";
+    return h;
   }
 
   // ---- Wiring ------------------------------------------------------------
@@ -779,12 +800,11 @@
       { title: "Leistung, mit Zuschlag", f: function (r) { return r.totalMW ? range(r.totalMW, mw) + " MW" : "Nicht gemessen"; } },
       { title: "Energie pro Jahr", f: function (r) { return r.totalMW ? ctxRange(ctxPair(r), "twhYear", function (v) { return v > 0 && v < 0.005 ? "<0.01" : twh(v); }) + " TWh" : "Nicht gemessen"; } }
     ], false));
-    setText("cost-table-h", "Kosten zur Deckung des geschätzten nationalen Bedarfs (" + tokens(a.total) + " Tokens/Tag heute, " + tokens(b.total) + " im Jahr 2030), nach System");
+    setHtml("cost-out", costOut(a, b));
     setHtml("cost-table", fullTable(a, b, [COL_SYSTEMS,
       { title: "Hardware, einmalig", f: function (r) { return r.hardware ? range(r.hardware, usd) : "Nicht gemessen"; } },
       { title: "Strom pro Jahr", f: function (r) { return r.elecYear ? range(r.elecYear, chf) : "Nicht gemessen"; } }
     ], false));
-    setHtml("token-price-note", tokenPriceNoteHtml(b));
     setHtml("summary", summaryHtml(a, b));
     syncResets();
     alignPairs();

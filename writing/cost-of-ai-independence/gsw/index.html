@@ -6,7 +6,7 @@ noindex: true
 sitemap: false
 description: E Schätzig vo Hardware, Energie und Kapital, wo d Schwiiz bruucht, zum ihre eigene Bedarf a KI z decke, hüt und 2030.
 ---
-<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=19" | relative_url }}">
+<link rel="stylesheet" href="{{ "/assets/cost-of-ai-independence/style.css?v=20" | relative_url }}">
 <div id="ti-article">
 
   <header class="hero">
@@ -188,10 +188,12 @@ description: E Schätzig vo Hardware, Energie und Kapital, wo d Schwiiz bruucht,
           <div class="col"><h3 class="col-h">Hüt</h3><div id="cost-today" class="controls"></div></div>
           <div class="col"><h3 class="col-h">2030</h3><div id="cost-future" class="controls"></div></div>
         </div>
-        <h3 class="sub-h" id="cost-table-h">Chöschte zum de gschätzti nationali Bedarf z decke, nach System</h3>
-        <div id="cost-table" class="out"></div>
-        <p class="note">Jedi Ziile isch e Möglichkeit, de ganz Bedarf z decke: d Aazahl System vo däm Typ, ihri Aaschaffigschöschte und ihri jährliche Stromchöschte, hüt und 2030. Mit (Schätzig), * und ** markierti Ziile underliiged de i Schritt 4 gnännte Iischränkige.</p>
-        <div id="token-price-note" class="footnotes"></div>
+        <div id="cost-out" class="out"></div>
+        <details class="bench-notes all-sys-details">
+          <summary>Hardware- und Stromchöschte über alli System vergliiche</summary>
+          <div id="cost-table" class="out"></div>
+          <p class="note">Jedi Ziile isch e Möglichkeit, de ganz Bedarf z decke: d Aazahl System vo däm Typ, ihri Aaschaffigschöschte und ihri jährliche Stromchöschte, hüt und 2030. Mit (Schätzig), * und ** markierti Ziile underliiged de i Schritt 4 gnännte Iischränkige.</p>
+        </details>
         <div class="why-data" hidden>
           <p id="why-today-price">De Industriestrompriis 2025 für Schwiizer Grossverbruucher über 20 GWh pro Jahr&nbsp;<a class="cite" href="#ref-26">[26]</a>, ohni de Netzzueschlag vo 2.3 Rappe (stromintensivi Rächezäntre händ nach Art. 39 EnG i de Regle Aaspruch uf volli Rückerstattig; mit Zueschlag sinds CHF 0.213). Das isch e konservativi Obergränze: E 500-MW-Aalag am Höchschtspannigsnetz mit Grosshandels- oder PPA-Verträg würd ehnder CHF 0.10 bis 0.14 pro kWh zahle.</p>
           <p id="why-future-price">De Industriestrompriis hät sich i de zäh Jahr bis 2025 verdopplet&nbsp;<a class="cite" href="#ref-26">[26]</a>, en Aastiig vo rund eim Rappe pro Jahr, was linear uf CHF 0.24 im Jahr 2030 füehrt. Die zähjährig Stiigig isch starch vo de Energiekriise 2022 bis 2023 prägt gsii, und regulierti ElCom- und Swissgrid-Tariif sind für 2025 bis 2027 gsunke, sodass CHF 0.24 es obers Szenario darstellt, wo mir aber für plausibel halted, falls d Stromerzügig nöd so schnäll wachst wie de Usbou vo Rächezäntre.</p>
@@ -305,5 +307,5 @@ description: E Schätzig vo Hardware, Energie und Kapital, wo d Schwiiz bruucht,
     <div class="wrap"><p>Alli Zahle sind Schätzige. Dezämber 2026. <a href="{{ "/writing/" | relative_url }}">&larr; Alli Biiträg</a></p></div>
   </footer>
 </div>
-<script src="{{ "/assets/cost-of-ai-independence/model.js?v=19" | relative_url }}"></script>
-<script src="{{ "/assets/cost-of-ai-independence/app-gsw.js?v=19" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/model.js?v=20" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/app-gsw.js?v=20" | relative_url }}"></script>

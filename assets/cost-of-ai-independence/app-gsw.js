@@ -734,10 +734,22 @@
   // Ballpark all-in price per 1M output tokens for the selected system and model
   // (4-year hardware depreciation, +40% for facility/network/storage/ops,
   // 24/7 electricity at 2030 price, 0.85 CHF/USD, and 30% gross margin).
-  function tokenPriceNoteHtml(b) {
+  function costOut(a, b) {
     var sys = M.SYSTEMS[ref.sys], mod = M.MODELS[ref.model];
-    var rb = refRow(b);
-    if (!rb.tps || !rb.totalMW) return "";
+    var ra = refRow(a), rb = refRow(b);
+    if (!ra.hardware || !rb.hardware) {
+      return '<p class="ref-line">Für ' + refName() + ' (<a href="#machines">i Schritt 4 ändere</a>): uf InferenceX nöd gmässe, drum wird kei Chöschteschätzig aazeigt.</p>';
+    }
+    var mark = MARK[ra.kind];
+    function col(label, r, sc) {
+      return '<div class="col"><h3 class="col-h">' + label + '</h3><div class="figs">' +
+        figure("Hardware, eimalig", range(r.hardware, usd) + mark, range(r.systems, int) + " " + unitWord(sys, r) + " allei") +
+        figure("Strom pro Jahr", range(r.elecYear, chf) + mark, "bi CHF " + fixed(sc.input.price, 2) + " pro kWh") +
+        "</div></div>";
+    }
+    var h = '<p class="ref-line">Für <strong>' + refName() + '</strong> (<a href="#machines">i Schritt 4 ändere</a>):</p>' +
+      '<div class="pair">' + col("Hüt", ra, a) + col("2030", rb, b) + "</div>";
+
     var tpsMid = (rb.tps[0] + rb.tps[1]) / 2;
     var tokYearFull = tpsMid * sys.gpus * 8760 * 3600;
     var hwMid = (sys.costM[0] + sys.costM[1]) / 2 * 1e6;
@@ -750,10 +762,19 @@
     var priceFull = beFull / 0.7;
     var priceUtil = beUtil / 0.7;
     function p(v) { return "$" + fixed(v, v < 1 ? 2 : (v < 10 ? 2 : 1)); }
-    return "<p><strong>Grobe Richtpriis pro 1 Million Usgab-Tokens (" + esc(sys.label) + " mit " + esc(mod.label) + ").</strong> " +
-      "Bi 4 Jahr Hardware-Abschriibig (Mittelwärt vom Priis), 40% Zueschlag für Rächezäntrumsbou, Netzwärch, Spiicher und Betriib sowie Strom zu 2030er Priise (umgrächnet zu CHF 0.85 pro USD) " +
-      "liiged d Chöschtedeckigschöschte bi rund " + p(beFull) + " pro Million Usgab-Tokens bi voller 24/7-Usglaschtig und bi rund " + p(beUtil) + " bi " + pct(b.utilisation) + " Usglaschtig (nur Schwiizer Arbetsziite). " +
-      "Mit ere Betriibermarge vo 30% ergit sich en Verchaufspriis vo grob " + p(priceFull) + " bis " + p(priceUtil) + " pro Million Usgab-Tokens (iischliesslich Iigab-Tokens, wil alli Prefill-Chips mitzält wärded).</p>";
+    var hwFrac = hwYr / totalYr, opsFrac = infraOpsYr / totalYr, elecFrac = elecYrUSD / totalYr;
+    h += '<div class="cost-card">' +
+      '<p class="cost-card-h"><strong>Wofür d annualisierte Chöschte 2030 aafalled</strong> (illustrativi Vollchöschte)</p>' +
+      stack([{ cls: "c-hw", frac: hwFrac }, { cls: "c-ops", frac: opsFrac }, { cls: "c-elec", frac: elecFrac }]) +
+      '<div class="cost-legend">' +
+      '<span><span class="sw c-hw" aria-hidden="true"></span><strong>' + int(hwFrac * 100) + '%</strong> Hardware (4 Jahr Abschriibig)</span>' +
+      '<span><span class="sw c-ops" aria-hidden="true"></span><strong>' + int(opsFrac * 100) + '%</strong> Bou, Netzwärch &amp; Betriib</span>' +
+      '<span><span class="sw c-elec" aria-hidden="true"></span><strong>' + int(elecFrac * 100) + '%</strong> Schwiizer Strom (CHF ' + fixed(b.input.price, 2) + '/kWh)</span>' +
+      '</div>' +
+      '<p class="cost-tok"><strong>Grobe Richtpriis pro 1 Million Usgab-Tokens:</strong> chöschtedeckend bi rund <strong>' + p(beFull) + "</strong> bi 24/7-Vollusglaschtig und rund <strong>" + p(beUtil) + "</strong> bi " + pct(b.utilisation) + " Usglaschtig (nur Schwiizer Arbetsziite). Mit 30% Betriibermarge liit de Verchaufspriis bi grob <strong>" + p(priceFull) + " bis " + p(priceUtil) + "</strong> pro 1 Million Usgab-Tokens." +
+      '<span class="cost-assump">Annahme: 4 Jahr Hardware-Abschriibig (Mittelwärt vom Priis), 40% Zueschlag für Rächezäntrumsbou, Netzwärch, Spiicher und Betriib sowie Strom zu 2030er Priise (CHF 0.85 pro USD). Schlüüsst Iigab-Tokens ii, wil alli Prefill-Chips mitzält wärded.</span></p>' +
+      "</div>";
+    return h;
   }
 
   // ---- Wiring ------------------------------------------------------------
@@ -779,12 +800,11 @@
       { title: "Leischtig, mit Zueschlag", f: function (r) { return r.totalMW ? range(r.totalMW, mw) + " MW" : "Nöd gmässe"; } },
       { title: "Energie pro Jahr", f: function (r) { return r.totalMW ? ctxRange(ctxPair(r), "twhYear", function (v) { return v > 0 && v < 0.005 ? "<0.01" : twh(v); }) + " TWh" : "Nöd gmässe"; } }
     ], false));
-    setText("cost-table-h", "Chöschte zum de gschätzti nationali Bedarf z decke (" + tokens(a.total) + " Tokens/Tag hüt, " + tokens(b.total) + " im Jahr 2030), nach System");
+    setHtml("cost-out", costOut(a, b));
     setHtml("cost-table", fullTable(a, b, [COL_SYSTEMS,
       { title: "Hardware, eimalig", f: function (r) { return r.hardware ? range(r.hardware, usd) : "Nöd gmässe"; } },
       { title: "Strom pro Jahr", f: function (r) { return r.elecYear ? range(r.elecYear, chf) : "Nöd gmässe"; } }
     ], false));
-    setHtml("token-price-note", tokenPriceNoteHtml(b));
     setHtml("summary", summaryHtml(a, b));
     syncResets();
     alignPairs();

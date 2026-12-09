@@ -697,10 +697,22 @@
   // Ballpark all-in price per 1M output tokens for the selected system and model
   // (4-year hardware depreciation, +40% for facility/network/storage/ops,
   // 24/7 electricity at 2030 price, 0.85 CHF/USD, and 30% gross margin).
-  function tokenPriceNoteHtml(b) {
+  function costOut(a, b) {
     var sys = M.SYSTEMS[ref.sys], mod = M.MODELS[ref.model];
-    var rb = refRow(b);
-    if (!rb.tps || !rb.totalMW) return "";
+    var ra = refRow(a), rb = refRow(b);
+    if (!ra.hardware || !rb.hardware) {
+      return '<p class="ref-line">For ' + refName() + ' (<a href="#machines">change in step 4</a>): not measured on InferenceX, so no cost estimate is shown.</p>';
+    }
+    var mark = MARK[ra.kind];
+    function col(label, r, sc) {
+      return '<div class="col"><h3 class="col-h">' + label + '</h3><div class="figs">' +
+        figure("Hardware, bought once", range(r.hardware, usd) + mark, range(r.systems, int) + " " + unitWord(sys, r) + " alone") +
+        figure("Electricity per year", range(r.elecYear, chf) + mark, "at CHF " + fixed(sc.input.price, 2) + " per kWh") +
+        "</div></div>";
+    }
+    var h = '<p class="ref-line">For <strong>' + refName() + '</strong> (<a href="#machines">change in step 4</a>):</p>' +
+      '<div class="pair">' + col("Today", ra, a) + col("2030", rb, b) + "</div>";
+
     var tpsMid = (rb.tps[0] + rb.tps[1]) / 2;
     var tokYearFull = tpsMid * sys.gpus * 8760 * 3600;
     var hwMid = (sys.costM[0] + sys.costM[1]) / 2 * 1e6;
@@ -713,10 +725,19 @@
     var priceFull = beFull / 0.7;
     var priceUtil = beUtil / 0.7;
     function p(v) { return "$" + fixed(v, v < 1 ? 2 : (v < 10 ? 2 : 1)); }
-    return "<p><strong>Ballpark price per 1 million output tokens (" + esc(sys.label) + " serving " + esc(mod.label) + ").</strong> " +
-      "Assuming 4-year hardware depreciation (midpoint price), 40% on top for data centre buildout, networking, storage, and operations, plus 2030 electricity (converted at CHF 0.85 per USD), " +
-      "the break-even cost is about " + p(beFull) + " per million output tokens at full 24/7 utilisation and about " + p(beUtil) + " at " + pct(b.utilisation) + " utilisation (Swiss working hours only). " +
-      "Adding a 30% operator margin puts the selling price at roughly " + p(priceFull) + " to " + p(priceUtil) + " per million output tokens (covering input tokens as well, since all prefill chips are counted).</p>";
+    var hwFrac = hwYr / totalYr, opsFrac = infraOpsYr / totalYr, elecFrac = elecYrUSD / totalYr;
+    h += '<div class="cost-card">' +
+      '<p class="cost-card-h"><strong>Where the annualised 2030 cost goes</strong> (illustrative full-cost view)</p>' +
+      stack([{ cls: "c-hw", frac: hwFrac }, { cls: "c-ops", frac: opsFrac }, { cls: "c-elec", frac: elecFrac }]) +
+      '<div class="cost-legend">' +
+      '<span><span class="sw c-hw" aria-hidden="true"></span><strong>' + int(hwFrac * 100) + '%</strong> hardware (4-yr depreciation)</span>' +
+      '<span><span class="sw c-ops" aria-hidden="true"></span><strong>' + int(opsFrac * 100) + '%</strong> buildout, networking &amp; ops</span>' +
+      '<span><span class="sw c-elec" aria-hidden="true"></span><strong>' + int(elecFrac * 100) + '%</strong> Swiss electricity (CHF ' + fixed(b.input.price, 2) + '/kWh)</span>' +
+      '</div>' +
+      '<p class="cost-tok"><strong>Ballpark price per 1 million output tokens:</strong> break-even is about <strong>' + p(beFull) + "</strong> at 24/7 full load and about <strong>" + p(beUtil) + "</strong> at " + pct(b.utilisation) + " utilisation (Swiss working hours only). Adding a 30% operator margin puts the selling price at roughly <strong>" + p(priceFull) + " to " + p(priceUtil) + "</strong> per 1 million output tokens." +
+      '<span class="cost-assump">Assumes 4-year hardware depreciation (midpoint price), 40% on top for data centre buildout, networking, storage, and operations, and 2030 electricity converted at CHF 0.85 per USD. Covers input tokens as well, since all prefill chips are counted.</span></p>' +
+      "</div>";
+    return h;
   }
 
   // ---- Wiring ------------------------------------------------------------
@@ -742,12 +763,11 @@
       { title: "Power, with overhead", f: function (r) { return r.totalMW ? range(r.totalMW, mw) + " MW" : "Not measured"; } },
       { title: "Energy per year", f: function (r) { return r.totalMW ? ctxRange(ctxPair(r), "twhYear", function (v) { return v > 0 && v < 0.005 ? "<0.01" : twh(v); }) + " TWh" : "Not measured"; } }
     ], false));
-    setText("cost-table-h", "Cost to serve the estimated national demand (" + tokens(a.total) + " tokens/day today, " + tokens(b.total) + " in 2030), by system");
+    setHtml("cost-out", costOut(a, b));
     setHtml("cost-table", fullTable(a, b, [COL_SYSTEMS,
       { title: "Hardware, bought once", f: function (r) { return r.hardware ? range(r.hardware, usd) : "Not measured"; } },
       { title: "Electricity per year", f: function (r) { return r.elecYear ? range(r.elecYear, chf) : "Not measured"; } }
     ], false));
-    setHtml("token-price-note", tokenPriceNoteHtml(b));
     setHtml("summary", summaryHtml(a, b));
     syncResets();
     alignPairs();
