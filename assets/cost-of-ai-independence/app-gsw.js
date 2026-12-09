@@ -640,7 +640,7 @@
       return "<p><strong>De Schwiizer Bedarf z decke, isch uf nationaler Ebeni i Riichwiiti.</strong> " + esc(sys.label) + " " + unitName(sys.unit, true) + " für es Modell vo de Grössi vo " + esc(mod.label) +
         ' sind uf InferenceX nöd gmässe worde; wäled Si i <a href="#machines">Schritt 4</a> es anders System oder Modell, zum da di aktuelle Hardware- und Energiezahle z gseh.</p>';
     }
-    return "<p><strong>De Schwiizer Bedarf z decke, isch uf nationaler Ebeni i Riichwiiti.</strong> Under däne Annahme bruuchts 2030 für es Modell vo de Grössi vo " + esc(mod.label) + " uf " + esc(sys.label) + " " + unitName(sys.unit, true) + " beträchtlichi nationali Infrastruktur, vergliichbar mit em ene grosse Verchehrsprojäkt oder em ene Chärnchraftwärchsblock, aber wiit chliiner als di Hunderte Milliarde, wo globali Hyperscaler jedes Jahr investiered.</p>";
+    return "<p><strong>De Schwiizer Bedarf z decke, isch uf nationaler Ebeni i Riichwiiti.</strong> Under de Standardannahme bruuchts 2030 für es Modell vo de Grössi vo " + esc(mod.label) + " uf " + esc(sys.label) + " " + unitName(sys.unit, true) + " beträchtlichi nationali Infrastruktur, vergliichbar mit em ene grosse Verchehrsprojäkt oder em ene Chärnchraftwärchsblock, aber wiit chliiner als di Hunderte Milliarde, wo globali Hyperscaler jedes Jahr investiered.</p>";
   }
 
   // Compact 3-column "2030 uf ein Blick" summary card with Swiss landmarks.

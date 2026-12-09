@@ -640,7 +640,7 @@
       return "<p><strong>Den Schweizer Bedarf zu decken, ist auf nationaler Ebene in Reichweite.</strong> " + esc(sys.label) + " " + unitName(sys.unit, true) + " für ein Modell der Grösse von " + esc(mod.label) +
         ' wurden auf InferenceX nicht gemessen; wählen Sie in <a href="#machines">Schritt 4</a> ein anderes System oder Modell, um hier die aktuellen Hardware- und Energiezahlen zu sehen.</p>';
     }
-    return "<p><strong>Den Schweizer Bedarf zu decken, ist auf nationaler Ebene in Reichweite.</strong> Unter diesen Annahmen braucht es 2030 für ein Modell der Grösse von " + esc(mod.label) + " auf " + esc(sys.label) + " " + unitName(sys.unit, true) + " beträchtliche nationale Infrastruktur, vergleichbar mit einem grossen Verkehrsprojekt oder einem Kernkraftwerksblock, aber weit kleiner als die Hunderte Milliarden, die globale Hyperscaler jedes Jahr investieren.</p>";
+    return "<p><strong>Den Schweizer Bedarf zu decken, ist auf nationaler Ebene in Reichweite.</strong> Unter den Standardannahmen braucht es 2030 für ein Modell der Grösse von " + esc(mod.label) + " auf " + esc(sys.label) + " " + unitName(sys.unit, true) + " beträchtliche nationale Infrastruktur, vergleichbar mit einem grossen Verkehrsprojekt oder einem Kernkraftwerksblock, aber weit kleiner als die Hunderte Milliarden, die globale Hyperscaler jedes Jahr investieren.</p>";
   }
 
   // Compact 3-column "2030 auf einen Blick" summary card with Swiss landmarks.

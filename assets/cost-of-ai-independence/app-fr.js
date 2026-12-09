@@ -639,7 +639,7 @@
       return "<p><strong>Couvrir la demande suisse est à portée de main à l'échelle nationale.</strong> Les " + unitPl(sys) + " " + esc(sys.label) + " servant un modèle de la taille de " + esc(mod.label) +
         ' n\'ont pas été mesurés sur InferenceX ; sélectionnez un autre système ou modèle à l\'<a href="#machines">étape 4</a> pour afficher ici les chiffres de matériel et d\'énergie.</p>';
     }
-    return "<p><strong>Couvrir la demande suisse est à portée de main à l'échelle nationale.</strong> Selon ces hypothèses, couvrir la demande suisse de 2030 pour un modèle de la taille de " + esc(mod.label) + " sur des " + unitPl(sys) + " " + esc(sys.label) + " appelle une infrastructure nationale substantielle, comparable à un grand projet de transport ou à un réacteur nucléaire, mais bien inférieure aux centaines de milliards que les hyperscalers mondiaux investissent chaque année.</p>";
+    return "<p><strong>Couvrir la demande suisse est à portée de main à l'échelle nationale.</strong> Selon les hypothèses par défaut, couvrir la demande suisse de 2030 pour un modèle de la taille de " + esc(mod.label) + " sur des " + unitPl(sys) + " " + esc(sys.label) + " appelle une infrastructure nationale substantielle, comparable à un grand projet de transport ou à un réacteur nucléaire, mais bien inférieure aux centaines de milliards que les hyperscalers mondiaux investissent chaque année.</p>";
   }
 
   // Compact 3-column "2030 en un coup d'œil" summary card with Swiss landmarks.

@@ -609,7 +609,7 @@
       return "<p><strong>Serving Swiss demand is within reach at national scale.</strong> " + esc(sys.label) + " " + sys.unit + "s serving a " + esc(mod.label) + "-sized model" +
         ' were not measured on InferenceX; select another system or model in <a href="#machines">step 4</a> to see the live hardware and energy figures here.</p>';
     }
-    return "<p><strong>Serving Swiss demand is within reach at national scale.</strong> Under these assumptions, covering Switzerland's 2030 demand for a " + esc(mod.label) + "-sized model on " + esc(sys.label) + " " + sys.unit + "s calls for substantial national infrastructure, comparable to a major transport project or one nuclear unit, yet far smaller than the hundreds of billions global hyperscalers invest each year.</p>";
+    return "<p><strong>Serving Swiss demand is within reach at national scale.</strong> Under the default assumptions, covering Switzerland's 2030 demand for a " + esc(mod.label) + "-sized model on " + esc(sys.label) + " " + sys.unit + "s calls for substantial national infrastructure, comparable to a major transport project or one nuclear unit, yet far smaller than the hundreds of billions global hyperscalers invest each year.</p>";
   }
 
   // Compact 3-column "2030 at a glance" summary card with Swiss landmarks,

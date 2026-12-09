@@ -636,7 +636,7 @@
       return "<p><strong>Coprire la domanda svizzera è alla portata su scala nazionale.</strong> I " + unitPlur(sys) + " " + esc(sys.label) + " con un modello delle dimensioni di " + esc(mod.label) +
         ' non sono stati misurati su InferenceX; seleziona un altro sistema o modello nel <a href="#machines">passo 4</a> per vedere qui le cifre aggiornate di hardware ed energia.</p>';
     }
-    return "<p><strong>Coprire la domanda svizzera è alla portata su scala nazionale.</strong> Secondo queste ipotesi, soddisfare la domanda svizzera del 2030 per un modello delle dimensioni di " + esc(mod.label) + " su " + unitPlur(sys) + " " + esc(sys.label) + " richiede un'infrastruttura nazionale significativa, paragonabile a una grande opera di trasporto o a un blocco nucleare, ma ben inferiore alle centinaia di miliardi che gli hyperscaler globali investono ogni anno.</p>";
+    return "<p><strong>Coprire la domanda svizzera è alla portata su scala nazionale.</strong> Secondo le ipotesi predefinite, soddisfare la domanda svizzera del 2030 per un modello delle dimensioni di " + esc(mod.label) + " su " + unitPlur(sys) + " " + esc(sys.label) + " richiede un'infrastruttura nazionale significativa, paragonabile a una grande opera di trasporto o a un blocco nucleare, ma ben inferiore alle centinaia di miliardi che gli hyperscaler globali investono ogni anno.</p>";
   }
 
   // Scheda compatta a 3 colonne "Il 2030 in sintesi" con riferimenti svizzeri.
