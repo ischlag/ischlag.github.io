@@ -40,7 +40,7 @@ description: Eine interaktive Schätzung von Hardware, Strom und Kapital, die di
         </div>
         <div class="tldr-box" id="intro-tldr">
           <p class="tldr-k">Fazit vorab (Standardannahmen 2030)</p>
-          <p class="tldr-p">Um den geschätzten Schweizer Bedarf im Jahr 2030 mit einem führenden Open-Weight-Modell (<strong>Kimi K3.1 Pro</strong> auf <strong>Vera Rubin NVL72</strong>-Racks) zu decken, braucht es rund <strong>0.30 GW und 2.6 TWh pro Jahr</strong> (nahe am Verbrauch der Stadt Zürich oder fast einem Kernkraftwerksblock in Beznau) sowie <strong>$8.3 Mrd. bis $10.7 Mrd.</strong> für die Rechen-Racks (rund zwei Drittel des Gotthard-Basistunnels). Kleinere Modelle senken diese Zahlen deutlich; <a href="#conclusion">siehe Fazit</a> für die wichtigsten Vorbehalte.</p>
+          <p class="tldr-p">Um den geschätzten Schweizer Bedarf im Jahr 2030 mit einem grossen, führenden Open-Weight-Modell (<strong>Kimi K3.1 Pro</strong>, ECI 161, auf <strong>Vera Rubin NVL72</strong>-Racks) zu decken, braucht es rund <strong>0.30 GW und 2.6 TWh pro Jahr</strong> (nahe am Verbrauch der Stadt Zürich oder fast einem Kernkraftwerksblock in Beznau) sowie <strong>$8.3 Mrd. bis $10.7 Mrd.</strong> für die Rechen-Racks (rund zwei Drittel des Gotthard-Basistunnels). Modelleffizienz ist einer der grössten Hebel dieser Schätzung: Ein weit kleineres, fast gleich leistungsfähiges Modell (<strong>DeepSeek V4.1 Flash</strong>, ECI 159) senkt den Bedarf auf <strong>30 Racks, 7.6 MW und $210 Mio. bis $270 Mio.</strong> Das zeigt, dass Investitionen in effizientere Modelle Milliarden an eingesparter Hardware und Hunderte Megawatt Leistung wert sein können. <a href="#conclusion">Siehe Fazit</a> für die wichtigsten Vorbehalte.</p>
         </div>
         <nav class="flow-map" aria-label="Modellübersicht">
           <p class="flow-h">So funktioniert das Sechs-Schritte-Modell</p>
@@ -201,7 +201,7 @@ description: Eine interaktive Schätzung von Hardware, Strom und Kapital, die di
         <h2>Die Rechnung</h2>
         <div class="prose">
           <p>In diesem Schritt berechnen wir, was die Hardware und ihr Strom kosten.</p>
-          <p>Für die Hardware multiplizieren wir die Anzahl Systeme mit dem Kaufpreis eines Systems, in US-Dollar. Die Hersteller veröffentlichen keine Listenpreise. Wir verwenden Preisspannen aus Analystenschätzungen, Presseberichten und Händlerangeboten&nbsp;<a class="cite" href="#ref-25">[25]</a> und wenden <strong>dieselben Preise von 2026</strong> auf heute und 2030 an. Diese Preise decken <strong>allein die Rechen-Racks oder -Knoten</strong> ab, ohne Rechenzentrumsbau (typischerweise $10 Mio. bis $15 Mio. pro MW), Cluster-Netzwerk, Speicher, Personal oder eine Hardware-Abschreibung über 3 bis 5 Jahre. Gleichzeitig sind bis 2030 <strong>weitere Fortschritte bei Hardware und Modellen</strong> zu erwarten, die den nötigen Rechenbedarf senken würden.</p>
+          <p>Für die Hardware multiplizieren wir die Anzahl Systeme mit dem Kaufpreis eines Systems, in US-Dollar, der Währung, in der KI-Hardware weltweit gehandelt wird. Die Hersteller veröffentlichen keine Listenpreise. Wir verwenden Preisspannen aus Analystenschätzungen, Presseberichten und Händlerangeboten&nbsp;<a class="cite" href="#ref-25">[25]</a> und wenden <strong>dieselben Preise von 2026</strong> auf heute und 2030 an. Diese Preise decken <strong>allein die Rechen-Racks oder -Knoten</strong> ab, ohne Rechenzentrumsbau (typischerweise $10 Mio. bis $15 Mio. pro MW), Cluster-Netzwerk, Speicher, Personal oder eine Hardware-Abschreibung über 3 bis 5 Jahre.</p>
           <p>Für den Strom multiplizieren wir die Energie eines Jahres bei Volllast, einschliesslich des Zuschlags aus Schritt 5, mit dem unten eingestellten Preis, in Schweizer Franken.</p>
         </div>
         <div class="pair">
@@ -345,4 +345,4 @@ description: Eine interaktive Schätzung von Hardware, Strom und Kapital, die di
   </footer>
 </div>
 <script src="{{ "/assets/cost-of-ai-independence/model.js?v=24" | relative_url }}"></script>
-<script src="{{ "/assets/cost-of-ai-independence/app-de.js?v=28" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/app-de.js?v=29" | relative_url }}"></script>

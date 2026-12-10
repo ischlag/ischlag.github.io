@@ -40,7 +40,7 @@ sitemap: false
         </div>
         <div class="tldr-box" id="intro-tldr">
           <p class="tldr-k">Bottom line (2030 defaults)</p>
-          <p class="tldr-p">Serving Switzerland's projected 2030 demand with a frontier open model (<strong>Kimi K3.1 Pro</strong> on <strong>Vera Rubin NVL72</strong> racks) takes about <strong>0.30 GW and 2.6 TWh a year</strong> (close to the City of Zurich or almost one Beznau nuclear unit) and <strong>$8.3B to $10.7B</strong> in compute racks (about two-thirds of the Gotthard Base Tunnel). Smaller models cut these figures sharply; <a href="#conclusion">see the conclusion</a> for the main caveats.</p>
+          <p class="tldr-p">Serving Switzerland's projected 2030 demand with a large frontier open model (<strong>Kimi K3.1 Pro</strong>, ECI 161, on <strong>Vera Rubin NVL72</strong> racks) takes about <strong>0.30 GW and 2.6 TWh a year</strong> (close to the City of Zurich or almost one Beznau nuclear unit) and <strong>$8.3B to $10.7B</strong> in compute racks (about two-thirds of the Gotthard Base Tunnel). Model efficiency is one of the biggest levers in this estimate: a far smaller, nearly as capable model (<strong>DeepSeek V4.1 Flash</strong>, ECI 159) drops that to <strong>30 racks, 7.6 MW, and $210M to $270M</strong>, showing that investing in more efficient models can be worth billions in avoided hardware and hundreds of megawatts of power. <a href="#conclusion">See the conclusion</a> for the main caveats.</p>
         </div>
         <nav class="flow-map" aria-label="Model overview">
           <p class="flow-h">How the six-step model works</p>
@@ -201,7 +201,7 @@ sitemap: false
         <h2>The bill</h2>
         <div class="prose">
           <p>In this step we compute what the hardware and its electricity cost.</p>
-          <p>For the hardware, we multiply the number of systems by the purchase price of one system, in US dollars. Vendors publish no list prices. We use price ranges from analyst estimates, press reports, and reseller listings&nbsp;<a class="cite" href="#ref-25">[25]</a>, applying the <strong>same 2026 prices</strong> to today and 2030. These prices cover the <strong>compute racks or nodes alone</strong>, without data centre buildout (typically $10M to $15M per MW), cluster networking, storage, staffing, or 3 to 5 year hardware depreciation. At the same time, <strong>further hardware and model improvements</strong> should be expected by 2030, which would lower the compute needed.</p>
+          <p>For the hardware, we multiply the number of systems by the purchase price of one system, in US dollars, the currency in which AI hardware is priced globally. Vendors publish no list prices. We use price ranges from analyst estimates, press reports, and reseller listings&nbsp;<a class="cite" href="#ref-25">[25]</a>, applying the <strong>same 2026 prices</strong> to today and 2030. These prices cover the <strong>compute racks or nodes alone</strong>, without data centre buildout (typically $10M to $15M per MW), cluster networking, storage, staffing, or 3 to 5 year hardware depreciation.</p>
           <p>For the electricity, we multiply the energy of one year at full power, including the overhead from step 5, by the price below, in Swiss francs.</p>
         </div>
         <div class="pair">
@@ -345,4 +345,4 @@ sitemap: false
   </footer>
 </div>
 <script src="{{ "/assets/cost-of-ai-independence/model.js?v=24" | relative_url }}"></script>
-<script src="{{ "/assets/cost-of-ai-independence/app.js?v=27" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/app.js?v=28" | relative_url }}"></script>

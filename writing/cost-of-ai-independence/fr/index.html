@@ -40,7 +40,7 @@ description: Une estimation interactive du matériel, de l'électricité et du c
         </div>
         <div class="tldr-box" id="intro-tldr">
           <p class="tldr-k">L'essentiel (hypothèses par défaut 2030)</p>
-          <p class="tldr-p">Couvrir la demande suisse projetée en 2030 avec un grand modèle à poids ouverts (<strong>Kimi K3.1 Pro</strong> sur des racks <strong>Vera Rubin NVL72</strong>) exige environ <strong>0,30 GW et 2,6 TWh par an</strong> (proche de la ville de Zurich ou de presque un réacteur de Beznau) et <strong>8,3 à 10,7 milliards de dollars</strong> en racks de calcul (environ deux tiers du tunnel de base du Saint-Gothard). Les modèles plus petits réduisent fortement ces chiffres ; <a href="#conclusion">voir la conclusion</a> pour les principales réserves.</p>
+          <p class="tldr-p">Couvrir la demande suisse projetée en 2030 avec un grand modèle à poids ouverts de pointe (<strong>Kimi K3.1 Pro</strong>, ECI 161, sur des racks <strong>Vera Rubin NVL72</strong>) exige environ <strong>0,30 GW et 2,6 TWh par an</strong> (proche de la ville de Zurich ou de presque un réacteur de Beznau) et <strong>8,3 à 10,7 milliards de dollars</strong> en racks de calcul (environ deux tiers du tunnel de base du Saint-Gothard). L'efficacité des modèles est l'un des plus grands leviers de cette estimation : un modèle bien plus petit mais presque aussi capable (<strong>DeepSeek V4.1 Flash</strong>, ECI 159) ramène ce besoin à <strong>30 racks, 7,6 MW et 210 à 270 millions de dollars</strong>, montrant qu'investir dans des modèles plus efficaces peut économiser des milliards en matériel et des centaines de mégawatts de puissance. <a href="#conclusion">Voir la conclusion</a> pour les principales réserves.</p>
         </div>
         <nav class="flow-map" aria-label="Vue d'ensemble du modèle">
           <p class="flow-h">Comment fonctionne le modèle en six étapes</p>
@@ -201,7 +201,7 @@ description: Une estimation interactive du matériel, de l'électricité et du c
         <h2>La facture</h2>
         <div class="prose">
           <p>Dans cette étape, nous calculons ce que coûtent le matériel et son électricité.</p>
-          <p>Pour le matériel, nous multiplions le nombre de systèmes par le prix d'achat d'un système, en dollars américains. Les fabricants ne publient pas de tarifs publics. Nous utilisons des fourchettes de prix issues d'estimations d'analystes, d'articles de presse et de catalogues de revendeurs&nbsp;<a class="cite" href="#ref-25">[25]</a>, en appliquant <strong>les mêmes prix 2026</strong> pour aujourd'hui et pour 2030. Ces prix couvrent <strong>uniquement les racks ou nœuds de calcul</strong>, sans la construction du centre de données (généralement 10 à 15 millions de dollars par MW), le réseau du cluster, le stockage, le personnel ni l'amortissement du matériel sur 3 à 5 ans. En parallèle, <strong>de nouveaux progrès matériels et algorithmiques</strong> sont à prévoir d'ici 2030, ce qui réduirait la puissance de calcul nécessaire.</p>
+          <p>Pour le matériel, nous multiplions le nombre de systèmes par le prix d'achat d'un système, en dollars américains, la devise dans laquelle le matériel d'IA est tarifé à l'échelle mondiale. Les fabricants ne publient pas de tarifs publics. Nous utilisons des fourchettes de prix issues d'estimations d'analystes, d'articles de presse et de catalogues de revendeurs&nbsp;<a class="cite" href="#ref-25">[25]</a>, en appliquant <strong>les mêmes prix 2026</strong> pour aujourd'hui et pour 2030. Ces prix couvrent <strong>uniquement les racks ou nœuds de calcul</strong>, sans la construction du centre de données (généralement 10 à 15 millions de dollars par MW), le réseau du cluster, le stockage, le personnel ni l'amortissement du matériel sur 3 à 5 ans.</p>
           <p>Pour l'électricité, nous multiplions l'énergie d'une année à pleine puissance, surcoût de l'étape 5 inclus, par le prix ci-dessous, en francs suisses.</p>
         </div>
         <div class="pair">
@@ -345,4 +345,4 @@ description: Une estimation interactive du matériel, de l'électricité et du c
   </footer>
 </div>
 <script src="{{ "/assets/cost-of-ai-independence/model.js?v=24" | relative_url }}"></script>
-<script src="{{ "/assets/cost-of-ai-independence/app-fr.js?v=28" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/app-fr.js?v=29" | relative_url }}"></script>

@@ -40,7 +40,7 @@ description: Una stima interattiva dell'hardware, dell'elettricità e del capita
         </div>
         <div class="tldr-box" id="intro-tldr">
           <p class="tldr-k">In sintesi (ipotesi predefinite 2030)</p>
-          <p class="tldr-p">Soddisfare la domanda svizzera prevista per il 2030 con un modello aperto di frontiera (<strong>Kimi K3.1 Pro</strong> su rack <strong>Vera Rubin NVL72</strong>) richiede circa <strong>0,30 GW e 2,6 TWh all'anno</strong> (vicino ai consumi della città di Zurigo o quasi un blocco nucleare di Beznau) e <strong>da 8,3 a 10,7 miliardi di dollari</strong> in rack di calcolo (circa due terzi della galleria di base del San Gottardo). Modelli più piccoli riducono drasticamente queste cifre; <a href="#conclusion">si veda la conclusione</a> per le principali avvertenze.</p>
+          <p class="tldr-p">Soddisfare la domanda svizzera prevista per il 2030 con un grande modello aperto di frontiera (<strong>Kimi K3.1 Pro</strong>, ECI 161, su rack <strong>Vera Rubin NVL72</strong>) richiede circa <strong>0,30 GW e 2,6 TWh all'anno</strong> (vicino ai consumi della città di Zurigo o quasi un blocco nucleare di Beznau) e <strong>da 8,3 a 10,7 miliardi di dollari</strong> in rack di calcolo (circa due terzi della galleria di base del San Gottardo). L'efficienza dei modelli è una delle leve principali di questa stima: un modello molto più piccolo ma quasi altrettanto capace (<strong>DeepSeek V4.1 Flash</strong>, ECI 159) riduce il fabbisogno a <strong>30 rack, 7,6 MW e 210-270 milioni di dollari</strong>, dimostrando che investire in modelli più efficienti può valere miliardi di hardware risparmiato e centinaia di megawatt di potenza. <a href="#conclusion">Si veda la conclusione</a> per le principali avvertenze.</p>
         </div>
         <nav class="flow-map" aria-label="Panoramica del modello">
           <p class="flow-h">Come funziona il modello in sei passi</p>
@@ -201,7 +201,7 @@ description: Una stima interattiva dell'hardware, dell'elettricità e del capita
         <h2>Il conto</h2>
         <div class="prose">
           <p>In questo passo calcoliamo quanto costano l'hardware e la relativa elettricità.</p>
-          <p>Per l'hardware, moltiplichiamo il numero di sistemi per il prezzo d'acquisto di un sistema, in dollari statunitensi. I produttori non pubblicano listini prezzi. Utilizziamo fasce di prezzo tratte da stime di analisti, articoli di stampa e listini di rivenditori&nbsp;<a class="cite" href="#ref-25">[25]</a>, applicando <strong>gli stessi prezzi del 2026</strong> a oggi e al 2030. Questi prezzi coprono <strong>esclusivamente i rack o i nodi di calcolo</strong>, senza la costruzione del centro di calcolo (tipicamente da $10 mln a $15 mln per MW), la rete del cluster, l'archiviazione, il personale o l'ammortamento dell'hardware su 3-5 anni. Allo stesso tempo, entro il 2030 sono attesi <strong>ulteriori progressi di hardware e modelli</strong>, che ridurrebbero la capacità di calcolo necessaria.</p>
+          <p>Per l'hardware, moltiplichiamo il numero di sistemi per il prezzo d'acquisto di un sistema, in dollari statunitensi, la valuta in cui l'hardware IA viene prezzato a livello globale. I produttori non pubblicano listini prezzi. Utilizziamo fasce di prezzo tratte da stime di analisti, articoli di stampa e listini di rivenditori&nbsp;<a class="cite" href="#ref-25">[25]</a>, applicando <strong>gli stessi prezzi del 2026</strong> a oggi e al 2030. Questi prezzi coprono <strong>esclusivamente i rack o i nodi di calcolo</strong>, senza la costruzione del centro di calcolo (tipicamente da $10 mln a $15 mln per MW), la rete del cluster, l'archiviazione, il personale o l'ammortamento dell'hardware su 3-5 anni.</p>
           <p>Per l'elettricità, moltiplichiamo l'energia di un anno a piena potenza, incluso il consumo ausiliario del passo 5, per il prezzo indicato sotto, in franchi svizzeri.</p>
         </div>
         <div class="pair">
@@ -345,4 +345,4 @@ description: Una stima interattiva dell'hardware, dell'elettricità e del capita
   </footer>
 </div>
 <script src="{{ "/assets/cost-of-ai-independence/model.js?v=24" | relative_url }}"></script>
-<script src="{{ "/assets/cost-of-ai-independence/app-it.js?v=28" | relative_url }}"></script>
+<script src="{{ "/assets/cost-of-ai-independence/app-it.js?v=29" | relative_url }}"></script>
