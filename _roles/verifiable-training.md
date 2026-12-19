@@ -3,7 +3,7 @@ title: "Apertus 2 Flash: Towards Verifiable LLM Training"
 type: Semester Project or MSc Thesis
 project: Apertus 2 Flash
 order: 6
-status: Open
+status: Taken
 supervision: "Supervised by James Chiang (Systems Security Group, ETH Zurich) and Imanol Schlag"
 form: https://docs.google.com/forms/d/e/1FAIpQLSdSTBmgZywL4pWajNtSIa20tnOctZ7MI9pA2HVRxqr_XeMSPQ/viewform
 ---
