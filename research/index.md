@@ -68,7 +68,7 @@ title: Research
 </div>
 
 <div class="paper-list-compact">
-  {% assign society_papers = "doan2026personafactory,neuwinger2026aligned,zheng2026polar,kressig2026building,badanin2026concept,romanou2024include" | split: "," %}
+  {% assign society_papers = "neuwinger2026aligned,doan2026personafactory,zheng2026polar,kressig2026building,badanin2026concept,romanou2024include" | split: "," %}
   {% for paper_key in society_papers %}
     {% assign paper = site.data.publications | where: "key", paper_key | first %}
     {% if paper %}

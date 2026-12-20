@@ -72,6 +72,8 @@ title: Imanol Schlag
 <section class="news-section">
   <h2>Recent Highlights</h2>
   <div class="news-items">
+    <p><span class="news-date">Dec 2026</span> &mdash; 2 papers accepted at ICLR 2027 (<a href="https://arxiv.org/abs/2609.36337" target="_blank">1</a>, <a href="https://arxiv.org/abs/2610.40516" target="_blank">2</a>)</p>
+    <p><span class="news-date">Dec 2026</span> &mdash; Published an interactive essay on <a href="/writing/cost-of-ai-independence/">the cost of AI independence</a> for Switzerland</p>
     <p><span class="news-date">Nov 2026</span> &mdash; Top-5 finalist for "Pioneer of the Year" at the <a href="https://www.digitaleconomyaward.ch/images/content/DigitalEconomyAward2026_PressRelease_EN.pdf" target="_blank">Digital Economy Award 2026</a></p>
     <p><span class="news-date">Nov 2026</span> &mdash; Invited talk at the <a href="https://www.sofair.uk/" target="_blank">SOFAIR Global Summit on Open Source AI</a> in London 🇬🇧 and keynote at the 2nd Japanese Symposium on Open LLMs (NII / LLMC) in Tokyo 🇯🇵</p>
     <p><span class="news-date">Oct 2026</span> &mdash; Published the <a href="https://arxiv.org/abs/2610.15542" target="_blank">Apertus 1.5 technical report</a> on arXiv</p>
@@ -169,7 +171,7 @@ title: Imanol Schlag
       <p><span class="news-date">May 2024</span> &mdash; Invited talk at the Swiss publisher association (Verlegerverband) on Large Language Models and the Swiss AI Initiative</p>
       <p><span class="news-date">May 2024</span> &mdash; <a href="https://www.beyonder.ch/blog/ki-schwachstellen-entschlusselt-einblick-in-verborgene-risiken-und-manipulationen" target="_blank">Marketing Booster Podcast</a> appearance</p>
       <p><span class="news-date">Feb 2024</span> &mdash; Started a position as research scientist at the ETH AI Center</p>
-      <p><span class="news-date">Oct 2023</span> &mdash; Started a postdoctoral position at ETHZ with Prof. Thomas Hofmann</p>
+      <p><span class="news-date">Aug 2023</span> &mdash; Started a postdoctoral position at ETHZ with Prof. Thomas Hofmann</p>
       <p><span class="news-date">Aug 2023</span> &mdash; Invited talk at IBM on Linear Transformers and DeltaNet</p>
       <p><span class="news-date">May 2023</span> &mdash; Defended my PhD on Fast Weight Programmers for Greater Systematic Generalisation in Language with distinction.</p>
     </div>
@@ -186,5 +188,5 @@ title: Imanol Schlag
 
   <p><strong>Students.</strong> We welcome motivated MSc students from ETH Zurich, EPFL, and other universities to join our research efforts through a semester project, MSc thesis, or a student assistant position. We offer research and engineering opportunities across various topics like LLM development, high-performance infrastructure, and trustworthy AI. Students can apply through our <a href="https://forms.gle/Hm7RSzrECMUiTRyT7" target="_blank">application form</a>.</p>
 
-  <p><strong>Engineers.</strong> We have an engineering team developing cutting-edge foundation models in collaboration with researchers through the Swiss AI Initiative. We are currently hiring a <a href="https://careers.epfl.ch/job/Lausanne-Post-Training-Engineer-Apertus/1164610655/" target="_blank">Post-Training Engineer for Apertus</a>. Beyond this, we are always interested in connecting with motivated and talented individuals across all areas of LLM development, so feel free to reach out if you're interested in future opportunities.</p>
+  <p><strong>Engineers.</strong> We have an engineering team developing cutting-edge foundation models in collaboration with researchers through the Swiss AI Initiative. We are always interested in connecting with motivated and talented individuals across all areas of LLM development, so feel free to reach out if you're interested in future opportunities.</p>
 </section>

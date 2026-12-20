@@ -250,7 +250,7 @@ title: Team
       <tr>
         <td><a href="https://schnurrd.com/" target="_blank">David Schnurr</a></td>
         <td>MSc Thesis</td>
-        <td>MSc Thesis: <a href="http://hdl.handle.net/20.500.11850/802509" target="_blank"><em>Towards Linear-Time Tabular In-Context Learning: Architectures, Generalisation, and Limitations</em></a> (with Prof. Thomas Hofmann &amp; Felix Sarnthein) &middot; <a href="https://arxiv.org/abs/2609.36337" target="_blank">Paper</a></td>
+        <td>MSc Thesis: <a href="http://hdl.handle.net/20.500.11850/802509" target="_blank"><em>Towards Linear-Time Tabular In-Context Learning: Architectures, Generalisation, and Limitations</em></a> (with Prof. Thomas Hofmann &amp; Felix Sarnthein) &middot; <a href="https://arxiv.org/abs/2609.36337" target="_blank">ICLR 2027</a></td>
         <td class="alumni-next-col">QRT London</td>
         <td>2026</td>
       </tr>
@@ -306,7 +306,7 @@ title: Team
       <tr>
         <td><a href="https://www.linkedin.com/in/max-neuwinger/" target="_blank">Max Neuwinger</a></td>
         <td>RA</td>
-        <td>Template-based multilingual safety post-training (with Hanna Yukhymenko) &middot; <a href="https://arxiv.org/abs/2610.40516" target="_blank">Paper</a>, <a href="https://github.com/swiss-ai/msafetemp" target="_blank">Code</a>, <a href="https://huggingface.co/datasets/swiss-ai/MSafeTemp" target="_blank">MSafeTemp Dataset</a>, <a href="https://arxiv.org/abs/2610.15542" target="_blank">Apertus 1.5</a></td>
+        <td>Template-based multilingual safety post-training (with Hanna Yukhymenko) &middot; <a href="https://arxiv.org/abs/2610.40516" target="_blank">ICLR 2027</a>, <a href="https://github.com/swiss-ai/msafetemp" target="_blank">Code</a>, <a href="https://huggingface.co/datasets/swiss-ai/MSafeTemp" target="_blank">MSafeTemp Dataset</a>, <a href="https://arxiv.org/abs/2610.15542" target="_blank">Apertus 1.5</a></td>
         <td class="alumni-next-col"></td>
         <td>Apr - Jun 2026</td>
       </tr>

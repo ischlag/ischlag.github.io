@@ -22,9 +22,9 @@
     "key": "neuwinger2026aligned",
     "title": "How I Aligned Your Model: Scaling Up Multilingual Safety Training with Templates",
     "authors": "Max Neuwinger, Hanna Yukhymenko, <strong>Imanol Schlag</strong>",
-    "year": 2026,
-    "venue": "Preprint",
-    "venueType": "preprint",
+    "year": 2027,
+    "venue": "ICLR",
+    "venueType": "conference",
     "abstract": "",
     "keywords": [],
     "links": [
@@ -98,9 +98,9 @@
     "key": "schnurr2026adapting",
     "title": "Adapting Linear-Time Architectures for Tabular In-Context Learning",
     "authors": "David Schnurr, Felix Sarnthein, Thomas Hofmann, <strong>Imanol Schlag</strong>",
-    "year": 2026,
-    "venue": "Preprint",
-    "venueType": "preprint",
+    "year": 2027,
+    "venue": "ICLR",
+    "venueType": "conference",
     "abstract": "",
     "keywords": [],
     "links": [
@@ -291,7 +291,7 @@
   {
     "key": "xu2025positional",
     "title": "Positional Fragility in LLMs: How Offset Effects Reshape Our Understanding of Memorization Risks",
-    "authors": "Yixuan Xu, Antoine Bosselut, <strong>Imanol Schlag</strong>",
+    "authors": "Yixuan Xu, Antoni-Joan Solergibert i Llaquet, Antoine Bosselut, <strong>Imanol Schlag</strong>",
     "year": 2025,
     "venue": "NeurIPS",
     "venueType": "conference",
@@ -652,16 +652,16 @@
   {
     "key": "irie2021modern",
     "title": "A Modern Self-Referential Weight Matrix That Learns to Modify Itself",
-    "authors": "Kazuki Irie, <strong>Imanol Schlag</strong>, Róbert Csordás, Jürgen Schmidhuber",
-    "year": 2021,
-    "venue": "Deep RL Workshop NeurIPS",
+    "authors": "Kazuki Irie*, <strong>Imanol Schlag</strong>*, Róbert Csordás, Jürgen Schmidhuber",
+    "year": 2022,
+    "venue": "ICML",
     "venueType": "conference",
     "abstract": "",
     "keywords": [],
     "links": [
       {
-        "url": "https://openreview.net/forum?id=lVUGfLpNpCF",
-        "text": "OpenReview"
+        "url": "https://proceedings.mlr.press/v162/irie22b",
+        "text": "ICML"
       }
     ],
     "note": null,
