@@ -199,7 +199,7 @@ title: CV
     </tr>
     <tr>
       <td>Advisory</td>
-      <td><a href="https://einstain.ch/de/organisation" target="_blank">EinstAIn</a>, <a href="https://swissai.ch/uber-uns" target="_blank">Swiss AI Association</a> (formerly KImpact), <a href="https://vrenni.ai/de/about" target="_blank">vrenni.ai</a>.</td>
+      <td><a href="https://zentrumsds.ch/governance-und-historie/#beirat" target="_blank">Zentrum SDS</a> (Swiss Centre for Digital Sovereignty, Scientific Advisory Board), <a href="https://einstain.ch/de/organisation" target="_blank">EinstAIn</a>, <a href="https://swissai.ch/uber-uns" target="_blank">Swiss AI Association</a> (formerly KImpact), <a href="https://vrenni.ai/de/about" target="_blank">vrenni.ai</a>.</td>
     </tr>
   </table>
 </section>

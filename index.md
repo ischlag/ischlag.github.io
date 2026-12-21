@@ -14,7 +14,7 @@ title: Imanol Schlag
         My research spans large-scale open language modelling, neural architectures (including <a href="https://proceedings.mlr.press/v139/schlag21a" target="_blank">DeltaNet</a>, a linear-time attention alternative now at the core of some of the world's largest open-weight models, including Alibaba's Qwen3.5 to Qwen4 family and Moonshot AI's Kimi K3), and scaling and generalisation.
       </p>
       <p>
-        At ETH Zurich, I teach <a href="https://ai.ethz.ch/education/courses/large-scale-ai-engineering.html" target="_blank">Large-Scale AI Engineering</a>, giving MSc students hands-on experience training distributed neural networks on Alps. I also serve on the advisory boards of <a href="https://einstain.ch/de/organisation" target="_blank">EinstAIn</a> and the <a href="https://swissai.ch/uber-uns" target="_blank">Swiss AI Association</a> (formerly KImpact), and help shape <a href="https://vrenni.ai/de/about" target="_blank">vrenni.ai</a> to empower SMEs with Apertus.
+        At ETH Zurich, I teach <a href="https://ai.ethz.ch/education/courses/large-scale-ai-engineering.html" target="_blank">Large-Scale AI Engineering</a>, giving MSc students hands-on experience training distributed neural networks on Alps. I also serve on the advisory boards of <a href="https://zentrumsds.ch/governance-und-historie/#beirat" target="_blank">Zentrum SDS</a> (Swiss Centre for Digital Sovereignty), <a href="https://einstain.ch/de/organisation" target="_blank">EinstAIn</a>, and the <a href="https://swissai.ch/uber-uns" target="_blank">Swiss AI Association</a> (formerly KImpact), and help shape <a href="https://vrenni.ai/de/about" target="_blank">vrenni.ai</a> to empower SMEs with Apertus.
       </p>
     </div>
 
